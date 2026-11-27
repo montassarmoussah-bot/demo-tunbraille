@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TunBra : leçons Arduino interactives en 3D, programmation par blocs, kit SignoBot et outils d'accessibilité.">
-<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="TunBra : leçons Arduino interactives en 3D, programmation par blocs et outils d'accessibilité.">
+<style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
 <title>TunBra Arduino Lab</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -182,8 +182,7 @@ html[lang="ar"] .guide h4 { font-family: var(--f-body); letter-spacing: 0; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 /* ---- project list ---- */
-.lessons { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
-@media (max-width: 1100px) and (min-width: 761px) { .lessons { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lessons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .lcard[href="#kit"] .ln-ico { background: var(--ink); color: var(--bg); }
 .tdr-link { font-size: 14px; font-weight: 600; color: var(--copper); margin-inline-start: 8px; white-space: nowrap; }
 .lcard { display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none; min-width: 0; transition: border-color .15s ease, transform .15s ease; }
@@ -428,7 +427,6 @@ html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xm
           <output id="dist-out" for="dist">35 cm</output>
         </div>
         <div class="ov ov-tr">
-          <button class="ibtn" id="btn-explode" type="button" aria-pressed="false" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 2 3 6.5l9 4.5 9-4.5z"/><path d="m3 12.5 9 4.5 9-4.5"/><path d="m3 18 9 4 9-4"/></svg></button>
           <button class="ibtn" id="btn-sound" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5Z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/><path class="x" d="m22 9-6 6M16 9l6 6" style="display:none"/></svg></button>
           <button class="ibtn" id="btn-view" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           <button class="ibtn" id="btn-tags" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></button>
@@ -716,85 +714,35 @@ try { const s = localStorage.getItem('arduinolab-lang'); if (s === 'fr' || s ===
 Object.assign(I18N.fr, {
   tQuiz: 'Quiz', quizCheck: 'Valider mes réponses', quizScore: (n, t) => `${n} / ${t} bonnes réponses`,
   quizPass: 'Niveau validé : il est marqué comme terminé dans votre parcours.', quizRetry: 'Relisez la leçon et réessayez : il faut au moins 2 bonnes réponses.',
-  track: (n, t) => `Parcours SignoBot · ${n} / ${t} niveaux validés`, level: 'Niveau', done: 'Validé',
-  send: 'Vérifier et envoyer au kit SignoBot', xferTitle: 'Envoi vers le kit SignoBot', xferSub: 'USB · UART 115200 bauds',
+  track: (n, t) => `Parcours Arduino · ${n} / ${t} niveaux validés`, level: 'Niveau', done: 'Validé',
+  send: 'Vérifier et envoyer à la carte', xferTitle: 'Envoi vers la carte Arduino', xferSub: 'USB · UART 115200 bauds',
   xferGo: 'Lancer l’envoi', xferAgain: 'Renvoyer', xferClose: 'Fermer',
-  xSteps: ['Vérification du programme', 'Compilation pour ATmega328P', 'Connexion au kit SignoBot (USB)', 'Téléversement', 'Exécution sur le kit'],
-  xferNote: 'Prototype : ici le kit est simulé. Dans le Hub final, l’envoi passe par l’API Web Serial (USB / UART) vers le firmware SignoBot, après les mêmes vérifications.',
+  xSteps: ['Vérification du programme', 'Compilation pour ATmega328P', 'Connexion à la carte (USB)', 'Téléversement', 'Exécution sur la carte'],
+  xferNote: 'Démo : ici la carte est simulée. Avec une vraie carte branchée en USB, l’envoi passe par l’API Web Serial (USB / UART), après les mêmes vérifications.',
   vOk: 'OK', vNoStart: 'Il manque le bloc « quand l’Arduino Uno démarre ».', vBusy: 'Attention : la boucle « répéter indéfiniment » ne contient aucune attente. Le programme tournera très vite.',
-  vPins: p => `Broches utilisées : ${p}`, vSize: (b, pc) => `Le croquis utilise ${b} octets (${pc} %) de la mémoire programme.`, vRun: 'Programme lancé sur le kit simulé.',
+  vPins: p => `Broches utilisées : ${p}`, vSize: (b, pc) => `Le croquis utilise ${b} octets (${pc} %) de la mémoire programme.`, vRun: 'Programme lancé sur la carte simulée.',
   viewYouth: 'Jeune', viewEdu: 'Éducateur', viewLabel: 'Profil',
   eduTitle: 'Suivi de la classe', eduNote: 'Données d’exemple pour la démonstration. Dans le Hub final, elles viennent de la base de données des comptes apprenants.',
   eduCols: ['Apprenant', 'Niveau 1', 'Niveau 2', 'Niveau 3', 'Score quiz', 'Dernière activité'],
   eduStats: ['Apprenants', 'Parcours terminés', 'Score moyen'], eduStates: ['Validé', 'En cours', 'À faire'],
-  tdrTitle: 'Réponse au TDR · Consultation N°02/2026, Lot 01', tdrSub: 'Ce que ce prototype montre déjà, exigence par exigence.',
-  tdrItems: [
-    ['Parcours pédagogiques par niveau', 'Trois niveaux sur le même kit : LED, capteur à ultrasons, servomoteur. La progression est enregistrée.'],
-    ['Cours, exercices et quiz', 'Chaque niveau a son guide pas à pas, son câblage commenté et un quiz qui valide le niveau.'],
-    ['Programmation par blocs et par code', 'Éditeur à blocs (Blockly) et code Arduino généré automatiquement, copiable dans l’IDE.'],
-    ['Simulation', 'Maquette 3D animée, moniteur série et analyseur logique qui montrent l’effet de chaque ligne.'],
-    ['Test avant exécution', 'Le bouton « Vérifier et envoyer » contrôle le programme avant tout envoi vers le kit.'],
-    ['Communication avec SignoBot', 'Flux d’envoi USB / UART en 5 étapes, simulé ici ; Web Serial et firmware SignoBot dans le Hub final.'],
-    ['Suivi des apprenants', 'Vue Éducateur : tableau de progression de la classe et scores des quiz.'],
-    ['Accessibilité WCAG 2.1 AA', 'Clavier, lecteur d’écran, contraste élevé, taille du texte, police lisible, lecture vocale, titres en braille.'],
-    ['Responsive et bilingue', 'Ordinateur, tablette et smartphone ; arabe (de droite à gauche) et français.']
-  ],
-  tdrNext: 'Dans le Hub final s’ajoutent : backend et base de données, comptes et rôles (administrateur, éducateur, jeune), espace d’administration des contenus, intégration des maquettes UX/UI fournies, hébergement SSL et sauvegardes.'
 });
 Object.assign(I18N.ar, {
   tQuiz: 'اختبار', quizCheck: 'تحقّق من إجاباتي', quizScore: (n, t) => `${n} / ${t} إجابات صحيحة`,
   quizPass: 'تم اجتياز المستوى: أصبح مُعلَّماً كمكتمل في مسارك.', quizRetry: 'أعد قراءة الدرس وحاول مجدداً: يجب إجابتان صحيحتان على الأقل.',
-  track: (n, t) => `مسار SignoBot · ${n} / ${t} مستويات مكتملة`, level: 'المستوى', done: 'مكتمل',
-  send: 'تحقّق وأرسل إلى عُدّة SignoBot', xferTitle: 'الإرسال إلى عُدّة SignoBot', xferSub: 'USB · UART 115200 باود',
+  track: (n, t) => `مسار Arduino · ${n} / ${t} مستويات مكتملة`, level: 'المستوى', done: 'مكتمل',
+  send: 'تحقّق وأرسل إلى اللوحة', xferTitle: 'الإرسال إلى لوحة Arduino', xferSub: 'USB · UART 115200 باود',
   xferGo: 'ابدأ الإرسال', xferAgain: 'أعد الإرسال', xferClose: 'إغلاق',
-  xSteps: ['التحقق من البرنامج', 'الترجمة إلى ATmega328P', 'الاتصال بعُدّة SignoBot عبر USB', 'رفع البرنامج', 'التنفيذ على العُدّة'],
-  xferNote: 'نموذج أولي: العُدّة هنا محاكاة. في المنصة النهائية يتم الإرسال عبر Web Serial (USB / UART) إلى برنامج SignoBot الثابت بعد نفس عمليات التحقق.',
+  xSteps: ['التحقق من البرنامج', 'الترجمة إلى ATmega328P', 'الاتصال باللوحة عبر USB', 'رفع البرنامج', 'التنفيذ على اللوحة'],
+  xferNote: 'عرض تجريبي: اللوحة هنا محاكاة. مع لوحة حقيقية موصولة عبر USB يتم الإرسال عبر Web Serial (USB / UART) بعد نفس عمليات التحقق.',
   vOk: 'تم', vNoStart: 'ينقص بلوك «عند تشغيل Arduino Uno».', vBusy: 'تنبيه: حلقة «كرر باستمرار» لا تحتوي على انتظار. سيعمل البرنامج بسرعة كبيرة.',
-  vPins: p => `المنافذ المستعملة: ${p}`, vSize: (b, pc) => `يستعمل البرنامج ${b} بايت (${pc} %) من ذاكرة البرنامج.`, vRun: 'بدأ تشغيل البرنامج على العُدّة المحاكاة.',
+  vPins: p => `المنافذ المستعملة: ${p}`, vSize: (b, pc) => `يستعمل البرنامج ${b} بايت (${pc} %) من ذاكرة البرنامج.`, vRun: 'بدأ تشغيل البرنامج على اللوحة المحاكاة.',
   viewYouth: 'شاب', viewEdu: 'مؤطّر', viewLabel: 'الملف',
   eduTitle: 'متابعة القسم', eduNote: 'بيانات مثال للعرض. في المنصة النهائية تأتي من قاعدة بيانات حسابات المتعلمين.',
   eduCols: ['المتعلم', 'المستوى 1', 'المستوى 2', 'المستوى 3', 'نتيجة الاختبار', 'آخر نشاط'],
   eduStats: ['المتعلمون', 'مسارات مكتملة', 'المعدل'], eduStates: ['مكتمل', 'جارٍ', 'لم يبدأ'],
-  tdrTitle: 'الإجابة عن كراس الشروط · الاستشارة عدد 02/2026، القسط 01', tdrSub: 'ما يقدّمه هذا النموذج الأولي، شرطاً بشرط.',
-  tdrItems: [
-    ['مسارات تعليمية حسب المستوى', 'ثلاثة مستويات على نفس العُدّة: مصابيح، حساس موجات فوق صوتية، محرك سيرفو. يتم حفظ التقدّم.'],
-    ['دروس وتمارين واختبارات', 'لكل مستوى دليل خطوة بخطوة، وتوصيل مشروح، واختبار يُثبت اجتياز المستوى.'],
-    ['البرمجة بالبلوكات وبالكود', 'محرر بلوكات (Blockly) وكود Arduino مولَّد تلقائياً يمكن نسخه إلى IDE.'],
-    ['المحاكاة', 'نموذج ثلاثي الأبعاد متحرك، شاشة تسلسلية ومحلل منطقي يُظهران أثر كل سطر.'],
-    ['الاختبار قبل التنفيذ', 'زر «تحقّق وأرسل» يفحص البرنامج قبل أي إرسال إلى العُدّة.'],
-    ['الاتصال مع SignoBot', 'إرسال عبر USB / UART في 5 مراحل، محاكى هنا؛ وWeb Serial مع برنامج SignoBot في المنصة النهائية.'],
-    ['متابعة المتعلمين', 'واجهة المؤطّر: جدول تقدّم القسم ونتائج الاختبارات.'],
-    ['النفاذية WCAG 2.1 AA', 'لوحة المفاتيح، قارئ الشاشة، تباين عالٍ، حجم النص، خط سهل القراءة، القراءة الصوتية، عناوين بالبرايل.'],
-    ['متجاوب وثنائي اللغة', 'حاسوب ولوحة وهاتف؛ العربية (من اليمين إلى اليسار) والفرنسية.']
-  ],
-  tdrNext: 'في المنصة النهائية تُضاف: الواجهة الخلفية وقاعدة البيانات، الحسابات والأدوار (مدير، مؤطّر، شاب)، فضاء إدارة المحتوى، دمج نماذج UX/UI المقدَّمة، الاستضافة مع SSL والنسخ الاحتياطي.'
 });
 
-/* ---------------- lessons = levels of the SignoBot path ---------------- */
-Object.assign(I18N.fr, {
-  explode: 'Vue éclatée',
-  tdr2Title: 'Lot 02 · Kits SignoBot',
-  tdr2Items: [
-    ['Carte PCB compatible Arduino', 'ATmega328P, USB-C (CH340), régulateur 5 V, protections, connecteurs servo et extensions.'],
-    ['Firmware et autotest', 'Firmware SignoBot et programme d’autotest lancé sur chaque kit avant la livraison.'],
-    ['Support imprimé en 3D', 'Logements des modules, fixation et protection des composants, zones séparées.'],
-    ['Braille et relief', 'Étiquettes braille, une forme en relief par zone, couleurs très contrastées.'],
-    ['Compatibilité avec le Hub', 'Même brochage que les niveaux du Hub : le code simulé tourne tel quel sur le kit.'],
-    ['Tests et documentation', 'Rapport de tests des 20 kits, fiche technique et guide de raccordement.']
-  ]
-});
-Object.assign(I18N.ar, {
-  explode: 'عرض مفكَّك',
-  tdr2Title: 'القسط 02 · عُدد SignoBot',
-  tdr2Items: [
-    ['لوحة PCB متوافقة مع Arduino', 'ATmega328P، منفذ USB-C (CH340)، منظّم 5 V، حمايات، موصلات للسيرفو والتوسعات.'],
-    ['البرنامج الثابت والاختبار الذاتي', 'برنامج SignoBot الثابت وبرنامج اختبار ذاتي يُشغَّل على كل عُدّة قبل التسليم.'],
-    ['حامل مطبوع ثلاثي الأبعاد', 'أماكن مخصّصة للوحدات، تثبيت المكوّنات وحمايتها، مناطق منفصلة.'],
-    ['برايل وعلامات بارزة', 'ملصقات برايل، شكل بارز لكل منطقة، ألوان عالية التباين.'],
-    ['التوافق مع المنصة', 'نفس توزيع المنافذ في مستويات المنصة: الكود المحاكى يعمل كما هو على العُدّة.'],
-    ['الاختبارات والتوثيق', 'تقرير اختبارات العُدد العشرين، بطاقة تقنية ودليل التوصيل.']
-  ]
-});
+/* ---------------- lessons = levels of the Arduino path ---------------- */
 Object.assign(I18N.fr, {
   serial: 'Messages de la carte', analyzer: 'Signaux des broches',
   a11ySub: 'Adaptez la page à vos besoins', a11yProfiles: 'Profils rapides', a11ySettings: 'Réglages',
@@ -805,7 +753,7 @@ Object.assign(I18N.ar, {
   a11ySub: 'كيّف الصفحة حسب احتياجاتك', a11yProfiles: 'ملفات جاهزة', a11ySettings: 'الإعدادات',
   pVision: 'البصر', pRead: 'القراءة', pCalm: 'الهدوء'
 });
-const LESSON_IDS = ['feu', 'radar', 'barriere', 'kit'];
+const LESSON_IDS = ['feu', 'radar', 'barriere'];
 let cur = 'feu';
 { const h = (location.hash || '').slice(1); if (LESSON_IDS.includes(h)) cur = h; }
 const LES = {
@@ -830,8 +778,8 @@ const LES = {
       codeHint: 'Faites glisser le curseur Distance : la carte mesure, écrit la distance et choisit la LED. Plus l’obstacle est proche, plus les bips sont rapides.',
       wRows: [['D6', 'TRIG du HC-SR04'], ['D5', 'ECHO du HC-SR04'], ['5V', 'VCC du HC-SR04'], ['GND', 'GND du HC-SR04 et rail bleu (−)'], ['D10 · D9 · D8', 'LED rouge, jaune, verte (comme au niveau 1)'], ['D11', 'Buzzer']],
       ohm: '<strong>Comment le capteur mesure ?</strong> Il envoie une salve d’ultrasons à 40 kHz et chronomètre l’écho. Le son parcourt environ 0,034 cm par microseconde, aller et retour : <b>distance = durée × 0,034 / 2</b>. Un écho de 1 760 µs donne 30 cm.',
-      mat: ['1 kit SignoBot (compatible Arduino Uno)', '1 capteur à ultrasons HC-SR04', '3 LED et 3 résistances 220 Ω', '1 buzzer passif', '10 fils de connexion'],
-      steps: ['Gardez le montage du niveau 1 (LED sur D10, D9, D8 et buzzer sur D11).', 'Branchez le HC-SR04 : VCC au 5V, GND au GND, TRIG sur D6 et ECHO sur D5.', 'Copiez le code ou cliquez sur « Vérifier et envoyer au kit SignoBot ».', 'Ouvrez le moniteur série à 9600 bauds et approchez la main du capteur.', 'Le capteur voit de 2 cm à environ 4 m. Visez une surface plate : un objet mou ou penché renvoie mal l’écho.'],
+      mat: ['1 carte Arduino Uno + câble USB', '1 capteur à ultrasons HC-SR04', '3 LED et 3 résistances 220 Ω', '1 buzzer passif', '10 fils de connexion'],
+      steps: ['Gardez le montage du niveau 1 (LED sur D10, D9, D8 et buzzer sur D11).', 'Branchez le HC-SR04 : VCC au 5V, GND au GND, TRIG sur D6 et ECHO sur D5.', 'Copiez le code ou cliquez sur « Vérifier et envoyer à la carte ».', 'Ouvrez le moniteur série à 9600 bauds et approchez la main du capteur.', 'Le capteur voit de 2 cm à environ 4 m. Visez une surface plate : un objet mou ou penché renvoie mal l’écho.'],
       labels: Object.assign({}, I18N.fr.labels, { sonar: 'HC-SR04', wall: 'Obstacle' }),
       comments: ['// Radar de recul : HC-SR04 + 3 LED + buzzer', '// Renvoie la distance en centimètres'],
       sceneAlt: 'Modèle 3D : carte compatible Arduino Uno, capteur à ultrasons HC-SR04 face à un obstacle mobile, trois LED et un buzzer',
@@ -847,8 +795,8 @@ const LES = {
       codeHint: 'حرّك مؤشر المسافة: تقيس اللوحة المسافة وتطبعها وتختار المصباح. كلما اقترب العائق صارت الصفارات أسرع.',
       wRows: [['D6', 'منفذ TRIG في HC-SR04'], ['D5', 'منفذ ECHO في HC-SR04'], ['5V', 'منفذ VCC في HC-SR04'], ['GND', 'منفذ GND في HC-SR04 والخط الأزرق (−)'], ['D10 · D9 · D8', 'المصابيح الأحمر والأصفر والأخضر (كما في المستوى 1)'], ['D11', 'الـ buzzer']],
       ohm: '<strong>كيف يقيس الحساس؟</strong> يرسل نبضة موجات فوق صوتية بتردد 40 kHz ويقيس زمن الصدى. يقطع الصوت حوالي 0.034 cm في كل ميكروثانية ذهاباً وإياباً: <b>المسافة = المدة × 0.034 / 2</b>. صدى مدته 1760 µs يعني 30 cm.',
-      mat: ['عُدّة SignoBot (متوافقة مع Arduino Uno)', 'حساس موجات فوق صوتية HC-SR04', '3 مصابيح LED و3 مقاومات 220 Ω', 'buzzer سلبي', '10 أسلاك توصيل'],
-      steps: ['احتفظ بتركيب المستوى 1 (المصابيح على D10 وD9 وD8 والـ buzzer على D11).', 'وصّل HC-SR04: VCC إلى 5V، وGND إلى GND، وTRIG إلى D6، وECHO إلى D5.', 'انسخ الكود أو اضغط «تحقّق وأرسل إلى عُدّة SignoBot».', 'افتح الشاشة التسلسلية على 9600 باود وقرّب يدك من الحساس.', 'يرى الحساس من 2 cm إلى حوالي 4 m. وجّهه نحو سطح مستوٍ: الأجسام اللينة أو المائلة تعكس الصدى بشكل ضعيف.'],
+      mat: ['لوحة Arduino Uno مع كابل USB', 'حساس موجات فوق صوتية HC-SR04', '3 مصابيح LED و3 مقاومات 220 Ω', 'buzzer سلبي', '10 أسلاك توصيل'],
+      steps: ['احتفظ بتركيب المستوى 1 (المصابيح على D10 وD9 وD8 والـ buzzer على D11).', 'وصّل HC-SR04: VCC إلى 5V، وGND إلى GND، وTRIG إلى D6، وECHO إلى D5.', 'انسخ الكود أو اضغط «تحقّق وأرسل إلى اللوحة».', 'افتح الشاشة التسلسلية على 9600 باود وقرّب يدك من الحساس.', 'يرى الحساس من 2 cm إلى حوالي 4 m. وجّهه نحو سطح مستوٍ: الأجسام اللينة أو المائلة تعكس الصدى بشكل ضعيف.'],
       labels: Object.assign({}, I18N.ar.labels, { sonar: 'HC-SR04', wall: 'عائق' }),
       comments: ['// رادار الركن: HC-SR04 + 3 مصابيح + buzzer', '// ترجع المسافة بالسنتيمتر'],
       sceneAlt: 'نموذج ثلاثي الأبعاد: لوحة متوافقة مع Arduino Uno وحساس HC-SR04 أمام عائق متحرك وثلاثة مصابيح وbuzzer',
@@ -866,8 +814,8 @@ const LES = {
       codeHint: 'Appuyez sur le bouton D2 (dans la scène ou avec le bouton sous la maquette). La boucle for fait tourner le servo de 5° en 5° : c’est ce qui rend le mouvement doux.',
       wRows: [['D3', 'Fil orange (signal) du servo SG90'], ['5V', 'Fil rouge du servo'], ['GND', 'Fil marron du servo et rail bleu (−)'], ['D2', 'Bouton (l’autre patte va au GND)'], ['D10 · D8', 'LED rouge et LED verte']],
       ohm: '<strong>Comment le servo connaît son angle ?</strong> La broche D3 envoie une impulsion toutes les 20 ms. Sa durée donne l’angle : <b>1 ms ≈ 0°, 1,5 ms ≈ 90°, 2 ms ≈ 180°</b>. La bibliothèque Servo.h calcule ces impulsions pour vous avec write(angle).',
-      mat: ['1 kit SignoBot (compatible Arduino Uno)', '1 servomoteur SG90', '1 bouton poussoir', '2 LED et 2 résistances 220 Ω', 'Fils de connexion'],
-      steps: ['Branchez le servo : fil marron au GND, fil rouge au 5V, fil orange sur D3.', 'Gardez le bouton sur D2 et les LED rouge (D10) et verte (D8).', 'Fixez un bras en carton ou en plastique sur le palonnier du servo.', 'Vérifiez et envoyez le code au kit, puis appuyez sur le bouton.', 'Si le servo tremble, alimentez-le avec une source 5 V séparée et reliez les GND.'],
+      mat: ['1 carte Arduino Uno + câble USB', '1 servomoteur SG90', '1 bouton poussoir', '2 LED et 2 résistances 220 Ω', 'Fils de connexion'],
+      steps: ['Branchez le servo : fil marron au GND, fil rouge au 5V, fil orange sur D3.', 'Gardez le bouton sur D2 et les LED rouge (D10) et verte (D8).', 'Fixez un bras en carton ou en plastique sur le palonnier du servo.', 'Vérifiez et envoyez le code à la carte, puis appuyez sur le bouton.', 'Si le servo tremble, alimentez-le avec une source 5 V séparée et reliez les GND.'],
       labels: Object.assign({}, I18N.fr.labels, { servo: 'Servo SG90 · D3', arm: 'Barrière' }),
       comments: ['// Barrière automatique : servo SG90 + bouton', '// Ouvre la barrière de 0° à 90°, attend, puis la referme'],
       sceneAlt: 'Modèle 3D : carte compatible Arduino Uno, bouton, LED et servomoteur SG90 qui lève une barrière rayée',
@@ -883,8 +831,8 @@ const LES = {
       codeHint: 'اضغط الزر D2 (في المشهد أو بالزر تحت النموذج). حلقة for تدير السيرفو 5° في كل مرة: هذا ما يجعل الحركة سلسة.',
       wRows: [['D3', 'السلك البرتقالي (الإشارة) للسيرفو SG90'], ['5V', 'السلك الأحمر للسيرفو'], ['GND', 'السلك البني للسيرفو والخط الأزرق (−)'], ['D2', 'الزر (الساق الأخرى إلى GND)'], ['D10 · D8', 'المصباح الأحمر والمصباح الأخضر']],
       ohm: '<strong>كيف يعرف السيرفو زاويته؟</strong> يرسل المنفذ D3 نبضة كل 20 ms، ومدتها تحدد الزاوية: <b>1 ms ≈ 0°، 1.5 ms ≈ 90°، 2 ms ≈ 180°</b>. مكتبة Servo.h تحسب هذه النبضات عنك بالدالة write(angle).',
-      mat: ['عُدّة SignoBot (متوافقة مع Arduino Uno)', 'محرك سيرفو SG90', 'زر ضغط', 'مصباحان ومقاومتان 220 Ω', 'أسلاك توصيل'],
-      steps: ['وصّل السيرفو: السلك البني إلى GND، والأحمر إلى 5V، والبرتقالي إلى D3.', 'احتفظ بالزر على D2 وبالمصباحين الأحمر (D10) والأخضر (D8).', 'ثبّت ذراعاً من الورق المقوى أو البلاستيك على رأس السيرفو.', 'تحقّق من الكود وأرسله إلى العُدّة، ثم اضغط الزر.', 'إذا اهتز السيرفو، غذِّه بمصدر 5 V منفصل واربط GND معاً.'],
+      mat: ['لوحة Arduino Uno مع كابل USB', 'محرك سيرفو SG90', 'زر ضغط', 'مصباحان ومقاومتان 220 Ω', 'أسلاك توصيل'],
+      steps: ['وصّل السيرفو: السلك البني إلى GND، والأحمر إلى 5V، والبرتقالي إلى D3.', 'احتفظ بالزر على D2 وبالمصباحين الأحمر (D10) والأخضر (D8).', 'ثبّت ذراعاً من الورق المقوى أو البلاستيك على رأس السيرفو.', 'تحقّق من الكود وأرسله إلى اللوحة، ثم اضغط الزر.', 'إذا اهتز السيرفو، غذِّه بمصدر 5 V منفصل واربط GND معاً.'],
       labels: Object.assign({}, I18N.ar.labels, { servo: 'سيرفو SG90 · D3', arm: 'الحاجز' }),
       comments: ['// الحاجز الآلي: سيرفو SG90 + زر', '// يفتح الحاجز من 0° إلى 90°، ينتظر، ثم يغلقه'],
       sceneAlt: 'نموذج ثلاثي الأبعاد: لوحة متوافقة مع Arduino Uno وزر ومصابيح ومحرك سيرفو SG90 يرفع حاجزاً مخططاً',
@@ -895,47 +843,6 @@ const LES = {
         ['لماذا نستعمل INPUT_PULLUP للزر؟', ['لتغذية السيرفو', 'يبقى المنفذ HIGH ما دمنا لا نضغط', 'لجعل المصباح يومض'], 1]
       ] }
   }
-};
-const KIT_LABELS_FR = { k_mcu: 'ATmega328P', k_usb: 'USB-C · CH340', k_led: '3 LED · D10 D9 D8', k_buz: 'Buzzer · D11', k_us: 'HC-SR04 · D6 D5', k_btn: 'Bouton · D2', k_srv: 'Servo SG90 · D3', k_brl: 'Braille + relief', k_ext: 'A0–A3 · I²C', k_pwr: '5 V · AMS1117' };
-LES.kit = {
-  fr: { navSub: 'PCB · impression 3D · braille', eyebrow: 'Lot 02 · Plateforme robotique inclusive', title: 'Kit SignoBot',
-    lede: 'Le kit physique que programment les jeunes : une carte compatible Arduino Uno posée sur un support imprimé en 3D, avec des modules repérés en braille et par des formes en relief. Le firmware d’autotest vérifie chaque module avant la livraison.',
-    chips: ['Lot 02', '20 kits', 'Braille · relief'],
-    codeHint: 'Ce firmware d’autotest vérifie les LED, le buzzer, le servo, le capteur et le bouton. Il tourne sur chacun des 20 kits avant la livraison. Essayez la vue éclatée en haut de la maquette.',
-    wHead: ['Broche', 'Module du kit', 'Repère'],
-    wRows: [['D10 · D9 · D8', '3 LED 10 mm : rouge, jaune, verte'], ['D11', 'Buzzer passif'], ['D2', 'Gros bouton poussoir (INPUT_PULLUP)'], ['D3', 'Connecteur servo 3 broches + SG90 sur cadran'], ['D6 · D5', 'Capteur à ultrasons HC-SR04 (TRIG, ECHO)'], ['A0–A3 · I²C', 'Connecteurs d’extension pour d’autres modules'], ['USB-C', 'Programmation depuis le Hub (CH340, UART 115200)'], ['6–12 V', 'Bornier d’alimentation, régulateur 5 V AMS1117, fusible réarmable']],
-    ohm: '<strong>Même brochage que dans le Hub.</strong> Les programmes des niveaux 1 à 3 et ceux faits avec les blocs tournent sans modification sur le kit : on simule dans le Hub, puis on envoie <b>le même code</b> à la carte.',
-    gMat: 'Contenu de chaque kit', gSteps: 'Fabrication des 20 kits',
-    mat: ['Support imprimé en 3D (PLA), zones en relief et étiquettes braille', 'Carte PCB SignoBot : ATmega328P, USB-C (CH340), régulateur 5 V, fusible', '3 LED 10 mm, 1 buzzer, 1 gros bouton, 1 servo SG90 sur cadran, 1 capteur HC-SR04', 'Connecteurs d’extension A0–A3 et I²C', 'Câble USB-C, fiche technique en gros caractères et en braille'],
-    steps: ['Conception du schéma et du PCB, fabrication et soudure des cartes.', 'Impression 3D des supports : logements des modules, formes en relief, étiquettes braille.', 'Assemblage : fixation de la carte et des modules, câblage, protection des composants.', 'Installation du firmware SignoBot et du programme d’autotest.', 'Test de chaque kit (LED, buzzer, servo, capteur, bouton, liaison USB avec le Hub) et rapport de tests.'],
-    labels: KIT_LABELS_FR,
-    comments: ['// Autotest SignoBot : vérifie chaque module du kit', '// Lancé sur les 20 kits avant la livraison'],
-    sceneAlt: 'Modèle 3D du kit SignoBot : support imprimé en 3D avec étiquettes braille et formes en relief, carte PCB, 3 LED, buzzer, gros bouton, servomoteur sur cadran et capteur à ultrasons',
-    anAlt: 'Chronogramme des broches D10, D9, D8, D11, D3 (servo) et D2 (bouton)', brailleTitle: '⠎⠊⠛⠝⠕⠃⠕⠞',
-    quiz: [
-      ['À quoi servent les points en relief près de chaque module ?', ['À décorer le support', 'À lire le nom du module en braille', 'À aérer la carte'], 1],
-      ['Pourquoi le kit a-t-il le même brochage que le Hub ?', ['Le code simulé tourne tel quel sur le kit', 'Pour économiser des fils', 'Ce n’est pas utile'], 0],
-      ['Quand lance-t-on le programme d’autotest ?', ['Jamais', 'Seulement en cas de panne', 'Sur chaque kit avant la livraison'], 2]
-    ] },
-  ar: { navSub: 'PCB · طباعة ثلاثية الأبعاد · برايل', eyebrow: 'القسط 02 · منصة روبوتية دامجة', title: 'عُدّة SignoBot',
-    lede: 'العُدّة المادية التي يبرمجها الشباب: لوحة متوافقة مع Arduino Uno على حامل مطبوع ثلاثي الأبعاد، ووحدات معلَّمة بالبرايل وبأشكال بارزة. برنامج الاختبار الذاتي يتحقق من كل وحدة قبل التسليم.',
-    chips: ['القسط 02', '20 عُدّة', 'برايل · علامات بارزة'],
-    codeHint: 'برنامج الاختبار الذاتي هذا يتحقق من المصابيح والـ buzzer والسيرفو والحساس والزر. يُشغَّل على كل عُدّة من العُدد العشرين قبل التسليم. جرّب العرض المفكَّك أعلى النموذج.',
-    wHead: ['المنفذ', 'وحدة العُدّة', 'العلامة'],
-    wRows: [['D10 · D9 · D8', '3 مصابيح 10 mm: أحمر، أصفر، أخضر'], ['D11', 'buzzer سلبي'], ['D2', 'زر ضغط كبير (INPUT_PULLUP)'], ['D3', 'موصل سيرفو بـ3 منافذ + SG90 على قرص مدرّج'], ['D6 · D5', 'حساس الموجات فوق الصوتية HC-SR04 (TRIG، ECHO)'], ['A0–A3 · I²C', 'موصلات توسعة لوحدات أخرى'], ['USB-C', 'البرمجة من المنصة (CH340، UART 115200)'], ['6–12 V', 'مربط التغذية، منظّم 5 V AMS1117، صمام قابل لإعادة الضبط']],
-    ohm: '<strong>نفس توزيع المنافذ في المنصة.</strong> برامج المستويات 1 إلى 3 والبرامج المصنوعة بالبلوكات تعمل دون تعديل على العُدّة: نحاكي في المنصة ثم نرسل <b>نفس الكود</b> إلى اللوحة.',
-    gMat: 'محتوى كل عُدّة', gSteps: 'تصنيع العُدد العشرين',
-    mat: ['حامل مطبوع ثلاثي الأبعاد (PLA) بمناطق بارزة وملصقات برايل', 'لوحة SignoBot: ATmega328P، USB-C (CH340)، منظّم 5 V، صمام', '3 مصابيح 10 mm، buzzer، زر كبير، سيرفو SG90 على قرص، حساس HC-SR04', 'موصلات توسعة A0–A3 وI²C', 'كابل USB-C وبطاقة تقنية بحروف كبيرة وبالبرايل'],
-    steps: ['تصميم المخطط ولوحة PCB، ثم تصنيع اللوحات ولحامها.', 'الطباعة ثلاثية الأبعاد للحوامل: أماكن الوحدات، الأشكال البارزة، ملصقات البرايل.', 'التركيب: تثبيت اللوحة والوحدات، التوصيل، حماية المكوّنات.', 'تثبيت برنامج SignoBot الثابت وبرنامج الاختبار الذاتي.', 'اختبار كل عُدّة (المصابيح، الـ buzzer، السيرفو، الحساس، الزر، الاتصال بالمنصة عبر USB) وكتابة تقرير الاختبارات.'],
-    labels: Object.assign({}, KIT_LABELS_FR, { k_btn: 'زر · D2', k_brl: 'برايل + علامات بارزة' }),
-    comments: ['// الاختبار الذاتي لـ SignoBot: يتحقق من كل وحدة في العُدّة', '// يُشغَّل على العُدد العشرين قبل التسليم'],
-    sceneAlt: 'نموذج ثلاثي الأبعاد لعُدّة SignoBot: حامل مطبوع بملصقات برايل وأشكال بارزة، لوحة PCB، 3 مصابيح، buzzer، زر كبير، سيرفو على قرص مدرّج وحساس موجات فوق صوتية',
-    anAlt: 'مخطط زمني للمنافذ D10 وD9 وD8 وD11 وD3 (السيرفو) وD2 (الزر)', brailleTitle: '⠎⠊⠛⠝⠕⠃⠕⠞',
-    quiz: [
-      ['ما فائدة النقاط البارزة قرب كل وحدة؟', ['تزيين الحامل', 'قراءة اسم الوحدة بالبرايل', 'تهوية اللوحة'], 1],
-      ['لماذا للعُدّة نفس توزيع المنافذ في المنصة؟', ['ليعمل الكود المحاكى كما هو على العُدّة', 'لتوفير الأسلاك', 'لا فائدة من ذلك'], 0],
-      ['متى نشغّل برنامج الاختبار الذاتي؟', ['أبداً', 'فقط عند العطب', 'على كل عُدّة قبل التسليم'], 2]
-    ] }
 };
 /* per-lesson settings that don't depend on the language */
 const LM = {
@@ -951,10 +858,6 @@ const LM = {
     file: 'barriere_servo.ino', code: c => servoCode(c), gen: () => servoGen(), blocks: true,
     wKeys: ['srv', '', 'gnd', 'btn', 'r'], wSw: ['#E8742A', '#d0453c', '#6b4a2b', 'var(--blue)', 'var(--red)'],
     target: [1.1, 0.5, 0.4], dist: 16.5, icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="13" width="6" height="8" rx="1"/><path d="M6 13 20 4"/><path d="m10.5 10.2 1.6 2.4M15 7.3l1.6 2.4"/></svg>' },
-  kit: { sets: ['kit'], ch: [10, 9, 8, 11, 3, 2], chTok: ['--red', '--yellow', '--green', '--violet', '#E8742A', '--blue'], pins: 'ATmega328P · USB-C',
-    file: 'signobot_autotest.ino', code: c => kitCode(c), gen: () => kitGen(), blocks: true,
-    wKeys: [], wSw: ['var(--red)', 'var(--violet)', 'var(--blue)', '#E8742A', '#22A6B3', '#8EA1AB', '#20262b', '#d0453c'],
-    target: [0, 0.7, 0.2], dist: 12, icon: '<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="2.4"/><circle cx="16" cy="5" r="1.2"/><circle cx="8" cy="12" r="2.4"/><circle cx="16" cy="12" r="2.4"/><circle cx="8" cy="19" r="1.2"/><circle cx="16" cy="19" r="2.4"/></svg>' }
 };
 LM.feu.accent = '#D8433A'; LM.radar.accent = '#1F9AA8'; LM.barriere.accent = '#E0702A';
 let _tKey = '', _t = null;
@@ -1081,50 +984,6 @@ const servoCode = c => [
   '  }',
   '}'
 ];
-const kitCode = c => [
-  c[0],
-  c[1],
-  '#include <Servo.h>',
-  '',
-  'Servo bras;',
-  'const int LEDS[] = {10, 9, 8};',
-  'const int BUZZER = 11, BOUTON = 2, TRIG = 6, ECHO = 5;',
-  '',
-  'void setup() {',
-  '  Serial.begin(115200);',
-  '  bras.attach(3);',
-  '  pinMode(BOUTON, INPUT_PULLUP);',
-  '  pinMode(TRIG, OUTPUT);',
-  '  pinMode(ECHO, INPUT);',
-  '  for (int i = 0; i < 3; i++) pinMode(LEDS[i], OUTPUT);',
-  '  Serial.println("SignoBot v1.0 - autotest");',
-  '}',
-  '',
-  'void loop() {',
-  '  for (int i = 0; i < 3; i++) {      // 1. LED',
-  '    digitalWrite(LEDS[i], HIGH);',
-  '    delay(250);',
-  '    digitalWrite(LEDS[i], LOW);',
-  '  }',
-  '  tone(BUZZER, 880, 150);            // 2. buzzer',
-  '  delay(200);',
-  '  bras.write(180);                   // 3. servo',
-  '  delay(500);',
-  '  bras.write(0);',
-  '  delay(500);',
-  '  digitalWrite(TRIG, HIGH);          // 4. HC-SR04',
-  '  delayMicroseconds(10);',
-  '  digitalWrite(TRIG, LOW);',
-  '  long cm = pulseIn(ECHO, HIGH) * 0.034 / 2;',
-  '  Serial.print("Distance : ");',
-  '  Serial.println(cm);',
-  '  if (digitalRead(BOUTON) == LOW) {  // 5. D2',
-  '    Serial.println("Bouton OK");',
-  '  }',
-  '  Serial.println("Autotest OK");',
-  '  delay(1000);',
-  '}'
-];
 let codeLines = [];
 let lineEls = [];
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -1224,8 +1083,6 @@ function applyLang() {
   $('#tab-blocks').hidden = !lm.blocks;
   $('#btn-press').hidden = !(cur === 'feu' || cur === 'barriere' || cur === 'kit');
   $('#dist-ctl').hidden = !(cur === 'radar' || cur === 'kit');
-  $('#btn-explode').hidden = cur !== 'kit';
-  $('#btn-explode').title = t.explode; $('#btn-explode').setAttribute('aria-label', t.explode);
   $$('#view-seg [data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view));
   renderNav(); renderQuiz(); renderEdu();
   rebuildBlockly();
@@ -1324,14 +1181,6 @@ function renderEdu() {
       <td><span class="meter" role="img" aria-label="${r[4]} %"><i style="width:${r[4]}%"></i></span> ${r[4]} %</td><td>${fmt(r[5])}</td></tr>`).join('')}
     </tbody></table></div>`;
 }
-function renderTdr() {
-  const t = T();
-  $('#tdr').innerHTML = `<h2>${esc(t.tdrTitle)}</h2><p class="lede">${esc(t.tdrSub)}</p>
-    <ul class="tdr-grid">${t.tdrItems.map(([h, p]) => `<li><span class="tick" aria-hidden="true">${CHECK}</span><div><b>${esc(h)}</b><p>${esc(p)}</p></div></li>`).join('')}</ul>
-    <p class="note">${esc(t.tdrNext)}</p>
-    <h2>${esc(t.tdr2Title)} <a class="tdr-link" href="#kit">${esc(LES.kit[lang].title)} →</a></h2>
-    <ul class="tdr-grid">${t.tdr2Items.map(([h, p]) => `<li><span class="tick" aria-hidden="true">${CHECK}</span><div><b>${esc(h)}</b><p>${esc(p)}</p></div></li>`).join('')}</ul>`;
-}
 $$('#view-seg [data-view]').forEach(b => b.addEventListener('click', () => {
   view = b.dataset.view;
   $$('#view-seg [data-view]').forEach(x => x.setAttribute('aria-pressed', x.dataset.view === view));
@@ -1356,7 +1205,7 @@ function setLesson(id) {
 addEventListener('hashchange', () => setLesson(location.hash.slice(1)));
 $('#dist').addEventListener('input', e => { sim.dist = +e.target.value; $('#dist-out').textContent = sim.dist + ' cm'; });
 
-/* verify, then "send" to the (simulated) SignoBot kit */
+/* verify, then "send" to the (simulated) Arduino board */
 const xfer = $('#xfer');
 let xferBusy = false, xferFrom = 'lesson';
 function openXfer(from) {
@@ -1408,7 +1257,7 @@ $('#xfer-go').addEventListener('click', async () => {
   mark(1, 'ok');
   // 3. connect
   mark(2, 'run'); await sleep(600);
-  say('✓ SignoBot · /dev/ttyUSB0 · 115200 baud'); mark(2, 'ok');
+  say('✓ Arduino Uno · COM3 · 115200 baud'); mark(2, 'ok');
   // 4. upload with a progress bar
   mark(3, 'run');
   for (let p = 0; p <= 100; p += 20) { lis[3].dataset.pct = p + ' %'; await sleep(160); }
@@ -1569,44 +1418,6 @@ function* servoGen() {
     yield* sweep(forClose, 90, 0);
     yield* step(L('digitalWrite(VERT, LOW)'), 60, () => setPin(8, 0));
     yield* step(L('digitalWrite(ROUGE, HIGH)', forClose), 60, () => setPin(10, 1));
-  }
-}
-function* kitGen() {
-  const L = lineOf;
-  player.phase = 'setup';
-  yield* step(L('Serial.begin'), 200);
-  yield* step(L('bras.attach'), 150);
-  for (const s of ['pinMode(BOUTON', 'pinMode(TRIG', 'pinMode(ECHO', 'pinMode(LEDS']) yield* step(L(s), 100);
-  yield* step(L('Serial.println("SignoBot'), 200, () => serialPrint('SignoBot v1.0 - autotest'));
-  player.phase = 'loop';
-  const forL = L('for (int i = 0; i < 3; i++) {'), w0 = L('bras.write(0)');
-  for (;;) {
-    player.loopN++;
-    for (const p of [10, 9, 8]) {
-      yield* step(forL, 30);
-      yield* step(forL + 1, 40, () => setPin(p, 1));
-      yield* step(forL + 2, 250, null, true);
-      yield* step(forL + 3, 40, () => setPin(p, 0));
-    }
-    yield* step(L('tone(BUZZER'), 150, () => toneStart(880));
-    toneStop();
-    yield* step(L('delay(200)'), 50, null, true);
-    yield* step(L('bras.write(180)'), 60, () => setServo(180));
-    yield* step(L('delay(500)'), 500, null, true);
-    yield* step(w0, 60, () => setServo(0));
-    yield* step(L('delay(500)', w0), 500, null, true);
-    yield* step(L('digitalWrite(TRIG, HIGH)'), 40, () => { setPin(6, 1); sonarPing(); });
-    yield* step(L('delayMicroseconds(10)'), 20);
-    yield* step(L('digitalWrite(TRIG, LOW)'), 30, () => setPin(6, 0));
-    const d = Math.round(sim.dist);
-    yield* step(L('long cm'), 140 + d * 3, () => setPin(5, 1));
-    setPin(5, 0);
-    yield* step(L('Serial.print("Distance'), 40);
-    yield* step(L('Serial.println(cm)'), 40, () => serialPrint(`Distance : ${d}`));
-    yield* step(L('if (digitalRead(BOUTON)'), 60);
-    if (btnPressed) yield* step(L('Serial.println("Bouton OK")'), 60, () => serialPrint('Bouton OK'));
-    yield* step(L('Serial.println("Autotest OK")'), 60, () => serialPrint('Autotest OK'));
-    yield* step(L('delay(1000)'), 1000, null, true);
   }
 }
 function tickPlayer(dtMs) {
@@ -2488,133 +2299,6 @@ function build3D() {
   const VWIRE = [{ key: 'srv', pin: 3, color: 0xe8742a, s: new V(PX, 0.83, digZ(14)), e: new V(VX + 0.3, 0.55, VZ - 0.32), noEnd: true }];
   VWIRE.forEach((W, k) => { makeWire(W, k); W.geo.setDrawRange(0, W.total); });
 
-  /* ---- Lot 02: the SignoBot kit (3D-printed tray + PCB + modules, braille and relief markers) ---- */
-  const kitBase = new THREE.Group(), kitPcb = new THREE.Group(), kitMods = new THREE.Group();
-  SETS.kit.add(kitBase, kitPcb, kitMods);
-  const roundedSlab = (w, d, h, r, mat, parent, x = 0, y = 0, z = 0) => {
-    const s = new THREE.Shape(), x0 = -w / 2, z0 = -d / 2;
-    s.moveTo(x0 + r, z0); s.lineTo(x0 + w - r, z0); s.quadraticCurveTo(x0 + w, z0, x0 + w, z0 + r);
-    s.lineTo(x0 + w, z0 + d - r); s.quadraticCurveTo(x0 + w, z0 + d, x0 + w - r, z0 + d);
-    s.lineTo(x0 + r, z0 + d); s.quadraticCurveTo(x0, z0 + d, x0, z0 + d - r);
-    s.lineTo(x0, z0 + r); s.quadraticCurveTo(x0, z0, x0 + r, z0);
-    const g = new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: true, bevelSize: 0.04, bevelThickness: 0.04, bevelSegments: 2, curveSegments: 8 });
-    g.rotateX(Math.PI / 2); g.translate(0, h, 0);
-    return mesh(g, mat, x, y, z, parent);
-  };
-  const KY = 0.505;                                 // top of the PCB
-  const pla = std(0x2f3439, 0.85), plaYellow = std(0xf2c230, 0.6), plaLight = std(0xe9e4d8, 0.8);
-  // printed tray, a yellow high-contrast rim around the PCB well, and the front "reading strip"
-  roundedSlab(7.4, 5.8, 0.42, 0.45, pla, kitBase);
-  [[0, -2.42, 6.1, 0.08], [0, 1.32, 6.1, 0.08]].forEach(([x, z, w, d]) => mesh(new THREE.BoxGeometry(w, 0.1, d), plaYellow, x, 0.5, z, kitBase));
-  [[-3.02, -0.55], [3.02, -0.55]].forEach(([x, z]) => mesh(new THREE.BoxGeometry(0.08, 0.1, 3.82), plaYellow, x, 0.5, z, kitBase));
-  // braille labels (raised dots) with one relief shape per zone
-  const BR = { a: [1], b: [1, 2], c: [1, 4], d: [1, 4, 5], e: [1, 5], g: [1, 2, 4, 5], i: [2, 4], l: [1, 2, 3], n: [1, 3, 4, 5], o: [1, 3, 5], r: [1, 2, 3, 5], s: [2, 3, 4], t: [2, 3, 4, 5], u: [1, 3, 6], v: [1, 2, 3, 6], b2: [] };
-  const PLATES = [['led', -1.9, 1.85, 'circle'], ['sonar', 0, 1.85, 'triangle'], ['bouton', 1.85, 1.85, 'square'], ['son', -1.9, 2.45, 'ring'], ['servo', 1.85, 2.45, 'diamond'], ['usb', 0, 2.45, null]];
-  const dotPos = [];
-  const CELL = 0.22, DX = 0.09;
-  PLATES.forEach(([word, cx, cz, shape]) => {
-    const w = word.length * CELL + 0.16;
-    mesh(new THREE.BoxGeometry(w, 0.05, 0.38), plaLight, cx, 0.485, cz, kitBase);
-    [...word].forEach((ch, i) => {
-      const x0 = cx - w / 2 + 0.12 + i * CELL;
-      (BR[ch] || []).forEach(d => { const col = d > 3 ? 1 : 0, row = (d - 1) % 3; dotPos.push([x0 + col * DX, cz - DX + row * DX]); });
-    });
-    const sx = cx - w / 2 - 0.26;
-    if (shape === 'circle') mesh(new THREE.CylinderGeometry(0.13, 0.13, 0.1, 24), plaYellow, sx, 0.5, cz, kitBase);
-    if (shape === 'ring') mesh(new THREE.TorusGeometry(0.11, 0.035, 8, 24), plaYellow, sx, 0.49, cz, kitBase).rotation.x = Math.PI / 2;
-    if (shape === 'square') mesh(new THREE.BoxGeometry(0.24, 0.1, 0.24), plaYellow, sx, 0.5, cz, kitBase);
-    if (shape === 'diamond') mesh(new THREE.BoxGeometry(0.2, 0.1, 0.2), plaYellow, sx, 0.5, cz, kitBase).rotation.y = Math.PI / 4;
-    if (shape === 'triangle') mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.1, 3), plaYellow, sx, 0.5, cz, kitBase);
-  });
-  const dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.03, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), std(0x2f3439, 0.6), dotPos.length);
-  dotPos.forEach(([x, z], i) => { mtx.makeTranslation(x, 0.51, z); dots.setMatrixAt(i, mtx); });
-  dots.castShadow = true; kitBase.add(dots);
-  // PCB with its silkscreen
-  const kitTex = canvasTex(1160, 720, (g, w, h) => {
-    g.fillStyle = '#173a6a'; g.fillRect(0, 0, w, h);
-    g.strokeStyle = 'rgba(255,255,255,0.08)'; g.lineWidth = 3;
-    for (let i = 0; i < 14; i++) { g.beginPath(); g.moveTo(80 + i * 70, 640); g.lineTo(120 + i * 70, 420); g.lineTo(560, 380); g.stroke(); }
-    const X = x => (x + 2.9) * 200, Z = z => (z + 2.35) * 200;
-    g.strokeStyle = '#f2c230'; g.lineWidth = 5; g.setLineDash([18, 10]);
-    [[-2.8, -1.0, -1.2, 1.2], [-0.85, 0.85, -1.2, 1.2], [1.0, 2.8, -1.2, 1.2]].forEach(([a, b, c, d]) => g.strokeRect(X(a), Z(c), X(b) - X(a), Z(d) - Z(c)));
-    g.setLineDash([]);
-    g.fillStyle = '#ffffff'; g.font = '700 34px "JetBrains Mono", monospace'; g.textAlign = 'center';
-    g.fillText('LED', X(-1.9), Z(1.12)); g.fillText('SONAR', X(0), Z(-1.0)); g.fillText('BOUTON · SERVO', X(1.9), Z(1.12));
-    g.font = '700 30px "JetBrains Mono", monospace'; g.fillText('SignoBot v1.0', X(-1.9), Z(-1.0));
-    g.font = '600 22px "JetBrains Mono", monospace';
-    g.fillText('USB-C', X(-2.3), Z(-1.45)); g.fillText('A0 A1 A2 A3 · SDA SCL', X(0.1), Z(-1.45)); g.fillText('6-12V', X(2.3), Z(-1.45));
-    [[-2.4, 'D10'], [-1.9, 'D9'], [-1.4, 'D8']].forEach(([x, s]) => g.fillText(s, X(x), Z(0.25)));
-    g.fillText('D11', X(-1.9), Z(-0.05)); g.fillText('D2', X(1.5), Z(0.15)); g.fillText('D3', X(2.65), Z(-0.25)); g.fillText('D6 D5', X(0), Z(0.55));
-  });
-  const kitPcbSide = std(0x10294c, 0.6);
-  mesh(new THREE.BoxGeometry(5.8, 0.07, 3.6), topped(0, 0, 0, kitPcbSide, std(0xffffff, 0.55, 0, { map: kitTex })), 0, 0.47, -0.55, kitPcb);
-  // electronics on the board
-  const chipMat = std(0x15171a, 0.45);
-  mesh(new THREE.BoxGeometry(0.42, 0.06, 0.42), chipMat, 0, KY + 0.03, -0.45, kitPcb);
-  mesh(new THREE.BoxGeometry(0.26, 0.08, 0.1), silver, 0.42, KY + 0.04, -0.45, kitPcb);
-  mesh(new THREE.BoxGeometry(0.3, 0.05, 0.3), chipMat, -1.55, KY + 0.025, -1.75, kitPcb);
-  mesh(new THREE.BoxGeometry(0.46, 0.2, 0.38), silver, -2.35, KY + 0.1, -2.2, kitPcb);
-  mesh(new THREE.BoxGeometry(0.4, 0.14, 0.3), chipMat, 1.25, KY + 0.07, -1.8, kitPcb);
-  mesh(new THREE.BoxGeometry(0.62, 0.3, 0.36), std(0x2e9e57, 0.5), 2.3, KY + 0.15, -1.9, kitPcb);
-  mesh(new THREE.BoxGeometry(0.3, 0.12, 0.16), std(0x2a2d31, 0.5), 1.75, KY + 0.06, -2.15, kitPcb);
-  [-1.95, -1.75].forEach(z => mesh(new THREE.BoxGeometry(1.3, 0.22, 0.14), sock, 0.1, KY + 0.11, z, kitPcb));
-  mesh(new THREE.BoxGeometry(0.36, 0.22, 0.14), sock, 2.65, KY + 0.11, -0.45, kitPcb);   // servo connector
-  // modules: 3 big LEDs
-  [[10, -2.4, 0xff3b2f, 0xe2524a], [9, -1.9, 0xffc21a, 0xe8c04a], [8, -1.4, 0x2bdc6a, 0x45b86e]].forEach(([pin, x, color, body]) => {
-    const mat = new THREE.MeshStandardMaterial({ color: body, roughness: 0.25, transparent: true, opacity: 0.92, emissive: color, emissiveIntensity: 0 });
-    mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.1, 28), plaYellow, x, KY + 0.05, 0.65, kitMods);
-    mesh(new THREE.CylinderGeometry(0.21, 0.21, 0.36, 28), mat, x, KY + 0.28, 0.65, kitMods);
-    mesh(new THREE.SphereGeometry(0.21, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), mat, x, KY + 0.46, 0.65, kitMods);
-    const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color, transparent: true, opacity: 0, depthWrite: false }));
-    glow.position.set(x, KY + 0.4, 0.65); glow.scale.set(1.6, 1.6, 1); kitMods.add(glow);
-    LEDS.push({ pin, mat, glow, cur: 0 });
-  });
-  // buzzer
-  mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.3, 32), std(0x141518, 0.35), -1.9, KY + 0.15, -0.5, kitMods);
-  mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.012, 16), std(0x000000, 0.9), -1.9, KY + 0.31, -0.5, kitMods);
-  rings.push(...[0, 1, 2].map(() => {
-    const m = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.016, 6, 40), new THREE.MeshBasicMaterial({ color: 0xa77be6, transparent: true, opacity: 0, depthWrite: false }));
-    m.rotation.x = Math.PI / 2; m.position.set(-1.9, KY + 0.36, -0.5); kitMods.add(m); return m;
-  }));
-  // big tactile push button on D2 (raised ring around the cap)
-  const kBtnBase = mesh(new THREE.BoxGeometry(0.8, 0.22, 0.8), std(0x2a2d31, 0.5), 1.5, KY + 0.11, 0.6, kitMods);
-  mesh(new THREE.TorusGeometry(0.33, 0.04, 8, 32), plaYellow, 1.5, KY + 0.24, 0.6, kitMods).rotation.x = Math.PI / 2;
-  const kCapMat = std(0x3b7be0, 0.45, 0, { emissive: 0x3b7be0, emissiveIntensity: 0 });
-  const kCap = mesh(new THREE.CylinderGeometry(0.27, 0.27, 0.16, 32), kCapMat, 1.5, KY + 0.3, 0.6, kitMods);
-  const kitPick = [kBtnBase, kCap];
-  // SG90 servo on a printed dial (0° / 90° / 180° ticks in relief)
-  mesh(new THREE.BoxGeometry(0.66, 0.56, 0.32), std(0x2f6fd6, 0.45), 2.25, KY + 0.28, -0.75, kitMods);
-  const dial = mesh(new THREE.CylinderGeometry(0.95, 0.95, 0.04, 40, 1, false, Math.PI / 2, Math.PI), plaYellow, 2.05, KY + 0.58, -0.75, kitMods);
-  dial.receiveShadow = true;
-  [0, 45, 90, 135, 180].forEach(a => {
-    const r = a * Math.PI / 180;
-    mesh(new THREE.BoxGeometry(a % 90 ? 0.1 : 0.18, 0.05, 0.04), pla, 2.05 + Math.cos(r) * 0.82, KY + 0.62, -0.75 - Math.sin(r) * 0.82, kitMods).rotation.y = r;
-  });
-  mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.1, 16), std(0xf2f2f2, 0.5), 2.05, KY + 0.64, -0.75, kitMods);
-  const kitArm = new THREE.Group(); kitArm.position.set(2.05, KY + 0.68, -0.75); kitMods.add(kitArm);
-  mesh(new THREE.BoxGeometry(0.85, 0.04, 0.1), std(0xf5f5f5, 0.5), 0.42, 0, 0, kitArm);
-  mesh(new THREE.SphereGeometry(0.07, 14, 10), std(0xd8433a, 0.5), 0.84, 0.02, 0, kitArm);
-  // HC-SR04 standing at the front edge, facing the user
-  mesh(new THREE.BoxGeometry(1.36, 0.64, 0.05), std(0x1f5fbf, 0.5), 0, KY + 0.42, 1.05, kitMods);
-  [-0.33, 0.33].forEach(dx => {
-    mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.22, 28), std(0xc9ced3, 0.3, 0.6), dx, KY + 0.44, 1.18, kitMods).rotation.x = Math.PI / 2;
-    mesh(new THREE.CylinderGeometry(0.155, 0.155, 0.012, 24), std(0x23272b, 0.9), dx, KY + 0.44, 1.295, kitMods).rotation.x = Math.PI / 2;
-  });
-  mesh(new THREE.BoxGeometry(0.5, 0.1, 0.18), sock, 0, KY + 0.05, 0.98, kitMods);
-  const kWaves = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.014, 6, 36), ringMat(0x22a6b3)); kitMods.add(m); return m; });
-  const kEchoes = [0, 1, 2].map(() => { const m = new THREE.Mesh(new THREE.TorusGeometry(0.22, 0.014, 6, 36), ringMat(0xe8742a)); kitMods.add(m); return m; });
-  const kHand = mesh(new THREE.BoxGeometry(1.2, 0.9, 0.06), std(0x9fb4c4, 0.6, 0, { transparent: true, opacity: 0.45, depthWrite: false }), 0, KY + 0.5, 1.4 + sim.dist * CM, kitMods);
-  kHand.castShadow = false;
-  // label anchors that follow the layers in exploded view
-  const tagAt = (key, parent, x, y, z) => { const o = new THREE.Object3D(); o.position.set(x, y, z); parent.add(o); addLabelLater.push([key, o]); };
-  const addLabelLater = [];
-  tagAt('k_led', kitMods, -1.9, KY + 0.85, 0.65); tagAt('k_buz', kitMods, -1.9, KY + 0.55, -0.5);
-  tagAt('k_btn', kitMods, 1.5, KY + 0.6, 0.6); tagAt('k_srv', kitMods, 2.25, KY + 0.95, -0.75);
-  tagAt('k_us', kitMods, 0, KY + 0.95, 1.05); tagAt('k_mcu', kitPcb, 0, KY + 0.25, -0.45);
-  tagAt('k_usb', kitPcb, -2.35, KY + 0.35, -2.2); tagAt('k_ext', kitPcb, 0.1, KY + 0.4, -1.85);
-  tagAt('k_pwr', kitPcb, 2.3, KY + 0.45, -1.9); tagAt('k_brl', kitBase, 0, 0.75, 2.15);
-  let explode = false;
-  $('#btn-explode').addEventListener('click', e => { explode = !explode; e.currentTarget.setAttribute('aria-pressed', explode); });
 
   scene = SETS.bench;
   const ALLW = WIRES.concat(SW, VWIRE);
@@ -2643,8 +2327,7 @@ function build3D() {
   addLabel('buz', new V(2.2, 0.9, -2.0));
 
   /* ---- click / touch the 3D button to press it ---- */
-  addLabelLater.forEach(([k, o]) => addLabel(k, o, 'kit'));
-  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), pickable = [btnBody, btnCap, ...kitPick];
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), pickable = [btnBody, btnCap];
   const shown = o => { for (; o; o = o.parent) if (!o.visible) return false; return true; };
   const hitButton = e => {
     const r = renderer.domElement.getBoundingClientRect();
@@ -2769,34 +2452,13 @@ function build3D() {
         if (on) { m.position.set(x1 - (x1 - x0) * t / T1, 0.62, SZ); const s = 2.1 - t * 3; m.scale.set(s, s, s); }
       });
     }
-    if (SETS.servo.visible || SETS.kit.visible) {
+    if (SETS.servo.visible) {
       const d = sim.servo - armAngle;
       if (Math.abs(d) > 0.05) {
         armAngle += d * Math.min(1, dt * 10);
-        arm.rotation.x = kitArm.rotation.y = armAngle * Math.PI / 180;
+        arm.rotation.x = armAngle * Math.PI / 180;
         renderer.shadowMap.needsUpdate = true;
       }
-    }
-    if (SETS.kit.visible) {
-      kCap.position.y += ((btnPressed ? KY + 0.24 : KY + 0.3) - kCap.position.y) * Math.min(1, dt * 30);
-      kCapMat.emissiveIntensity = btnPressed ? 0.7 : 0;
-      const ex = [explode ? 1.0 : 0, explode ? 2.1 : 0];
-      [[kitPcb, ex[0]], [kitMods, ex[1]]].forEach(([g, y]) => {
-        if (Math.abs(g.position.y - y) > 0.002) { g.position.y += (y - g.position.y) * Math.min(1, dt * 6); renderer.shadowMap.needsUpdate = true; }
-      });
-      const hz = 1.4 + sim.dist * CM;
-      if (Math.abs(kHand.position.z - hz) > 0.001) { kHand.position.z += (hz - kHand.position.z) * Math.min(1, dt * 10); renderer.shadowMap.needsUpdate = true; }
-      const el = (now - sonarT) / 1000, z0 = 1.3, z1 = kHand.position.z - 0.05, T1 = 0.28, wy = KY + 0.44;
-      kWaves.forEach((m, i) => {
-        const t = el - i * 0.06, on = t >= 0 && t < T1;
-        m.material.opacity = on ? (1 - t / T1) * 0.9 : 0;
-        if (on) { m.position.set(0, wy, z0 + (z1 - z0) * t / T1); const s = 1 + t * 4; m.scale.set(s, s, s); }
-      });
-      kEchoes.forEach((m, i) => {
-        const t = el - T1 - i * 0.06, on = t >= 0 && t < T1;
-        m.material.opacity = on ? (1 - t / T1) * 0.8 : 0;
-        if (on) { m.position.set(0, wy, z1 - (z1 - z0) * t / T1); const s = 2.1 - t * 3; m.scale.set(s, s, s); }
-      });
     }
     ALLW.forEach(W => {
       const active = wireActive(W) && introT >= INTRO;
