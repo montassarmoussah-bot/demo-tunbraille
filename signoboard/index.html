@@ -1,0 +1,999 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TunBra SignoBoard</title>
+<meta name="description" content="SignoBoard : la carte de modules du kit SignoBot, inspirée d’EasyBoard, sans microcontrôleur, avec pilote de moteurs L298N, braille, relief et lettres-codes pour câbler sans voir.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@700&display=swap">
+<style>
+/* Layout: engineering sheet — board viewer with a zone panel on top, then the spec in plain sections */
+:root {
+  --bg: #E6ECEE;
+  --surface: #FBFCFC;
+  --sunk: #EEF2F3;
+  --ink: #132029;
+  --muted: #566873;
+  --line: #CAD5DA;
+  --accent: #A65A22;
+  --accent-soft: rgba(166, 90, 34, 0.12);
+  --code-bg: #0F1A21;
+  --code-ink: #D7E2E8;
+  --code-muted: #6F8796;
+  --sel: #FF6B1A;
+  --f-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
+  --f-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+  --r: 14px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0C1318; --surface: #141F27; --sunk: #101920; --ink: #E3EBEE; --muted: #8EA1AB; --line: #24333C;
+    --accent: #E08A45; --accent-soft: rgba(224, 138, 69, 0.14);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0C1318; --surface: #141F27; --sunk: #101920; --ink: #E3EBEE; --muted: #8EA1AB; --line: #24333C;
+  --accent: #E08A45; --accent-soft: rgba(224, 138, 69, 0.14);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--f-body); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-block: 20px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 48px; }
+h1, h2, h3, h4 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: clamp(24px, 3vw, 30px); }
+h3 { font-size: 22px; }
+h4 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+p { margin: 0; }
+[lang="ar"] { font-family: var(--f-ar); }
+code, .mono { font-family: var(--f-mono); }
+:focus-visible { outline: 3px solid var(--sel); outline-offset: 2px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.tb-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.tb-logo svg { width: 15px; height: 23px; fill: currentColor; }
+.tb-word { font-family: "Poppins", var(--f-display); font-weight: 700; font-size: 24px; letter-spacing: -0.015em; line-height: 1; }
+.top small { color: var(--muted); font-size: 13px; }
+
+.hero { display: grid; gap: 14px; max-width: 880px; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); }
+.hero h1 { font-size: clamp(44px, 7vw, 76px); letter-spacing: -0.01em; }
+.lede { font-size: 18px; color: var(--muted); max-width: 68ch; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font-family: var(--f-mono); font-size: 13px; padding: 4px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); }
+
+.sec { display: grid; gap: 18px; min-width: 0; }
+.sec > p { color: var(--muted); max-width: 72ch; }
+.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 999px; padding: 3px; background: var(--surface); gap: 2px; flex-wrap: wrap; }
+.seg button { border: 0; background: transparent; padding: 7px 14px; border-radius: 999px; cursor: pointer; font: 600 14px var(--f-body); color: var(--muted); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.viewer { display: grid; grid-template-columns: minmax(0, 2.5fr) minmax(300px, 1fr); gap: 16px; align-items: start; }
+.board { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 14px; display: grid; gap: 10px; min-width: 0; }
+.board svg { width: 100%; height: auto; display: block; }
+.board figcaption { font-size: 14px; color: var(--muted); }
+.hit { cursor: pointer; outline: none; }
+.hit .ring { fill: none; stroke: var(--sel); stroke-width: 9; opacity: 0; transition: opacity .15s ease; }
+.hit:hover .ring { opacity: 0.45; }
+.hit.on .ring { opacity: 1; }
+.hit:focus-visible .ring { opacity: 1; stroke-dasharray: 22 12; }
+.hole { fill: var(--surface); }
+.t-disp { font-family: var(--f-display); }
+.t-ar { font-family: var(--f-ar); }
+.t-mono { font-family: var(--f-mono); }
+.t-brand { font-family: "Poppins", var(--f-display); }
+.trace { fill: none; stroke-width: 4; stroke-linecap: round; opacity: 0.25; transition: opacity .15s ease; }
+.trace.on { opacity: 1; stroke-width: 7; }
+.tp { opacity: 0.35; }
+.tp.on { opacity: 1; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; display: grid; gap: 12px; min-width: 0; }
+.p-eyebrow { display: flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600; color: var(--muted); flex-wrap: wrap; }
+.panel h3 { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; }
+.panel h3 span { font-family: var(--f-ar); font-weight: 600; font-size: 18px; color: var(--muted); }
+.p-code { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 14px; color: var(--muted); }
+.kc { display: inline-grid; place-items: center; min-width: 34px; height: 34px; padding: 0 8px; border-radius: 8px; background: var(--ink); color: var(--bg); font: 700 18px var(--f-display); }
+.kc[lang="ar"] { font-family: var(--f-ar); }
+.mini { border-collapse: collapse; width: 100%; font-size: 14px; }
+.mini th { font-family: var(--f-mono); text-align: left; padding: 5px 12px 5px 0; white-space: nowrap; color: var(--accent); vertical-align: top; }
+.mini td { padding: 5px 0; border-bottom: 1px solid var(--line); }
+.mini tr:last-child td { border-bottom: 0; }
+.panel p { font-size: 15px; }
+.p-br { font-size: 14px; color: var(--muted); padding-top: 10px; border-top: 1px solid var(--line); }
+.brl { font-size: 22px; letter-spacing: 0.12em; color: var(--ink); direction: ltr; unicode-bidi: isolate; }
+.zlist { display: flex; flex-wrap: wrap; gap: 8px; }
+.zlist button { display: inline-flex; align-items: center; gap: 7px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 6px 13px; font: 500 14px var(--f-body); cursor: pointer; }
+.zlist button b { font-family: var(--f-display); }
+.zlist button[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ico { width: 18px; height: 18px; flex: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 14px; }
+.legend span { display: inline-flex; align-items: center; gap: 7px; }
+.legend small { color: var(--muted); font-size: 13px; }
+
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px; display: grid; gap: 8px; align-content: start; }
+.card h3 { font-size: 18px; display: flex; align-items: center; gap: 9px; }
+.card p { font-size: 15px; color: var(--muted); }
+.note { background: var(--accent-soft); border-radius: var(--r); padding: 16px 18px; font-size: 15px; max-width: 82ch; }
+
+.tw { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r); background: var(--surface); }
+table.t { border-collapse: collapse; width: 100%; font-size: 15px; min-width: 560px; }
+.t th, .t td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.t thead th { font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); background: var(--sunk); }
+.t tbody tr:last-child td, .t tbody tr:last-child th { border-bottom: 0; }
+.t .mono { font-size: 14px; }
+.t td.q { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.t .muted { color: var(--muted); }
+.t th[scope="row"] { font-weight: 600; }
+
+.code { position: relative; background: var(--code-bg); color: var(--code-ink); border-radius: var(--r); min-width: 0; }
+.code pre { margin: 0; padding: 18px 20px; overflow-x: auto; font: 400 14px/1.6 var(--f-mono); }
+.code .cm { color: var(--code-muted); }
+.code button { position: absolute; top: 10px; right: 10px; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); color: var(--code-ink); border-radius: 8px; padding: 5px 12px; font: 600 13px var(--f-body); cursor: pointer; }
+.two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+ul.list, ol.list { margin: 0; padding-left: 20px; display: grid; gap: 8px; max-width: 80ch; }
+ul.list li::marker, ol.list li::marker { color: var(--accent); font-weight: 700; }
+
+.flows { display: grid; gap: 10px; }
+.flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.flow .n { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 12px; font-size: 14px; }
+.flow .n b { display: block; font-family: var(--f-mono); font-size: 12px; color: var(--accent); }
+.flow .arw { color: var(--muted); font-weight: 700; }
+
+.tl { list-style: none; margin: 0 0 0 8px; padding: 0; display: grid; border-left: 2px solid var(--line); }
+.tl li { position: relative; padding: 0 0 18px 22px; display: grid; gap: 2px; max-width: 80ch; }
+.tl li::before { content: ""; position: absolute; left: -7px; top: 6px; width: 12px; height: 12px; border-radius: 50%; background: var(--surface); border: 2px solid var(--accent); }
+.tl b { font-family: var(--f-mono); font-size: 13px; color: var(--accent); }
+.foot { border-top: 1px solid var(--line); padding-top: 18px; font-size: 14px; color: var(--muted); display: grid; gap: 6px; }
+
+@media (max-width: 980px) { .viewer, .two { grid-template-columns: minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <span class="tb-logo" role="img" aria-label="TunBra">
+      <svg viewBox="0 0 50 76" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></svg>
+      <span class="tb-word" aria-hidden="true">TunBra</span>
+    </span>
+    <small>Kit SignoBot · dossier de conception PCB · révision C, sans microcontrôleur · 1<sup>er</sup> décembre 2026</small>
+  </header>
+
+  <section class="hero">
+    <span class="eyebrow">Kit SignoBot · carte de modules v1.0</span>
+    <h1>SignoBoard</h1>
+    <p class="lede">La carte de modules du kit SignoBot, sans microcontrôleur dessus. Comme EasyBoard, elle range ses modules en zones et rassemble leurs broches sur une barrette de contrôle, qu’on relie à l’Arduino ou à l’ESP32 du club avec des fils. Elle a 15 modules au lieu de 11, dont un pilote L298N pour faire rouler un robot, et chacun se reconnaît à sa couleur, sa forme en relief, sa lettre, son nom en braille et son texte en arabe et en français.</p>
+    <div class="chips">
+      <span class="chip">220 × 156 mm</span><span class="chip">15 modules</span><span class="chip">Barrette de 44 broches</span>
+      <span class="chip">2 moteurs CC (L298N)</span><span class="chip">Arduino ou ESP32 (5 V / 3,3 V)</span><span class="chip">Braille arabe et français</span>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-view">
+    <h2 id="h-view">La carte, couche par couche</h2>
+    <p>Dessin à l’échelle : 1 mm = 10 unités. Cliquez sur une zone, ou sur un groupe de broches de la barrette, pour voir le module, sa lettre et ses broches.</p>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Couche affichée" id="layer-seg">
+        <button type="button" data-layer="pcb" aria-pressed="true">Carte PCB</button>
+        <button type="button" data-layer="plate" aria-pressed="false">Plaque tactile 3D</button>
+        <button type="button" data-layer="liaisons" aria-pressed="false">Liaisons</button>
+      </div>
+      <div class="seg" role="group" aria-label="Langue de la plaque" id="lang-seg" hidden>
+        <button type="button" data-pl="ar" aria-pressed="true">Plaque en arabe</button>
+        <button type="button" data-pl="fr" aria-pressed="false">Plaque en français</button>
+      </div>
+    </div>
+    <div class="viewer">
+      <figure class="board">
+        <svg id="board" viewBox="-12 -12 2224 1584" role="img" aria-labelledby="board-t">
+          <title id="board-t">Vue de dessus de la carte SignoBoard : 15 modules autour d’une barrette de contrôle</title>
+          <defs>
+            <pattern id="pour" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="24" height="24" fill="#101417"/><line x1="0" y1="0" x2="0" y2="24" stroke="#151B1F" stroke-width="6"/></pattern>
+            <pattern id="mesh" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#2B3035"/><circle cx="5" cy="5" r="2" fill="#4A5158"/></pattern>
+          </defs>
+          <g id="L-pcb"></g>
+          <g id="L-plate" hidden></g>
+          <g id="L-liaisons" hidden></g>
+          <g id="hits"></g>
+        </svg>
+        <figcaption id="cap"></figcaption>
+      </figure>
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+    <div class="zlist" id="zlist" role="group" aria-label="Choisir une zone"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-rep">
+    <h2 id="h-rep">Six repères pour chaque module</h2>
+    <p>Un jeune qui ne voit pas, qui voit mal, qui ne distingue pas les couleurs ou qui lit peu doit trouver un module et le câbler seul. Chaque module se reconnaît donc de six façons à la fois.</p>
+    <div class="cards" id="cards"></div>
+    <p class="note"><b>Câbler sans voir.</b> Le jeune lit la lettre de la zone en braille, par exemple L pour les moteurs, puis suit la barrette jusqu’au cadre qui porte le même L en braille. Dans le cadre, les broches sont toujours dans le même ordre : ENA, IN1, IN2, IN3, IN4, ENB. Le Hub lit le câblage à voix haute.</p>
+  </section>
+
+  <section class="sec" aria-labelledby="h-cmp">
+    <h2 id="h-cmp">Ce qu’on garde d’EasyBoard, ce qu’on change</h2>
+    <p>EasyBoard (AkramsLab, Liban) range ses modules en zones et rassemble leurs broches sur une barrette, reliée à une Arduino Uno par des fils. On garde ce principe. On ajoute des modules, dont un pilote de moteurs, et tout ce qu’il faut pour qu’un jeune en situation de handicap puisse s’en servir seul.</p>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th scope="col">Point</th><th scope="col">EasyBoard</th><th scope="col">SignoBoard</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Principe</th><td>Modules en zones, barrette de contrôle, Arduino Uno à côté</td><td>Le même : aucune carte dessus, on relie celle du club par des fils</td></tr>
+          <tr><th scope="row">Modules</th><td>11</td><td>15 : les mêmes, plus écran OLED, vibreur, capteur DHT11, pilote de moteurs L298N et deux ports servo</td></tr>
+          <tr><th scope="row">Moteurs</th><td>—</td><td>2 moteurs CC dans les deux sens et à vitesse réglable (L298N), 2 servos : de quoi faire un petit robot</td></tr>
+          <tr><th scope="row">Barrette</th><td>Une barrette centrale</td><td>Quatre rangées : lumières, moteurs et son, entrées, liaisons. Chaque groupe de broches porte la lettre de son module, en braille</td></tr>
+          <tr><th scope="row">Cartes compatibles</th><td>Arduino Uno</td><td>Arduino Uno, Nano, Mega, ou ESP32 grâce au cavalier 5 V / 3,3 V</td></tr>
+          <tr><th scope="row">Repérage</th><td>Couleur de zone et texte anglais</td><td>Couleur, forme en relief, lettre, braille, texte arabe et français, QR code</td></tr>
+          <tr><th scope="row">Retour au jeune</th><td>Lumière et son</td><td>Lumière, son, vibration et écran texte</td></tr>
+          <tr><th scope="row">Commandes</th><td>Bouton poussoir, joystick</td><td>Boutons à capuchon rond et carré, joystick, prise pour contacteur adapté</td></tr>
+          <tr><th scope="row">Protection</th><td>Non décrite dans sa documentation</td><td>Anti-inversion, fusible réarmable, résistances sur chaque LED, moteurs arrêtés par défaut, rebord autour du dissipateur</td></tr>
+          <tr><th scope="row">Lien avec le Hub</th><td>Pas de lien avec le Hub STEM4ALL</td><td>Chaque activité du Hub montre et dit son câblage, lettre par lettre</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-hdr">
+    <h2 id="h-hdr">La barrette de contrôle</h2>
+    <p>44 broches femelles au pas de 2,54 mm, en quatre rangées. Les fils Dupont du kit s’y branchent directement. Dans chaque groupe, l’ordre des broches suit le module, de gauche à droite.</p>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th scope="col">Rangée</th><th scope="col">Lettre</th><th scope="col">Module</th><th scope="col">Broches, de gauche à droite</th></tr></thead>
+        <tbody id="hdr-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-act">
+    <h2 id="h-act">Câblage conseillé avec une Arduino Uno</h2>
+    <p>Dans toutes les activités : ALIM 5V vers 5V, ALIM GND vers GND, cavalier NIVEAU sur 5 V. Les moteurs CC demandent en plus la prise 7–12 V. Avec une ESP32 : cavalier sur 3,3 V, ALIM 5V vers VIN, ALIM 3V3 vers 3V3, et les entrées analogiques sur les broches GPIO 32 à 39.</p>
+    <div class="two">
+      <div class="tw">
+        <table class="t" style="min-width: 0">
+          <thead><tr><th scope="col">N°</th><th scope="col">Activité</th><th scope="col">Fils : barrette → Arduino</th></tr></thead>
+          <tbody id="act-rows"></tbody>
+        </table>
+      </div>
+      <div class="sec" style="gap: 12px">
+        <div class="code">
+          <button type="button" id="copy-c">Copier</button>
+          <pre id="code-ex"></pre>
+        </div>
+        <p style="font-size: 15px; color: var(--muted)">Le code de chaque activité commence par son câblage en commentaire. Le Hub le montre aussi en 3D et le lit à voix haute.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-pow">
+    <h2 id="h-pow">Alimentation et protections</h2>
+    <p>La carte prend son courant sur la carte du club, par la barrette. Un cavalier choisit le niveau des capteurs, pour une Arduino en 5 V ou une ESP32 en 3,3 V. Les moteurs CC et les servos ont leur propre alimentation par la prise 7–12 V.</p>
+    <div class="flows">
+      <div class="flow" aria-label="Alimentation des modules">
+        <span class="n"><b>Carte du club</b>Arduino ou ESP32</span><span class="arw" aria-hidden="true">→</span>
+        <span class="n"><b>ALIM</b>5V et GND sur la barrette</span><span class="arw" aria-hidden="true">→</span>
+        <span class="n"><b>Protection</b>anti-inversion, fusible 500 mA, LED ON</span><span class="arw" aria-hidden="true">→</span>
+        <span class="n"><b>Modules</b>LED, buzzer, vibreur, ultrasons, Bluetooth, logique du L298N</span>
+      </div>
+      <div class="flow" aria-label="Niveau logique des capteurs">
+        <span class="n"><b>Cavalier NIVEAU</b>5 V ou 3,3 V</span><span class="arw" aria-hidden="true">→</span>
+        <span class="n"><b>Capteurs</b>lumière, joystick, boutons, DHT11, écran</span>
+      </div>
+      <div class="flow" aria-label="Alimentation des moteurs">
+        <span class="n"><b>Prise DC</b>7–12 V, fusible 2 A</span><span class="arw" aria-hidden="true">→</span>
+        <span class="n"><b>L298N</b>moteurs CC M1 et M2, LED VM</span>
+        <span class="arw" aria-hidden="true">+</span>
+        <span class="n"><b>Régulateur 5 V / 3 A</b>servos, si le cavalier est sur « prise »</span>
+      </div>
+    </div>
+    <div class="two">
+      <ul class="list">
+        <li>5V et GND inversés, ou un court-circuit : la diode anti-inversion et le fusible réarmable protègent la carte et l’Arduino.</li>
+        <li>Les moteurs restent arrêtés tant qu’ENA ou ENB n’est pas mis à HIGH : des résistances de rappel les tiennent à l’arrêt quand rien n’est branché.</li>
+        <li>Le L298N a son dissipateur et 8 diodes de roue libre. Sur la plaque, un rebord en relief entoure le dissipateur : on sait où ne pas poser le doigt quand il chauffe.</li>
+        <li>Chaque LED a sa résistance sur la carte. Le buzzer et le vibreur passent par un transistor : une broche ne fournit jamais que quelques milliampères.</li>
+        <li>ECHO et le RX du Bluetooth passent par un pont diviseur : rien au-dessus de 3,3 V ne part vers une ESP32.</li>
+        <li>Rien au-dessus de 12 V sur la carte.</li>
+      </ul>
+      <div class="tw">
+        <table class="t" style="min-width: 0">
+          <thead><tr><th scope="col">Fabrication PCB</th><th scope="col">Choix</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Couches</th><td>2, FR-4 1,6 mm, cuivre 35 µm (pistes moteurs de 1,5 mm)</td></tr>
+            <tr><th scope="row">Dimensions</th><td>220 × 156 mm, coins arrondis R 5 mm</td></tr>
+            <tr><th scope="row">Fixation</th><td>4 trous M3 (Ø 3,4 mm) à 3,4 mm des bords</td></tr>
+            <tr><th scope="row">Vernis</th><td>Noir mat : peu de reflets, fort contraste</td></tr>
+            <tr><th scope="row">Sérigraphie</th><td>Blanche, arabe et français, texte d’au moins 1,5 mm</td></tr>
+            <tr><th scope="row">Barrette</th><td>Connecteurs femelles 2,54 mm, aucune pointe nue</td></tr>
+            <tr><th scope="row">Logiciel</th><td>KiCad 8, fichiers ouverts et modifiables par l’équipe</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-plate">
+    <h2 id="h-plate">Plaque tactile imprimée en 3D</h2>
+    <p>La plaque se pose sur le PCB et en fait une surface de travail : on sent les zones, on lit leur nom et leur lettre, on suit la lettre jusqu’à la barrette.</p>
+    <div class="two">
+      <div class="tw">
+        <table class="t" style="min-width: 0">
+          <thead><tr><th scope="col">Braille (standard Marburg medium)</th><th scope="col">Valeur</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Diamètre d’un point</th><td class="q">1,5 mm</td></tr>
+            <tr><th scope="row">Hauteur d’un point</th><td class="q">0,6 mm</td></tr>
+            <tr><th scope="row">Écart entre points d’une cellule</th><td class="q">2,5 mm</td></tr>
+            <tr><th scope="row">Écart entre cellules</th><td class="q">6,0 mm</td></tr>
+            <tr><th scope="row">Interligne</th><td class="q">10,0 mm</td></tr>
+            <tr><th scope="row">Forme de groupe en relief</th><td class="q">10 mm, relief 1 mm</td></tr>
+            <tr><th scope="row">Bordure de zone et cadre de barrette</th><td class="q">relief 1 mm</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul class="list">
+        <li><b>Zones :</b> une bordure en relief, la lettre en braille et imprimée, le nom en braille sur une ligne.</li>
+        <li><b>Barrette :</b> une fenêtre par groupe de broches, un cadre en relief de la couleur du module, la lettre en braille juste au-dessus.</li>
+        <li><b>Moteurs :</b> rebord rouge en relief autour du dissipateur du L298N, borniers M1 et M2 accessibles.</li>
+        <li><b>Distance :</b> deux pinces imprimées tiennent le HC-SR04 debout dans son support 4 broches. Il se retire d’un geste pour aller sur le robot.</li>
+        <li><b>Matière :</b> PETG, solide et lavable. Plaque de 2 mm, couleurs en inserts clipsés qu’on remplace un par un.</li>
+        <li><b>Repère d’orientation :</b> une encoche et trois barres sur le bord avant, avec « avant » en braille.</li>
+        <li><b>Validation :</b> le braille du dessin suit les tables arabe et française standard. Il doit être relu par un transcripteur et testé par des lecteurs non-voyants avant la série.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-bom">
+    <h2 id="h-bom">Nomenclature d’un kit</h2>
+    <p>Quantités pour un kit. Les prix restent à demander aux fournisseurs pour 20 kits plus 10 % de pièces de rechange.</p>
+    <div class="tw">
+      <table class="t">
+        <thead><tr><th scope="col">Qté</th><th scope="col">Composant</th><th scope="col">Zone</th></tr></thead>
+        <tbody id="bom-rows"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-fw">
+    <h2 id="h-fw">Tests et lien avec le Hub</h2>
+    <div class="two">
+      <div class="sec" style="gap: 12px">
+        <p>Banc de test de fabrication : une Arduino Mega reliée aux 44 broches par un faisceau préparé une seule fois, prise 7–12 V branchée. Le programme d’autotest :</p>
+        <ol class="list">
+          <li>Allume chaque LED une par une, puis la RGB en rouge, vert et bleu.</li>
+          <li>Affiche 0 à 9 sur les 7 segments.</li>
+          <li>Joue trois notes, fait vibrer, bouge les deux servos.</li>
+          <li>Fait tourner les moteurs M1 et M2 dans un sens, puis dans l’autre, à deux vitesses.</li>
+          <li>Écrit « SignoBoard » sur l’écran.</li>
+          <li>Lit la lumière, le joystick, la distance, la température et l’humidité, et vérifie qu’ils restent dans une plage normale.</li>
+          <li>Demande d’appuyer sur chaque bouton et sur le contacteur.</li>
+          <li>Envoie le rapport au PC : une ligne par module, OK ou à vérifier.</li>
+        </ol>
+      </div>
+      <div class="sec" style="gap: 12px">
+        <p>Dans les clubs, l’activité 0 du Hub fait la même vérification avec une Arduino Uno, module par module.</p>
+        <p>Pour chaque activité, le Hub montre le câblage en 3D et le lit à voix haute, puis compile et envoie le programme à la carte du club par USB. Le même programme marche sur les 20 kits.</p>
+        <div class="code"><pre>Fil 1 : lettre L, broche ENA  →  Arduino D5
+Fil 2 : lettre L, broche IN1  →  Arduino D7
+Fil 3 : lettre L, broche IN2  →  Arduino D8</pre></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="h-plan">
+    <h2 id="h-plan">Fabrication en 8 semaines</h2>
+    <p>Planning indicatif pour l’équipe carte et PCB, avec les essais auprès des jeunes avant de lancer la série.</p>
+    <ol class="tl">
+      <li><b>Semaine 1</b>Schéma électronique dans KiCad, choix des modules, câblage des 15 activités validé avec l’équipe du Hub.</li>
+      <li><b>Semaine 2</b>Routage du PCB 2 couches, dessin de la plaque tactile v1.</li>
+      <li><b>Semaine 3</b>Commande de 5 PCB prototypes, impression de 2 plaques.</li>
+      <li><b>Semaine 4</b>Montage des prototypes, banc de test, essais des moteurs, corrections.</li>
+      <li><b>Semaine 5</b>Essais avec des jeunes et des éducateurs, dont des jeunes aveugles, sourds ou à mobilité réduite. Relecture du braille.</li>
+      <li><b>Semaine 6</b>Version 1.1, commande des 20 PCB et des composants.</li>
+      <li><b>Semaine 7</b>Montage des 20 cartes, impression des 20 plaques.</li>
+      <li><b>Semaine 8</b>Tests des 20 kits, rapport de tests, fiche technique, guide de câblage des activités.</li>
+    </ol>
+  </section>
+
+  <section class="sec" aria-labelledby="h-dec">
+    <h2 id="h-dec">À décider avant le schéma</h2>
+    <ul class="list">
+      <li><b>Le nom.</b> SignoBoard, ou une autre proposition : TunBra Signo, SignoBot Board.</li>
+      <li><b>La carte du kit.</b> Arduino Uno, la plus simple et en 5 V, ou ESP32, avec Wi-Fi et Bluetooth intégrés et en 3,3 V. La SignoBoard marche avec les deux.</li>
+      <li><b>Le robot.</b> Avec le L298N et deux moteurs TT, la carte peut faire rouler un petit robot. Faut-il un châssis et des roues dans le kit ?</li>
+      <li><b>La taille.</b> 220 × 156 mm laisse la place au braille aux dimensions standard. Plus petite, il faut enlever des modules ou raccourcir les mots en braille.</li>
+      <li><b>Le sens de « Signo ».</b> Si le robot doit faire des signes, on prévoit dès la v1 la main SignoBot : une carte PCA9685 sur les broches I2C et 5 servos.</li>
+      <li><b>Le braille :</b> arabe, français, ou une plaque de chaque.</li>
+      <li><b>Les QR codes :</b> ils ouvrent la leçon du module dans le Hub. Qui tourne les vidéos en langue des signes tunisienne ?</li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p>SignoBoard v1.0, révision C · conception TunBra pour le kit SignoBot (projet STEM4ALL) · décembre 2026.</p>
+    <p>Inspiration : EasyBoard d’AkramsLab (Liban), pour le principe d’une carte de modules en zones avec une barrette de contrôle. Le dessin, la barrette, les repères et la marque de SignoBoard sont propres à TunBra ; rien n’est repris du PCB ni de la marque d’AkramsLab.</p>
+  </footer>
+</div>
+
+<script>
+(() => {
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+/* ---------- board materials (fixed: they are the object's real colours) ---------- */
+const C = { silk: '#F1F1EA', gold: '#D2AE62', hole: '#262B2F', plate: '#E3E5E0', plateEdge: '#AEB3AB', ink: '#14181B', blue: '#1E5DB8', mask: '#101417', zone: '#161B1F', dark: '#1D2329' };
+const G = {
+  vision: { fr: 'Voir', ar: 'البصر', col: '#E8B321', pastel: '#FAEDC0', sh: 'circle', what: 'lumières, chiffres, écran' },
+  sens:   { fr: 'Entendre et sentir', ar: 'السمع واللمس', col: '#9B6FDE', pastel: '#E8DDF8', sh: 'triangle', what: 'buzzer et vibreur' },
+  entree: { fr: 'Entrées', ar: 'المداخل', col: '#3E86E0', pastel: '#D4E4FA', sh: 'square', what: 'boutons et capteurs' },
+  mouv:   { fr: 'Mouvement', ar: 'الحركة', col: '#EE7F2F', pastel: '#FBDDC6', sh: 'diamond', what: 'moteurs CC et servos' },
+  lien:   { fr: 'Liaisons', ar: 'الربط', col: '#1FA898', pastel: '#C7ECE7', sh: 'hexagon', what: 'barrette et Bluetooth' }
+};
+
+/* ---------- braille (standard French and Arabic tables; to be proof-read before printing) ---------- */
+const BR_FR = { a: '⠁', b: '⠃', c: '⠉', d: '⠙', e: '⠑', f: '⠋', g: '⠛', h: '⠓', i: '⠊', j: '⠚', k: '⠅', l: '⠇', m: '⠍', n: '⠝', o: '⠕', p: '⠏', q: '⠟', r: '⠗', s: '⠎', t: '⠞', u: '⠥', v: '⠧', w: '⠺', x: '⠭', y: '⠽', z: '⠵', 'é': '⠿', 'è': '⠮', 'à': '⠷', 'ç': '⠯', 'ê': '⠣' };
+const BR_AR = { 'ا': '⠁', 'أ': '⠌', 'إ': '⠨', 'ب': '⠃', 'ت': '⠞', 'ث': '⠹', 'ج': '⠚', 'ح': '⠱', 'خ': '⠭', 'د': '⠙', 'ذ': '⠮', 'ر': '⠗', 'ز': '⠵', 'س': '⠎', 'ش': '⠩', 'ص': '⠯', 'ض': '⠫', 'ط': '⠾', 'ظ': '⠿', 'ع': '⠷', 'غ': '⠣', 'ف': '⠋', 'ق': '⠟', 'ك': '⠅', 'ل': '⠇', 'م': '⠍', 'ن': '⠝', 'ه': '⠓', 'و': '⠺', 'ي': '⠊', 'ة': '⠡', 'ى': '⠕', 'ء': '⠄' };
+const toBr = (w, map) => [...w].map(c => map[c] || '').join('');
+
+/* ---------- zones (units: 0.1 mm). src = where each pin's trace leaves the module ---------- */
+const Z = [
+  { id: 'led', code: 'A', ca: 'ا', g: 'vision', x: 60, y: 60, w: 240, h: 360, t: 'LED', ta: 'مصباح', fr: 'LED', ar: 'مصباح LED', bfr: 'led', bar: 'نور', hn: 'LED',
+    pins: ['L'], roles: ['LED rouge 5 mm'], src: [[[180, 310]]],
+    parts: '1 LED 5 mm rouge diffuse, avec sa résistance de 220 Ω sur la carte.',
+    why: 'La plus simple pour commencer. La résistance est déjà sur la carte : une erreur de câblage ne grille ni la LED ni la broche.',
+    acts: 'Activité 1 : faire clignoter une LED. Témoin dans les activités 5, 8 et 14.' },
+  { id: 'gyro', code: 'B', ca: 'ب', g: 'vision', x: 320, y: 60, w: 300, h: 360, t: 'Gyrophare', ta: 'ضوء الشرطة', fr: 'Gyrophare', ar: 'ضوء الشرطة', bfr: 'gyro', bar: 'شرطة', hn: 'GYRO',
+    pins: ['R', 'B'], roles: ['LED rouge', 'LED bleue'], src: [[[415, 310]], [[525, 310]]],
+    parts: '2 LED 5 mm, rouge et bleue, avec leurs résistances.',
+    why: 'Deux LED bien séparées, avec leur lettre imprimée et en relief : on sait laquelle clignote sans compter sur la couleur.',
+    acts: 'Activité 2 : gyrophare. Activité 10 : manette.' },
+  { id: 'feu', code: 'C', ca: 'ت', g: 'vision', x: 640, y: 60, w: 280, h: 360, t: 'Feu', ta: 'إشارة المرور', fr: 'Feu tricolore', ar: 'إشارة المرور', bfr: 'feu', bar: 'مرور', hn: 'FEU',
+    pins: ['R', 'J', 'V'], roles: ['LED rouge, en haut', 'LED jaune, au milieu', 'LED verte, en bas'], src: [[[780, 245]], [[780, 310]], [[780, 375]]],
+    parts: '3 LED 5 mm diffuses, rouge, jaune et verte, avec leurs résistances.',
+    why: 'L’ordre est fixe, rouge en haut et vert en bas, et il est le même sur la barrette : la position remplace la couleur pour les jeunes daltoniens.',
+    acts: 'Activité 3 : feu tricolore.' },
+  { id: 'rgb', code: 'D', ca: 'ث', g: 'vision', x: 940, y: 60, w: 260, h: 360, t: 'RGB', ta: 'ألوان', fr: 'LED RGB', ar: 'مصباح RGB', bfr: 'rgb', bar: 'لون', hn: 'RGB',
+    pins: ['R', 'V', 'B'], roles: ['rouge, PWM', 'vert, PWM', 'bleu, PWM'], src: [[[1050, 310]], [[1070, 310]], [[1090, 310]]],
+    parts: '1 LED RGB 10 mm diffuse à cathode commune, 3 résistances.',
+    why: 'Grande LED de 10 mm, visible de loin pour la basse vision. Le programme peut aussi écrire la couleur sur l’écran.',
+    acts: 'Activité 4 : mélanger les couleurs.' },
+  { id: 'ultrason', code: 'E', ca: 'ج', g: 'entree', x: 1220, y: 60, w: 480, h: 360, t: 'Distance', ta: 'المسافة', fr: 'Distance', ar: 'قياس المسافة', bfr: 'sonar', bar: 'مسافة', hn: 'US',
+    pins: ['TR', 'EC'], roles: ['TRIG, impulsion envoyée', 'ECHO, durée de l’écho, ramenée à 3,3 V'], src: [[[1447, 350]], [[1473, 350]]],
+    parts: 'Support femelle 4 broches (VCC, TRIG, ECHO, GND) : le HC-SR04 (2 cm à 4 m) s’y enfiche debout, tenu vertical par un support imprimé en 3D, émetteurs tournés vers le bord de la carte. Il n’est pas soudé. Pont diviseur sur ECHO, sur la carte.',
+    why: 'La distance devient un son ou une vibration : l’activité « canne électronique » est pensée avec et pour les jeunes non-voyants. Le capteur se retire d’un geste pour aller à l’avant du robot, avec 4 fils femelle-femelle.',
+    acts: 'Activité 9 : radar sonore. Activité 15 : robot qui évite les obstacles.' },
+  { id: 'bt', code: 'F', ca: 'ح', g: 'lien', x: 1720, y: 60, w: 420, h: 360, t: 'Bluetooth', ta: 'بلوتوث', fr: 'Bluetooth', ar: 'بلوتوث', bfr: 'tél', bar: 'بلوتوث', hn: 'BT',
+    pins: ['TX', 'RX'], roles: ['TX du module, vers le RX de la carte', 'RX du module, protégé par un pont diviseur'], src: [[[1772, 315]], [[1772, 340]]],
+    parts: 'Support 6 broches pour module HC-05 ou HC-06 (Android), alimenté en 5 V. Pour un iPhone, un module BLE.',
+    why: 'Le téléphone devient la télécommande, avec ses grands boutons, son lecteur d’écran et sa commande vocale.',
+    acts: 'Activité 14 : allumer la LED depuis le téléphone.' },
+  { id: 'seg7', code: 'G', ca: 'خ', g: 'vision', x: 60, y: 440, w: 400, h: 620, t: '7 segments', ta: 'سبع قطع', fr: '7 segments', ar: 'شاشة سبع قطع', bfr: 'nombre', bar: 'أرقام', hn: '7SEG',
+    pins: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'], roles: null,
+    info: [['G · a … g', 'les 7 segments du chiffre'], ['G · dp', 'le point'], ['COM', 'relié au GND sur la carte']],
+    src: [[[180, 595]], [[220, 595]], [[260, 905]], [[300, 905]], [[180, 905]], [[300, 595]], [[340, 595]], [[340, 905]]],
+    parts: 'Afficheur 7 segments 0,8″ (20 mm de haut) à cathode commune, 8 résistances.',
+    why: 'Un grand chiffre de 20 mm se lit de loin, utile pour la basse vision.',
+    acts: 'Activité 7 : compter de 0 à 9.' },
+  { id: 'ecran', code: 'H', ca: 'د', g: 'vision', x: 480, y: 440, w: 340, h: 620, t: 'Écran', ta: 'الشاشة', fr: 'Écran', ar: 'الشاشة', bfr: 'écran', bar: 'شاشة', hn: 'OLED',
+    pins: ['SDA', 'SCL'], roles: ['données I2C', 'horloge I2C'], src: [[[665, 622]], [[645, 622]]],
+    parts: 'Écran OLED 0,96″ 128 × 64 (SSD1306), adresse 0x3C, sur support 4 broches.',
+    why: 'L’écran écrit ce que fait le programme : les jeunes sourds ou malentendants lisent ce que les autres entendent. Arabe et français avec U8g2.',
+    acts: 'Activité 13 : thermomètre sur l’écran.' },
+  { id: 'joy', code: 'I', ca: 'ذ', g: 'entree', x: 1660, y: 440, w: 480, h: 620, t: 'Joystick', ta: 'عصا التحكم', fr: 'Joystick', ar: 'عصا التحكم', bfr: 'manette', bar: 'عصا', hn: 'JOY',
+    pins: ['X', 'Y', 'SW'], roles: ['axe gauche-droite, analogique', 'axe haut-bas, analogique', 'appui sur le manche'], src: [[[1740, 730]], [[1740, 755]], [[1740, 780]]],
+    parts: 'Module joystick 2 axes avec bouton, alimenté au niveau choisi par le cavalier, capuchon imprimé plus large.',
+    why: 'Le manche se trouve au toucher et revient seul au centre. Son capuchon large se tient même avec peu de force dans les doigts.',
+    acts: 'Activité 10 : manette. Activité 11 : servo au joystick.' },
+  { id: 'boutons', code: 'J', ca: 'ر', g: 'entree', x: 60, y: 1080, w: 420, h: 360, t: 'Boutons', ta: 'الأزرار', fr: 'Boutons', ar: 'الأزرار', bfr: 'bouton', bar: 'زر', hn: 'BTN',
+    pins: ['B1', 'B2'], roles: ['bouton rond, et la prise jack en parallèle', 'bouton carré'], src: [[[170, 1330], [440, 1288]], [[330, 1330]]],
+    parts: '2 interrupteurs 12 × 12 mm avec capuchons imprimés (rond Ø 14 mm, carré 14 mm), rappel 10 kΩ vers GND (appuyé = HIGH), prise jack 3,5 mm.',
+    why: 'Deux formes qu’on distingue au toucher. La prise jack accepte un contacteur adapté (gros bouton, contacteur au pied ou à la tête) pour les jeunes à mobilité réduite.',
+    acts: 'Activité 5 : bouton et LED.' },
+  { id: 'ldr', code: 'K', ca: 'ز', g: 'entree', x: 500, y: 1080, w: 240, h: 360, t: 'Lumière', ta: 'الضوء', fr: 'Lumière', ar: 'الضوء', bfr: 'ldr', bar: 'ضوء', hn: 'LDR',
+    pins: ['L'], roles: ['photorésistance, de 0 à 1023'], src: [[[620, 1330]]],
+    parts: 'Photorésistance GL5528 en pont avec 10 kΩ, alimentée au niveau choisi.',
+    why: 'On couvre le capteur avec la main et la carte réagit : une expérience qu’on sent autant qu’on la voit.',
+    acts: 'Activité 8 : lampe automatique.' },
+  { id: 'moteurs', code: 'L', ca: 'س', g: 'mouv', x: 1420, y: 1080, w: 400, h: 360, t: 'L298N', ta: 'المحركات', fr: 'Moteurs CC (L298N)', ar: 'المحركات', bfr: 'moteur', bar: 'محرك', hn: 'L298N',
+    pins: ['ENA', 'IN1', 'IN2', 'IN3', 'IN4', 'ENB'],
+    roles: ['vitesse du moteur M1, PWM', 'sens de M1', 'sens de M1', 'sens de M2', 'sens de M2', 'vitesse du moteur M2, PWM'],
+    src: [[[1516, 1412]], [[1507, 1412]], [[1526, 1412]], [[1554, 1412]], [[1572, 1412]], [[1563, 1412]]],
+    parts: 'Pilote double pont en H L298N sur la carte, avec dissipateur, 8 diodes de roue libre, 2 borniers à vis (M1, M2) et une LED VM. Moteurs alimentés par la prise 7–12 V, jusqu’à 2 A par moteur.',
+    why: 'Les moteurs restent arrêtés tant qu’ENA ou ENB n’est pas à HIGH. Le dissipateur est entouré d’un rebord en relief, et la LED VM dit si la prise moteurs est branchée.',
+    acts: 'Activité 12 : robot qui roule. Activité 15 : robot qui évite les obstacles.' },
+  { id: 'temp', code: 'M', ca: 'ش', g: 'entree', x: 760, y: 1080, w: 340, h: 360, t: 'DHT11', ta: 'الحرارة', fr: 'Température et humidité (DHT11)', ar: 'الحرارة والرطوبة', bfr: 'temp', bar: 'حرارة', hn: 'DHT',
+    pins: ['T'], roles: ['données du DHT11 : température et humidité, sur une seule broche'], src: [[[930, 1408]]],
+    parts: 'Capteur DHT11 (température de 0 à 50 °C, humidité de 20 à 90 %) avec sa résistance de 10 kΩ, sur support 3 broches.',
+    why: 'On le réchauffe avec les doigts ou on souffle dessus, et les chiffres montent : un capteur qu’on comprend sans le voir, avec l’écran ou le son.',
+    acts: 'Activité 13 : thermomètre sur l’écran.' },
+  { id: 'son', code: 'N', ca: 'ص', g: 'sens', x: 1120, y: 1080, w: 280, h: 360, t: 'Son', ta: 'الصوت', fr: 'Son et vibration', ar: 'الصوت والاهتزاز', bfr: 'son', bar: 'صوت', hn: 'SON',
+    pins: ['BZ', 'VB'], roles: ['buzzer, avec tone()', 'moteur vibreur'], src: [[[1195, 1320]], [[1320, 1320]]],
+    parts: 'Buzzer passif 12 mm et vibreur pièce 10 mm, chacun derrière un transistor avec diode. Sélecteur VOL : fort, doux, muet.',
+    why: 'Le même événement s’entend et se sent : le son pour les jeunes non-voyants, la vibration pour les jeunes sourds. VOL protège les jeunes sensibles au bruit.',
+    acts: 'Activité 6 : mélodie. Activité 9 : radar sonore.' },
+  { id: 'servo', code: 'O', ca: 'ض', g: 'mouv', x: 1840, y: 1080, w: 300, h: 360, t: 'Servos', ta: 'السيرفو', fr: 'Servomoteurs', ar: 'السيرفو', bfr: 'bras', bar: 'ذراع', hn: 'SERVO',
+    pins: ['S1', 'S2'], roles: ['signal du servo 1', 'signal du servo 2'], src: [[[1905, 1270]], [[1905, 1350]]],
+    parts: '2 connecteurs 3 broches détrompés pour SG90. Un cavalier choisit l’alimentation des servos : 5 V de la barrette, ou prise 7–12 V avec régulateur 5 V / 3 A. La prise sert aussi au L298N.',
+    why: 'Le connecteur n’entre que dans le bon sens et porte un losange en relief : impossible d’inverser les fils.',
+    acts: 'Activité 11 : servo au joystick. Option : main SignoBot.' }
+];
+const BAR = { id: 'barrette', g: 'lien', x: 840, y: 440, w: 800, h: 620, t: 'Barrette de contrôle', fr: 'Barrette de contrôle', ar: 'لوحة التوصيل', bfr: 'broches', bar: 'توصيل',
+  info: [['Lumières', 'A, B, C, D'], ['Moteurs et son', 'N, O, L'], ['Entrées', 'J, K, I, E, M'], ['Liaisons', 'H, F, G et ALIM'], ['ALIM', '5V, 3V3, GND, GND'], ['NIVEAU', 'cavalier sur 5 V ou sur 3,3 V']],
+  parts: '44 broches femelles 2,54 mm en quatre rangées, groupées par module, LED ON, diode anti-inversion et fusible réarmable.',
+  why: 'Chaque groupe porte la lettre de son module, en braille juste au-dessus des broches : un jeune non-voyant câble en suivant la lettre. Les broches femelles ne piquent pas les doigts.',
+  acts: 'Relier la carte du club : Arduino Uno, Nano ou Mega, ou une ESP32 avec le cavalier sur 3,3 V.' };
+const ZI = Object.fromEntries(Z.concat(BAR).map(z => [z.id, z]));
+
+/* ---------- control header layout ---------- */
+const ROWS = [['led', 'gyro', 'feu', 'rgb'], ['son', 'servo', 'moteurs'], ['boutons', 'ldr', 'joy', 'ultrason', 'temp'], ['ecran', 'bt', 'seg7', 'alim']];
+const ROW_T = [['LUMIÈRES', 'أضواء', 'Lumières'], ['MOTEURS', 'محركات', 'Moteurs et son'], ['ENTRÉES', 'مداخل', 'Entrées'], ['LIAISONS', 'ربط', 'Liaisons']];
+const ROW_Y = [590, 712, 834, 956];
+const ALIM = ['5V', '3V3', 'GND', 'GND'];
+const f1 = v => +v.toFixed(1);
+const HDR = {};
+ROWS.forEach((row, r) => {
+  let cur = 950;
+  const yL = ROW_Y[r], yP = yL + 48;
+  row.forEach(id => {
+    const pins = id === 'alim' ? ALIM : ZI[id].pins;
+    const xs = pins.map((_, i) => f1(cur + 30 + i * 25.4));
+    const last = xs[xs.length - 1];
+    HDR[id] = { r, lx: f1(cur + 8), xs, yL, yP, pins, cx: f1((xs[0] + last) / 2), x1: f1(cur - 2), x2: f1(last + 20) };
+    cur = last + 12.7 + 34;
+  });
+});
+
+/* ---------- drawing helpers ---------- */
+function shape(sh, cx, cy, r, attrs) {
+  if (sh === 'circle') return `<circle cx="${cx}" cy="${cy}" r="${r}" ${attrs}/>`;
+  if (sh === 'square') { const a = r * 0.88; return `<rect x="${f1(cx - a)}" y="${f1(cy - a)}" width="${f1(2 * a)}" height="${f1(2 * a)}" rx="2" ${attrs}/>`; }
+  let pts;
+  if (sh === 'triangle') pts = [[cx, cy - r * 1.1], [cx + r * 1.05, cy + r * 0.8], [cx - r * 1.05, cy + r * 0.8]];
+  else if (sh === 'diamond') pts = [[cx, cy - r * 1.15], [cx + r * 1.15, cy], [cx, cy + r * 1.15], [cx - r * 1.15, cy]];
+  else pts = [0, 1, 2, 3, 4, 5].map(k => [cx + r * Math.cos(k * Math.PI / 3), cy + r * Math.sin(k * Math.PI / 3)]);
+  return `<polygon points="${pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' ')}" ${attrs}/>`;
+}
+const icon = g => `<svg class="ico" viewBox="-12 -12 24 24" aria-hidden="true">${shape(g.sh, 0, 0, 8.5, `fill="${g.col}" stroke="currentColor" stroke-width="1.6"`)}</svg>`;
+const txt = (x, y, t, size, fill, extra = '') => `<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" ${extra}>${t}</text>`;
+function brailleSVG(str, x, y, col) {
+  const DP = [[0, 0], [0, 25], [0, 50], [25, 0], [25, 25], [25, 50]];
+  let s = '';
+  [...str].forEach((ch, i) => {
+    const bits = ch.codePointAt(0) - 0x2800;
+    if (bits < 0 || bits > 63) return;
+    DP.forEach(([dx, dy], k) => {
+      const cx = x + i * 60 + dx, cy = y + dy;
+      s += bits & (1 << k)
+        ? `<circle cx="${cx}" cy="${cy}" r="7.5" fill="${col}"/><circle cx="${f1(cx - 2.2)}" cy="${f1(cy - 2.2)}" r="2.6" fill="#fff" opacity=".55"/>`
+        : `<circle cx="${cx}" cy="${cy}" r="2.2" fill="${col}" opacity=".2"/>`;
+    });
+  });
+  return s;
+}
+const dome = (cx, cy, r, col) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${col}" opacity=".95"/><circle cx="${f1(cx - r * 0.3)}" cy="${f1(cy - r * 0.3)}" r="${f1(r * 0.28)}" fill="#fff" opacity=".5"/>`;
+const ledPCB = (cx, cy, r, col) => `<circle cx="${cx}" cy="${cy}" r="${r + 7}" fill="none" stroke="${C.silk}" stroke-width="2.5"/><line x1="${cx + r + 7}" y1="${f1(cy - r * 0.6)}" x2="${cx + r + 7}" y2="${f1(cy + r * 0.6)}" stroke="${C.silk}" stroke-width="5"/>` + dome(cx, cy, r, col);
+const ledPL = (cx, cy, r, col) => `<circle cx="${cx}" cy="${cy}" r="${r + 6}" fill="${C.hole}"/>` + dome(cx, cy, r, col);
+const rgbDome = (cx, cy, r) => dome(cx, cy, r, '#ECECF1') +
+  `<circle cx="${f1(cx - r * 0.35)}" cy="${f1(cy + r * 0.22)}" r="${f1(r * 0.24)}" fill="#E5483E" opacity=".55"/><circle cx="${f1(cx + r * 0.35)}" cy="${f1(cy + r * 0.22)}" r="${f1(r * 0.24)}" fill="#34B36A" opacity=".55"/><circle cx="${cx}" cy="${f1(cy - r * 0.38)}" r="${f1(r * 0.24)}" fill="#3E86E0" opacity=".55"/>`;
+const RED = '#E5483E', YEL = '#F2C230', GRN = '#34B36A', BLU = '#3E86E0';
+const mono = (x, y, t, size, fill, anchor = 'middle', w = 700) => txt(x, y, t, size, fill, `text-anchor="${anchor}" class="t-mono" font-weight="${w}"`);
+
+/* HC-SR04 plugged upright in a 4-pin female socket, seen from above: the module is edge-on,
+   its two transducers stick out toward the board edge, a printed holder clamps both ends */
+function hcsr(plate) {
+  const ink = plate ? C.ink : C.silk;
+  let s = '';
+  [1232, 1668].forEach(x => {
+    s += `<rect x="${x}" y="326" width="22" height="50" rx="5" fill="${plate ? '#2F6CB8' : 'none'}" stroke="${ink}" stroke-width="2.5"${plate ? '' : ' stroke-dasharray="7 5"'}/>`;
+  });
+  s += `<rect x="1408" y="337" width="104" height="26" rx="3" fill="#0E1113"/>`;
+  [1422, 1447, 1473, 1498].forEach(x => { s += `<rect x="${x - 4.5}" y="345.5" width="9" height="9" fill="#4A5158"/>`; });
+  s += `<rect x="1245" y="344" width="430" height="12" rx="2" fill="${C.blue}"/>`;
+  [1350, 1570].forEach((cx, i) => {
+    s += `<rect x="${cx - 80}" y="226" width="160" height="118" rx="10" fill="#C9CED3" stroke="#8D959C" stroke-width="3"/><rect x="${cx - 64}" y="226" width="128" height="16" rx="4" fill="url(#mesh)"/>`;
+    s += mono(cx, 300, i ? 'R' : 'T', 20, '#3A4046');
+  });
+  ['VCC', 'TRIG', 'ECHO', 'GND'].forEach((l, i) => { s += mono([1422, 1447, 1473, 1498][i], 388, l, 8.5, ink, 'middle', 400); });
+  return s + mono(1460, 410, plate ? '' : 'HC-SR04 enfiché debout', 11, ink, 'middle', 400);
+}
+function btMod() {
+  let s = `<rect x="1750" y="220" width="360" height="160" rx="8" fill="${C.blue}"/>`;
+  ['EN', 'VCC', 'GND', 'TX', 'RX', 'ST'].forEach((l, i) => { const y = 240 + i * 25; s += `<rect x="1766" y="${y - 6}" width="12" height="12" fill="${C.gold}"/>` + mono(1788, y + 4, l, 10, '#fff', 'start'); });
+  s += `<rect x="1880" y="255" width="110" height="90" rx="4" fill="#151719"/><circle cx="2005" cy="242" r="6" fill="${RED}"/>`;
+  s += `<path d="M2030 250h55v18h-55v18h55v18h-55v18h55" fill="none" stroke="${C.gold}" stroke-width="4"/>`;
+  return s + mono(1935, 370, 'HC-05', 12, '#fff');
+}
+function seg7() {
+  let s = `<rect x="150" y="600" width="220" height="300" rx="8" fill="#1A1C1E"/>`;
+  [180, 220, 260, 300, 340].forEach(x => { s += `<rect x="${x - 6}" y="588" width="12" height="12" fill="${C.gold}"/><rect x="${x - 6}" y="900" width="12" height="12" fill="${C.gold}"/>`; });
+  const segs = { a: [205, 632, 110, 18], g: [205, 741, 110, 18], d: [205, 850, 110, 18], f: [186, 650, 18, 100], b: [316, 650, 18, 100], e: [186, 760, 18, 100], c: [316, 760, 18, 100] };
+  Object.entries(segs).forEach(([k, [x, y, w, h]]) => { s += `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" fill="${'abgcd'.includes(k) ? '#FF4A3A' : '#5A1C18'}"/>`; });
+  return s + `<circle cx="352" cy="868" r="10" fill="#5A1C18"/>`;
+}
+function oled() {
+  let s = `<rect x="515" y="610" width="270" height="270" rx="10" fill="#1F4E9B"/>`;
+  [605, 625, 645, 665].forEach((x, i) => { s += `<rect x="${x - 6}" y="616" width="12" height="12" fill="${C.gold}"/>` + mono(x, 644, ['GND', 'VCC', 'SCL', 'SDA'][i], 9, '#fff', 'middle', 400); });
+  [[528, 623], [772, 623], [528, 867], [772, 867]].forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="5" fill="${C.mask}"/>`; });
+  return s + screen();
+}
+const screen = () => `<rect x="535" y="662" width="230" height="150" rx="4" fill="#05080A"/>` +
+  txt(550, 692, 'DHT11', 16, '#8BE3FF', 'class="t-mono"') + txt(550, 748, '24 °C', 44, '#8BE3FF', 'class="t-mono" font-weight="700"') +
+  txt(550, 790, '58 %', 22, '#8BE3FF', 'class="t-mono"') + txt(752, 790, 'الحرارة', 17, '#8BE3FF', 'text-anchor="end" class="t-ar"');
+function joyMod(stickOnly) {
+  let s = '';
+  if (!stickOnly) {
+    s += `<rect x="1720" y="610" width="360" height="290" rx="10" fill="#22303A"/>`;
+    ['GND', '+5V', 'VRx', 'VRy', 'SW'].forEach((l, i) => { const y = 680 + i * 25; s += `<rect x="1734" y="${y - 6}" width="12" height="12" fill="${C.gold}"/>` + mono(1756, y + 4, l, 10, '#fff', 'start'); });
+  }
+  s += `<circle cx="1915" cy="755" r="110" fill="#2B3035" stroke="#3C434A" stroke-width="3"/><circle cx="1915" cy="755" r="68" fill="#3A4046"/>`;
+  return s + `<circle cx="1915" cy="755" r="50" fill="none" stroke="#4A5158" stroke-width="2"/><circle cx="1915" cy="755" r="30" fill="none" stroke="#4A5158" stroke-width="2"/><circle cx="1915" cy="755" r="6" fill="#4A5158"/>`;
+}
+function swPCB(cx, cy, round) {
+  let s = `<rect x="${cx - 60}" y="${cy - 60}" width="120" height="120" rx="10" fill="#1E2226" stroke="#2E343A" stroke-width="2"/>`;
+  [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(([a, b]) => { s += `<rect x="${cx + a * 64 - 7}" y="${cy + b * 42 - 6}" width="14" height="12" fill="${C.gold}"/>`; });
+  s += `<circle cx="${cx}" cy="${cy}" r="28" fill="#3A4046"/>`;
+  return s + (round ? `<circle cx="${cx}" cy="${cy}" r="70" fill="none" stroke="${C.silk}" stroke-width="2.5" stroke-dasharray="10 8" opacity=".75"/>`
+                    : `<rect x="${cx - 70}" y="${cy - 70}" width="140" height="140" rx="16" fill="none" stroke="${C.silk}" stroke-width="2.5" stroke-dasharray="10 8" opacity=".75"/>`);
+}
+const ldr = (cx, cy) => `<circle cx="${cx}" cy="${cy}" r="42" fill="#D98A3A"/><path d="M${cx - 28} ${cy - 22}h56v11h-56v11h56v11h-56v11h56" fill="none" stroke="#5B2E0E" stroke-width="4"/>`;
+function dht(x, y) {
+  let s = `<rect x="${x}" y="${y}" width="120" height="155" rx="8" fill="#2E7DD1"/>`;
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 4; c++) s += `<rect x="${x + 10 + c * 27}" y="${y + 12 + r * 22}" width="19" height="12" rx="2" fill="#1D5FA8"/>`;
+  [30, 60, 90].forEach(dx => { s += `<rect x="${x + dx - 5}" y="${y + 155}" width="10" height="18" fill="${C.gold}"/>`; });
+  return s;
+}
+function heatsink() {
+  let s = `<rect x="1450" y="1240" width="170" height="116" rx="6" fill="#AEB4BA"/>`;
+  for (let x = 1462; x <= 1608; x += 13) s += `<line x1="${x}" y1="1246" x2="${x}" y2="1350" stroke="#8C939A" stroke-width="4"/>`;
+  return s;
+}
+const l298chip = () => `<rect x="1465" y="1352" width="140" height="38" rx="3" fill="#15171A"/>` + mono(1535, 1377, 'L298N', 15, C.silk) +
+  Array.from({ length: 15 }, (_, k) => `<line x1="${f1(1470 + k * 9.29)}" y1="1390" x2="${f1(1470 + k * 9.29)}" y2="1412" stroke="${C.gold}" stroke-width="3"/>`).join('');
+const terminal = (y) => `<rect x="1650" y="${y}" width="80" height="60" rx="4" fill="#2F6FDB"/>` +
+  [1670, 1710].map(x => `<circle cx="${x}" cy="${y + 30}" r="13" fill="#C9CED3"/><line x1="${x - 8}" y1="${y + 30}" x2="${x + 8}" y2="${y + 30}" stroke="#6E767E" stroke-width="3"/>`).join('');
+const servoConn = (y) => `<rect x="1880" y="${y - 30}" width="110" height="60" rx="6" fill="#24282C" stroke="#3A4046" stroke-width="2"/>` +
+  [1905, 1935, 1965].map(x => `<rect x="${x - 7}" y="${y - 7}" width="14" height="14" fill="${C.gold}"/>`).join('');
+const dcjack = () => `<rect x="2040" y="1350" width="160" height="80" rx="8" fill="#1A1D20" stroke="#34393F" stroke-width="2"/><circle cx="2172" cy="1390" r="20" fill="#0B0D0F"/><circle cx="2172" cy="1390" r="5" fill="#C9CED3"/>`;
+const logo = (x, y, s, fill) => `<g transform="translate(${x} ${y}) scale(${s})" fill="${fill}"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></g>`;
+const HOLES = [[34, 34], [2166, 34], [34, 1526], [2166, 1526]];
+
+/* ---------- module drawings: PCB ---------- */
+const PCB = {
+  led: () => ledPCB(180, 310, 30, RED),
+  gyro: () => ledPCB(415, 310, 30, RED) + ledPCB(525, 310, 30, BLU) + mono(415, 382, 'R', 15, C.silk) + mono(525, 382, 'B', 15, C.silk),
+  feu: () => [RED, YEL, GRN].map((c, i) => ledPCB(780, 245 + i * 65, 27, c) + mono(840, 250 + i * 65, 'RJV'[i], 15, C.silk)).join(''),
+  rgb: () => `<circle cx="1070" cy="310" r="57" fill="none" stroke="${C.silk}" stroke-width="2.5"/>` + rgbDome(1070, 310, 50) + mono(1070, 398, 'R · V · B', 14, C.silk, 'middle', 400),
+  ultrason: () => hcsr(false),
+  bt: btMod,
+  seg7: () => seg7() + mono(260, 952, 'COM → GND', 12, C.silk, 'middle', 400),
+  ecran: oled,
+  joy: () => joyMod(false),
+  boutons: () => swPCB(170, 1330, true) + swPCB(330, 1330, false) +
+    `<rect x="418" y="1265" width="44" height="100" rx="6" fill="#24282C"/><circle cx="440" cy="1288" r="13" fill="#0B0D0F" stroke="#8D959C" stroke-width="2"/>` + mono(440, 1394, 'contacteur', 11, C.silk, 'middle', 400),
+  ldr: () => `<circle cx="620" cy="1330" r="50" fill="none" stroke="${C.silk}" stroke-width="2.5"/>` + ldr(620, 1330) + mono(620, 1412, 'LDR', 13, C.silk, 'middle', 400),
+  temp: () => dht(870, 1235) + mono(785, 1322, 'DHT11', 13, C.silk, 'start', 400) + mono(785, 1344, '°C · %', 12, C.silk, 'start', 400),
+  son: () => `<circle cx="1195" cy="1320" r="58" fill="none" stroke="${C.silk}" stroke-width="2.5"/><circle cx="1195" cy="1320" r="52" fill="#15181B" stroke="#30363C" stroke-width="3"/><circle cx="1195" cy="1320" r="8" fill="#000"/>` +
+    mono(1150, 1274, '+', 18, C.silk) +
+    `<circle cx="1320" cy="1320" r="46" fill="none" stroke="${C.silk}" stroke-width="2.5"/><circle cx="1320" cy="1320" r="40" fill="#BFC5CB" stroke="#8E969D" stroke-width="3"/><circle cx="1320" cy="1320" r="27" fill="none" stroke="#A3AAB1" stroke-width="2"/>` +
+    `<rect x="1270" y="1395" width="80" height="26" rx="6" fill="#2A2F34"/><rect x="1274" y="1398" width="26" height="20" rx="4" fill="${C.silk}"/>` +
+    ['F', 'D', 'M'].map((l, i) => mono(1287 + i * 27, 1389, l, 11, C.silk, 'middle', 400)).join('') + mono(1260, 1414, 'VOL', 12, C.silk, 'end', 400),
+  moteurs: () => heatsink() + l298chip() + terminal(1240) + terminal(1320) + mono(1745, 1278, 'M1', 16, C.silk, 'start') + mono(1745, 1358, 'M2', 16, C.silk, 'start') +
+    `<rect x="1650" y="1400" width="26" height="14" rx="3" fill="${GRN}"/>` + mono(1686, 1412, 'VM', 12, C.silk, 'start', 400),
+  servo: () => servoConn(1270) + servoConn(1350) + ['S', '+', '–'].map((l, i) => mono(1905 + i * 30, 1234, l, 13, C.silk)).join('') +
+    mono(1862, 1278, '1', 22, C.silk) + mono(1862, 1358, '2', 22, C.silk) + dcjack() + mono(2110, 1338, '7–12 V', 13, C.silk, 'middle', 400)
+};
+
+/* ---------- module drawings: tactile plate ---------- */
+function plateParts(AR) {
+  const W = (fr, ar) => AR ? ar : fr;
+  const lbl = (x, y, fr, ar, size = 14, anchor = 'middle', fill = C.ink) => txt(x, y, W(fr, ar), size, fill, `text-anchor="${anchor}" class="${AR ? 't-ar' : 't-mono'}" font-weight="700"`);
+  return {
+    led: () => ledPL(180, 310, 30, RED),
+    gyro: () => ledPL(415, 310, 30, RED) + ledPL(525, 310, 30, BLU) + mono(415, 384, 'R', 17, C.ink) + mono(525, 384, 'B', 17, C.ink),
+    feu: () => [RED, YEL, GRN].map((c, i) => ledPL(780, 245 + i * 65, 27, c) + mono(840, 251 + i * 65, 'RJV'[i], 17, C.ink)).join(''),
+    rgb: () => `<circle cx="1070" cy="310" r="56" fill="${C.hole}"/>` + rgbDome(1070, 310, 50) + mono(1070, 398, 'R · V · B', 15, C.ink),
+    ultrason: () => `<rect x="1400" y="330" width="120" height="40" rx="6" fill="${C.hole}"/>` + hcsr(true),
+    bt: () => `<rect x="1744" y="214" width="372" height="172" rx="12" fill="${C.hole}"/>` + btMod(),
+    seg7: () => `<rect x="144" y="594" width="232" height="312" rx="12" fill="${C.hole}"/>` + seg7(),
+    ecran: () => `<rect x="529" y="656" width="242" height="162" rx="8" fill="${C.hole}"/>` + screen(),
+    joy: () => `<circle cx="1915" cy="755" r="118" fill="${C.hole}"/>` + joyMod(true),
+    boutons: () => `<circle cx="170" cy="1330" r="76" fill="${C.hole}"/><circle cx="170" cy="1330" r="70" fill="${C.dark}" stroke="#fff" stroke-width="4"/><circle cx="170" cy="1330" r="11" fill="#F2F2EC"/>` +
+      `<rect x="257" y="1257" width="146" height="146" rx="20" fill="${C.hole}"/><rect x="260" y="1260" width="140" height="140" rx="18" fill="${C.dark}" stroke="#fff" stroke-width="4"/><rect x="300" y="1324" width="60" height="12" rx="6" fill="#F2F2EC"/>` +
+      `<circle cx="440" cy="1288" r="15" fill="#0B0D0F" stroke="${C.ink}" stroke-width="3"/>` + lbl(440, 1360, 'contact', 'مفتاح', 12),
+    ldr: () => `<circle cx="620" cy="1330" r="47" fill="${C.hole}"/>` + ldr(620, 1330),
+    temp: () => `<rect x="864" y="1229" width="132" height="167" rx="10" fill="${C.hole}"/>` + dht(870, 1235) +
+      txt(790, 1318, '°C', 26, C.ink, 'class="t-disp" font-weight="700"') + txt(790, 1366, '%', 26, C.ink, 'class="t-disp" font-weight="700"'),
+    son: () => `<circle cx="1195" cy="1320" r="58" fill="none" stroke="${C.ink}" stroke-width="4"/>` +
+      [0, 1, 2, 3, 4, 5, 6, 7].map(k => `<circle cx="${f1(1195 + 30 * Math.cos(k * Math.PI / 4))}" cy="${f1(1320 + 30 * Math.sin(k * Math.PI / 4))}" r="6" fill="${C.hole}"/>`).join('') + `<circle cx="1195" cy="1320" r="7" fill="${C.hole}"/>` +
+      [16, 29, 42].map(r => `<circle cx="1320" cy="1320" r="${r}" fill="none" stroke="${G.sens.col}" stroke-width="5"/>`).join('') + `<circle cx="1320" cy="1320" r="6" fill="${C.ink}"/>` +
+      `<rect x="1268" y="1393" width="84" height="30" rx="8" fill="${C.hole}"/><rect x="1274" y="1398" width="26" height="20" rx="4" fill="${C.dark}" stroke="#fff" stroke-width="2"/>` +
+      [['F', 'ق'], ['D', 'خ'], ['M', 'ص']].map(([f, a], i) => lbl(1287 + i * 27, 1388, f, a, 13)).join(''),
+    moteurs: () => `<rect x="1440" y="1230" width="190" height="136" rx="12" fill="${C.hole}" stroke="${RED}" stroke-width="6"/>` + heatsink() +
+      lbl(1535, 1398, 'chaud', 'ساخن', 16, 'middle', '#B3261E') +
+      [1240, 1320].map(y => `<rect x="1644" y="${y - 6}" width="92" height="72" rx="8" fill="${C.hole}"/>` + terminal(y)).join('') +
+      mono(1745, 1280, 'M1', 18, C.ink, 'start') + mono(1745, 1360, 'M2', 18, C.ink, 'start') +
+      `<circle cx="1663" cy="1407" r="9" fill="${GRN}" stroke="${C.ink}" stroke-width="2"/>` + mono(1680, 1413, 'VM', 14, C.ink, 'start'),
+    servo: () => [1270, 1350].map((y, i) => `<rect x="1874" y="${y - 36}" width="122" height="72" rx="8" fill="${C.hole}"/>` + servoConn(y) + txt(1858, y + 12, String(i + 1), 32, C.ink, 'text-anchor="middle" class="t-disp" font-weight="700"')).join('') +
+      ['S', '+', '–'].map((l, i) => mono(1905 + i * 30, 1410, l, 16, C.ink)).join('') + dcjack() + mono(2110, 1338, '7–12 V', 14, C.ink)
+  };
+}
+
+/* ---------- control header ---------- */
+function headerSVG(mode, AR) {
+  const plate = mode === 'plate', ink = plate ? C.ink : C.silk;
+  let s = '';
+  ROW_Y.forEach((yL, r) => { s += txt(858, yL + 52, plate && AR ? ROW_T[r][1] : ROW_T[r][0], plate && AR ? 15 : 12, ink, `class="${plate && AR ? 't-ar' : 't-mono'}" font-weight="700"`); });
+  Object.entries(HDR).forEach(([id, h]) => {
+    const alim = id === 'alim', z = ZI[id];
+    const col = alim ? RED : G[z.g].col;
+    const n = h.xs.length, x0 = h.xs[0], xn = h.xs[n - 1];
+    if (plate) {
+      s += `<rect x="${h.x1}" y="${h.yP - 22}" width="${f1(h.x2 - h.x1)}" height="44" rx="8" fill="${alim ? '#F8D3CF' : G[z.g].pastel}" stroke="${col}" stroke-width="5"/>`;
+      s += `<rect x="${f1(x0 - 14)}" y="${h.yP - 16}" width="${f1(xn - x0 + 28)}" height="32" rx="4" fill="${C.hole}"/>`;
+      s += alim ? txt(h.cx, h.yL + 6, AR ? 'تغذية' : 'ALIM', 15, C.ink, `text-anchor="middle" class="${AR ? 't-ar' : 't-mono'}" font-weight="700"`)
+                : brailleSVG(toBr(AR ? z.ca : z.code.toLowerCase(), AR ? BR_AR : BR_FR), f1(h.cx - 12.5), h.yL - 35, C.ink);
+    } else {
+      s += txt(h.cx, h.yL + 12, alim ? 'ALIM' : z.hn, 12, C.silk, 'text-anchor="middle" class="t-mono" font-weight="700"');
+    }
+    s += `<rect x="${f1(x0 - 13)}" y="${h.yP - 14}" width="${f1(xn - x0 + 26)}" height="28" rx="3" fill="#0E1113"/>`;
+    h.xs.forEach(x => { s += `<rect x="${f1(x - 4.5)}" y="${h.yP - 4.5}" width="9" height="9" fill="#4A5158"/>`; });
+    if (!alim) s += txt(h.lx, h.yP + 7, plate && AR ? z.ca : z.code, 19, ink, `text-anchor="middle" class="${plate && AR ? 't-ar' : 't-disp'}" font-weight="700"`);
+    h.pins.forEach((p, i) => { s += mono(h.xs[i], h.yP + 28, p, 10.5, ink); });
+  });
+  const yS = HDR.alim.yP;
+  s += plate && AR ? txt(1592, yS - 38, 'مستوى', 13, ink, 'text-anchor="middle" class="t-ar" font-weight="700"') : mono(1592, yS - 38, 'NIVEAU', 10, ink);
+  s += `<rect x="1580" y="${yS - 32}" width="24" height="64" rx="3" fill="#0E1113"/>`;
+  [-22, 0, 22].forEach((d, i) => { s += `<rect x="1587" y="${yS + d - 4.5}" width="9" height="9" fill="#4A5158"/>` + mono(1612, yS + d + 4, ['5V', 'VL', '3V3'][i], 10, ink, 'start'); });
+  s += `<rect x="1578" y="${yS - 30}" width="28" height="38" rx="4" fill="#2F6FDB"/>`;
+  s += `<rect x="1588" y="533" width="28" height="14" rx="3" fill="${GRN}"/>` + mono(1578, 545, 'ON', 12, ink, 'end');
+  return s;
+}
+
+/* ---------- layers ---------- */
+function frameZone(z, plate, AR) {
+  const g = G[z.g];
+  let s = plate ? `<rect x="${z.x + 8}" y="${z.y + 8}" width="${z.w - 16}" height="${z.h - 16}" rx="18" fill="${g.pastel}" stroke="${g.col}" stroke-width="8"/>`
+                : `<rect x="${z.x + 6}" y="${z.y + 6}" width="${z.w - 12}" height="${z.h - 12}" rx="16" fill="${C.zone}" stroke="${C.silk}" stroke-width="3"/>`;
+  const bx = z.x + z.w - 38, by = z.y + 42, isBar = z.id === 'barrette';
+  s += shape(g.sh, bx, by, 24, plate ? `fill="${g.col}" stroke="${C.ink}" stroke-width="3"` : `fill="none" stroke="${C.silk}" stroke-width="3"`);
+  if (!isBar) s += txt(bx, by + 8, plate && AR ? z.ca : z.code, 22, plate ? C.ink : C.silk, `text-anchor="middle" class="${plate && AR ? 't-ar' : 't-disp'}" font-weight="700"`);
+  if (!plate) {
+    s += txt(z.x + 24, z.y + 46, z.t, 24, C.silk, 'class="t-disp" font-weight="700"');
+    s += txt(z.x + 24, z.y + 82, z.ar, 20, C.silk, 'class="t-ar" opacity=".85"');
+    return s;
+  }
+  const word = toBr(AR ? z.bar : z.bfr, AR ? BR_AR : BR_FR);
+  if (isBar) {
+    s += txt(z.x + 24, z.y + 48, AR ? z.ar : z.t, 24, C.ink, `class="${AR ? 't-ar' : 't-disp'}" font-weight="700"`);
+    s += brailleSVG(word, z.x + 330, z.y + 20, C.ink);
+    return s;
+  }
+  s += brailleSVG(toBr(AR ? z.ca : z.code.toLowerCase(), AR ? BR_AR : BR_FR), z.x + 24, z.y + 20, C.ink);
+  s += AR ? txt(z.x + z.w - 74, z.y + 50, z.ta, 24, C.ink, 'text-anchor="end" class="t-ar" font-weight="700"')
+          : txt(z.x + 68, z.y + 50, z.t, 24, C.ink, 'class="t-disp" font-weight="700"');
+  s += brailleSVG(word, z.x + 28, z.y + 86, C.ink);
+  return s;
+}
+function pcbSVG() {
+  let s = `<rect width="2200" height="1560" rx="50" fill="url(#pour)"/>`;
+  HOLES.forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="26" fill="${C.gold}"/><circle cx="${x}" cy="${y}" r="17" class="hole"/>`; });
+  Z.concat(BAR).forEach(z => { s += frameZone(z, false) + (PCB[z.id] ? PCB[z.id]() : ''); });
+  s += headerSVG('pcb');
+  s += logo(500, 1466, 0.8, C.silk) + txt(550, 1512, 'TunBra', 40, C.silk, 'class="t-brand" font-weight="700"');
+  s += txt(740, 1510, 'SignoBoard v1.0', 30, C.silk, 'class="t-disp" font-weight="700"');
+  s += txt(1000, 1507, 'kit SignoBot · STEM4ALL', 18, C.silk, 'class="t-mono" opacity=".8"');
+  s += txt(1290, 1507, '220 × 156 mm · rév. C', 16, C.silk, 'class="t-mono" opacity=".7"');
+  return s;
+}
+function plateSVG(lang) {
+  const AR = lang === 'ar', P = plateParts(AR);
+  let s = `<rect width="2200" height="1560" rx="50" fill="${C.plate}" stroke="${C.plateEdge}" stroke-width="4"/>`;
+  HOLES.forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="22" fill="#C9CCC6"/><circle cx="${x}" cy="${y}" r="17" class="hole"/>`; });
+  Z.concat(BAR).forEach(z => { s += frameZone(z, true, AR) + (P[z.id] ? P[z.id]() : ''); });
+  s += headerSVG('plate', AR);
+  s += logo(500, 1466, 0.8, C.ink) + txt(550, 1512, 'TunBra', 40, C.ink, 'class="t-brand" font-weight="700"');
+  s += txt(740, 1512, 'SignoBoard', 28, C.ink, 'class="t-disp" font-weight="700"');
+  s += `<path d="M1078 1560a22 22 0 0 1 44 0z" class="hole"/>`;
+  s += brailleSVG(toBr(AR ? 'أمام' : 'avant', AR ? BR_AR : BR_FR), 1160, 1470, C.ink);
+  s += txt(AR ? 1560 : 1470, 1514, AR ? 'أمام ▼' : 'avant ▼', 22, C.ink, `${AR ? 'text-anchor="end" class="t-ar"' : 'class="t-disp"'} font-weight="700"`);
+  [1640, 1705, 1770].forEach(x => { s += `<rect x="${x}" y="1540" width="50" height="9" rx="4.5" fill="${C.ink}" opacity=".75"/>`; });
+  return s;
+}
+function liaisonsSVG(pcb) {
+  let s = `<g opacity=".22">${pcb}</g>`;
+  const dots = [];
+  Z.forEach(z => {
+    const h = HDR[z.id], col = G[z.g].col;
+    z.src.forEach((srcs, i) => srcs.forEach(([sx, sy]) => {
+      const tx = h.xs[i], ty = h.yP, down = ty > sy ? 1 : -1;
+      s += `<path class="trace" data-z="${z.id}" d="M${sx} ${sy}C${sx} ${sy + down * 140} ${tx} ${ty - down * 110} ${tx} ${ty}" stroke="${col}"/>`;
+      dots.push(`<circle class="tp" data-z="${z.id}" cx="${sx}" cy="${sy}" r="9" fill="${col}" stroke="#fff" stroke-width="3"/>`);
+    }));
+  });
+  return s + headerSVG('pcb') + dots.join('');
+}
+
+/* ---------- render ---------- */
+const PCB_SVG = pcbSVG();
+$('#L-pcb').innerHTML = PCB_SVG;
+$('#L-liaisons').innerHTML = liaisonsSVG(PCB_SVG);
+let plateLang = 'ar', cur = 'moteurs';
+const drawPlate = () => { $('#L-plate').innerHTML = plateSVG(plateLang); };
+drawPlate();
+const hitG = z => {
+  const h = HDR[z.id];
+  const gy = h ? h.yL - 46 : 0, gh = h ? h.yP + 34 - gy : 0;
+  const gr = h ? `<rect x="${f1(h.x1 - 6)}" y="${gy}" width="${f1(h.x2 - h.x1 + 12)}" height="${gh}" rx="10" fill="transparent"/>
+    <rect class="ring" x="${f1(h.x1 - 6)}" y="${gy}" width="${f1(h.x2 - h.x1 + 12)}" height="${gh}" rx="10"/>` : '';
+  return `<g class="hit" data-z="${z.id}" tabindex="0" role="button" aria-label="${z.code ? 'Lettre ' + z.code + ', ' : ''}${z.fr}, groupe ${G[z.g].fr}">
+    <rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="18" fill="transparent"/>
+    <rect class="ring" x="${z.x + 2}" y="${z.y + 2}" width="${z.w - 4}" height="${z.h - 4}" rx="18"/>${gr}</g>`;
+};
+$('#hits').innerHTML = hitG(BAR) + Z.map(hitG).join('');
+$('#zlist').innerHTML = Z.concat(BAR).map(z => `<button type="button" data-z="${z.id}" aria-pressed="false">${icon(G[z.g])}${z.code ? `<b>${z.code}</b>` : ''}${z.fr}</button>`).join('');
+$('#legend').innerHTML = Object.values(G).map(g => `<span>${icon(g)}<b>${g.fr}</b><small>${g.what}</small></span>`).join('');
+
+const CAPS = {
+  pcb: 'Vernis noir mat, sérigraphie blanche en arabe et en français. Chaque module a sa lettre, et ses broches sont regroupées sous la même lettre sur la barrette.',
+  plate: 'Plaque imprimée en 3D : bordures en relief, une couleur et une forme par groupe, lettre et nom en braille. Sur la barrette, chaque groupe de broches a son cadre et sa lettre en braille.',
+  liaisons: 'Les pistes du PCB relient chaque module à son groupe sur la barrette. De là, des fils Dupont vont à la carte du club, Arduino ou ESP32.'
+};
+function setLayer(l) {
+  ['pcb', 'plate', 'liaisons'].forEach(k => { const g = $('#L-' + k); if (k === l) g.removeAttribute('hidden'); else g.setAttribute('hidden', ''); });
+  $$('#layer-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.layer === l));
+  $('#lang-seg').hidden = l !== 'plate';
+  $('#cap').textContent = CAPS[l];
+}
+const setPlateLang = l => { plateLang = l; drawPlate(); $$('#lang-seg button').forEach(x => x.setAttribute('aria-pressed', x.dataset.pl === plateLang)); };
+function select(id) {
+  cur = id;
+  $$('#hits .hit').forEach(h => h.classList.toggle('on', h.dataset.z === id));
+  $$('#L-liaisons .trace, #L-liaisons .tp').forEach(t => t.classList.toggle('on', t.dataset.z === id));
+  $$('#zlist button').forEach(b => b.setAttribute('aria-pressed', b.dataset.z === id));
+  const z = ZI[id], g = G[z.g], h = HDR[id];
+  const rows = z.info || z.pins.map((p, i) => [`${z.code} · ${p}`, z.roles[i]]);
+  $('#panel').innerHTML = `
+    <p class="p-eyebrow">${icon(g)}${g.fr} <span lang="ar" dir="rtl">${g.ar}</span></p>
+    <h3>${z.fr} <span lang="ar" dir="rtl">${z.ar}</span></h3>
+    ${z.code ? `<p class="p-code"><span class="kc">${z.code}</span><span class="kc" lang="ar">${z.ca}</span>Lettre du module, rangée « ${ROW_T[h.r][2].toLowerCase()} » de la barrette.</p>` : ''}
+    <table class="mini"><tbody>${rows.map(([p, r]) => `<tr><th scope="row">${p}</th><td>${r}</td></tr>`).join('')}</tbody></table>
+    <h4>Composants</h4><p>${z.parts}</p>
+    <h4>Pour qui</h4><p>${z.why}</p>
+    <h4>Activités</h4><p>${z.acts}</p>
+    <p class="p-br">Braille : ${z.code ? `<span class="brl" aria-hidden="true">${toBr(z.code.toLowerCase(), BR_FR)}</span> ${z.code} · ` : ''}<span class="brl" aria-hidden="true">${toBr(z.bfr, BR_FR)}</span> ${z.bfr} · <span class="brl" aria-hidden="true">${toBr(z.bar, BR_AR)}</span> <span lang="ar">${z.bar}</span></p>`;
+}
+$('#hits').addEventListener('click', e => { const h = e.target.closest('.hit'); if (h) select(h.dataset.z); });
+$('#hits').addEventListener('keydown', e => { const h = e.target.closest('.hit'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); select(h.dataset.z); } });
+$('#zlist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) select(b.dataset.z); });
+$$('#layer-seg button').forEach(b => b.addEventListener('click', () => setLayer(b.dataset.layer)));
+$$('#lang-seg button').forEach(b => b.addEventListener('click', () => setPlateLang(b.dataset.pl)));
+/* a view can be linked directly: #pcb, #plate, #plate-fr, #liaisons */
+const fromHash = () => {
+  const v = location.hash.slice(1);
+  if (v === 'plate-fr') { setPlateLang('fr'); setLayer('plate'); }
+  else if (v === 'plate' || v === 'liaisons' || v === 'pcb') setLayer(v);
+};
+addEventListener('hashchange', fromHash);
+setLayer('pcb');
+fromHash();
+select(cur);
+
+/* ---------- six cues ---------- */
+const CARDS = [
+  ['circle', G.vision.col, 'Couleur', 'Une couleur par groupe : jaune pour voir, violet pour entendre et sentir, bleu pour les entrées, orange pour le mouvement, vert d’eau pour les liaisons.'],
+  ['diamond', G.mouv.col, 'Forme en relief', 'Rond, triangle, carré, losange, hexagone : la forme se sent sous le doigt, même sans voir la couleur.'],
+  ['hexagon', G.lien.col, 'Lettre-code', 'Chaque module a une lettre, de A à O (de ا à ض sur la plaque arabe). La même lettre, en braille, marque ses broches sur la barrette.'],
+  ['square', G.entree.col, 'Braille', 'Le nom de la zone en braille arabe ou français, aux dimensions standard : points de 1,5 mm, une cellule tous les 6 mm.'],
+  ['triangle', G.sens.col, 'Texte arabe et français', 'Gros caractères à fort contraste sur la plaque, sérigraphie bilingue sur le PCB.'],
+  ['circle', G.vision.col, 'QR code', 'Un QR code par zone ouvre sa leçon dans le Hub, avec l’audio et une vidéo en langue des signes.']
+];
+$('#cards').innerHTML = CARDS.map(([sh, col, hd, p]) => `<div class="card"><h3>${icon({ sh, col })}${hd}</h3><p>${p}</p></div>`).join('');
+
+/* ---------- header table ---------- */
+$('#hdr-rows').innerHTML = ROWS.map((row, r) => row.map((id, k) => {
+  const z = ZI[id], first = k === 0 ? `<th scope="row" rowspan="${row.length}">${ROW_T[r][2]}</th>` : '';
+  return id === 'alim'
+    ? `<tr>${first}<td class="q">—</td><td>Alimentation</td><td class="mono">5V · 3V3 · GND · GND</td></tr>`
+    : `<tr>${first}<td class="q"><b>${z.code}</b> <span lang="ar">${z.ca}</span></td><td>${z.fr}</td><td class="mono">${z.pins.join(' · ')}</td></tr>`;
+}).join('')).join('');
+
+/* ---------- activities ---------- */
+const ACT = [
+  ['1', 'LED qui clignote', 'A·L → D13'],
+  ['2', 'Gyrophare', 'B·R → D2, B·B → D3'],
+  ['3', 'Feu tricolore', 'C·R → D2, C·J → D3, C·V → D4'],
+  ['4', 'Mélanger les couleurs', 'D·R → D9, D·V → D10, D·B → D11'],
+  ['5', 'Bouton et LED', 'J·B1 → D7, A·L → D13'],
+  ['6', 'Mélodie', 'N·BZ → D8'],
+  ['7', 'Compter de 0 à 9', 'G·a … G·g → D2 … D8, G·dp → D9'],
+  ['8', 'Lampe automatique', 'K·L → A0, A·L → D13'],
+  ['9', 'Radar sonore', 'E·TR → D5, E·EC → D6, N·BZ → D8, N·VB → D7'],
+  ['10', 'Manette', 'I·X → A1, I·Y → A2, I·SW → D7, B·R → D2, B·B → D3'],
+  ['11', 'Servo au joystick', 'I·X → A1, O·S1 → D9'],
+  ['12', 'Robot qui roule', 'L·ENA → D5, L·IN1 → D7, L·IN2 → D8, L·IN3 → D9, L·IN4 → D10, L·ENB → D6, prise 7–12 V'],
+  ['13', 'Thermomètre sur l’écran', 'M·T → D4, H·SDA → A4, H·SCL → A5'],
+  ['14', 'LED pilotée par Bluetooth', 'F·TX → D10, F·RX → D11, A·L → D13'],
+  ['15', 'Robot qui évite les obstacles', 'câblage de l’activité 12, plus E·TR → D2, E·EC → D3']
+];
+$('#act-rows').innerHTML = ACT.map(([n, a, w]) => `<tr><td class="q">${n}</td><td>${a}</td><td class="mono">${w}</td></tr>`).join('');
+const CODE = `// Activité 12 · Robot qui roule (SignoBoard + Arduino Uno)
+// Câblage : L·ENA → D5, L·IN1 → D7, L·IN2 → D8
+//           L·IN3 → D9, L·IN4 → D10, L·ENB → D6
+//           ALIM 5V → 5V, ALIM GND → GND, prise 7–12 V branchée
+const int ENA = 5, IN1 = 7, IN2 = 8;    // moteur M1
+const int ENB = 6, IN3 = 9, IN4 = 10;   // moteur M2
+
+void avancer(int vitesse) {             // vitesse de 0 à 255
+  digitalWrite(IN1, HIGH); digitalWrite(IN2, LOW);
+  digitalWrite(IN3, HIGH); digitalWrite(IN4, LOW);
+  analogWrite(ENA, vitesse); analogWrite(ENB, vitesse);
+}
+
+void arreter() {
+  analogWrite(ENA, 0); analogWrite(ENB, 0);
+}
+
+void setup() {
+  for (int p = 5; p <= 10; p++) pinMode(p, OUTPUT);
+}
+
+void loop() {
+  avancer(180); delay(2000);
+  arreter();    delay(1000);
+}`;
+$('#code-ex').innerHTML = CODE.split('\n').map(l => {
+  const e = l.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const i = e.indexOf('//');
+  return i >= 0 ? e.slice(0, i) + `<span class="cm">${e.slice(i)}</span>` : e;
+}).join('\n');
+$('#copy-c').addEventListener('click', async e => {
+  const b = e.currentTarget;
+  try { await navigator.clipboard.writeText(CODE); b.textContent = 'Copié'; }
+  catch (err) {
+    const r = document.createRange(); r.selectNodeContents($('#code-ex'));
+    const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    b.textContent = 'Sélectionné : Ctrl+C';
+  }
+  setTimeout(() => { b.textContent = 'Copier'; }, 2000);
+});
+
+/* ---------- bill of materials ---------- */
+const BOM = [
+  ['1', 'PCB SignoBoard 220 × 156 mm, 2 couches, vernis noir mat', '—'],
+  ['1', 'Arduino Uno ou compatible + câble USB, posée à côté de la carte', 'Carte du club'],
+  ['44', 'Broches femelles 2,54 mm en groupes, cavalier NIVEAU, LED ON', 'Barrette'],
+  ['1 lot', 'Diode anti-inversion, fusible réarmable 500 mA, diode TVS', 'Barrette'],
+  ['1', 'LED 5 mm rouge', 'A · LED'],
+  ['2', 'LED 5 mm rouge et bleue', 'B · Gyrophare'],
+  ['3', 'LED 5 mm rouge, jaune, verte', 'C · Feu tricolore'],
+  ['1', 'LED RGB 10 mm, cathode commune', 'D · LED RGB'],
+  ['1', 'Capteur HC-SR04 + support femelle 4 broches + support vertical imprimé + pont diviseur', 'E · Distance'],
+  ['4', 'Fils Dupont femelle-femelle 20 cm, pour monter le HC-SR04 sur le robot', 'E · Distance'],
+  ['1', 'Support 6 broches + module HC-05 ou HC-06', 'F · Bluetooth'],
+  ['1', 'Afficheur 7 segments 0,8″, cathode commune', 'G · 7 segments'],
+  ['1', 'Écran OLED 0,96″ I2C 128 × 64', 'H · Écran'],
+  ['1', 'Module joystick 2 axes avec bouton + capuchon imprimé', 'I · Joystick'],
+  ['2', 'Interrupteurs 12 × 12 mm + capuchons imprimés, prise jack 3,5 mm', 'J · Boutons'],
+  ['1', 'Photorésistance GL5528', 'K · Lumière'],
+  ['1', 'Circuit L298N + dissipateur, 8 diodes de roue libre, 2 borniers à vis, LED VM', 'L · Moteurs CC'],
+  ['2', 'Moteurs TT à réducteur avec roues', 'L · Moteurs CC'],
+  ['1', 'Capteur DHT11 sur support 3 broches', 'M · DHT11'],
+  ['1', 'Buzzer passif, vibreur pièce, inverseur VOL, 2 transistors + diodes', 'N · Son et vibration'],
+  ['2', 'Connecteurs servo détrompés + 2 servomoteurs SG90', 'O · Servos'],
+  ['1', 'Prise DC 5,5 × 2,1 mm, fusible 2 A, régulateur 5 V / 3 A, cavalier d’alimentation', 'O · Servos, L · Moteurs'],
+  ['1 lot', 'Résistances : 220 Ω × 17, 10 kΩ × 7, 1 kΩ × 6, 2 ponts diviseurs', 'Toutes'],
+  ['40', 'Fils Dupont mâle-mâle 20 cm, de couleurs', 'Câblage'],
+  ['1', 'Plaque tactile + base imprimées en 3D (PETG), inserts de couleur', 'Toutes'],
+  ['4', 'Vis M3 + entretoises 10 mm', '—'],
+  ['option', 'Main SignoBot : carte PCA9685 + 5 servos', 'Barrette (I2C)']
+];
+$('#bom-rows').innerHTML = BOM.map(([q, c, z]) => `<tr><td class="q">${q}</td><td>${c}</td><td class="muted">${z}</td></tr>`).join('');
+})();
+</script>
+</body>
+</html>

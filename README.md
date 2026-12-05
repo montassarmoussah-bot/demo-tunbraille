@@ -4,6 +4,11 @@ Démo interactive de TunBra pour apprendre l’Arduino et la robotique, en arabe
 
 **Voir la démo :** https://montassarmoussah-bot.github.io/demo-tunbraille/
 
+## Autres pages
+
+- **SignoBoard**, la carte de modules du kit SignoBot (15 modules, barrette à lettres-codes en braille, compatible Arduino et ESP32) : https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/
+- **Scénario du Hub STEM4ALL** : profils, scénarios d’usage, maquettes UX/UI, cahier des charges et recette : https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/
+
 ## Ce que contient la démo
 
 - **Parcours par niveaux** sur une maquette 3D animée :
@@ -18,4 +23,4 @@ Démo interactive de TunBra pour apprendre l’Arduino et la robotique, en arabe
 
 ## Technique
 
-Un seul fichier `index.html`, sans étape de compilation. Bibliothèques chargées depuis un CDN : Three.js 0.128 et Blockly 10.4.3.
+Chaque page est un seul fichier HTML, sans étape de compilation : `index.html` (démo), `signoboard/index.html` et `scenario/index.html`. La démo charge Three.js 0.128 et Blockly 10.4.3 depuis un CDN.

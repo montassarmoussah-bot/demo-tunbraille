@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scénario Hub STEM4ALL</title>
+<meta name="description" content="Scénario complet du Hub STEM4ALL et des kits SignoBot : utilisateurs, parcours, maquettes UX/UI, cahier des charges et recette, pour les prestataires.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@700&display=swap">
+<style>
+/* VOICE: a project specification handed to developers: calm, exact, every decision written down.
+   IDEA: the dossier behaves like a clickable prototype bound to its own cahier des charges.
+   PICTURE: the app itself, ten screens in Arabic and French with numbered notes.
+   COLOUR and TYPE: the Hub's own identity (slate ground, copper accent, SignoBoard group colours); Chakra Petch titles, IBM Plex Sans and Plex Arabic text.
+   LAYOUT: title and journey strip, prototype viewer, then personas, scenarios, requirements, architecture, UI kit, delivery and acceptance. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#E6ECEE,#0C1318);--surface:light-dark(#FBFCFC,#141F27);--sunk:light-dark(#EEF2F3,#101920);
+  --ink:light-dark(#132029,#E3EBEE);--muted:light-dark(#566873,#8EA1AB);--line:light-dark(#CAD5DA,#24333C);
+  --accent:light-dark(#A65A22,#E08A45);--soft:light-dark(rgba(166,90,34,.12),rgba(224,138,69,.14));
+  --ok:light-dark(#2E7D4F,#5CC48A);--warn:light-dark(#9A6A00,#E0B341);--sel:#FF6B1A;
+  --f-d:"Chakra Petch","Segoe UI",system-ui,sans-serif;--f-b:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --f-a:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:14px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--f-b);overflow-x:clip}
+[lang=ar]{font-family:var(--f-a)}
+.wrap{max-width:1240px;margin:0 auto;padding:20px max(16px,4vw) 64px;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--f-d);margin:0;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,56px)}h2{font-size:clamp(26px,3vw,34px)}h3{font-size:19px}
+p{margin:0}a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--sel);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{display:inline-flex;align-items:center;gap:8px}
+.logo svg{width:15px;height:23px;fill:currentColor}
+.logo b{font:700 24px "Poppins",var(--f-d);letter-spacing:-.015em}
+.top small{color:var(--muted);font-size:13px}
+.hero{display:grid;gap:16px}
+.lede{font-size:18px;color:var(--muted);max-width:70ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:4px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.scroll{display:flex;gap:6px;overflow-x:auto;padding:6px 0;background:var(--bg);z-index:5}
+.scroll a{flex:none;text-decoration:none;color:var(--ink);font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+@media (min-width:900px){.scroll{position:sticky;top:0}}
+.journey{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;counter-reset:j}
+.journey button{all:unset;cursor:pointer;display:grid;gap:4px;align-content:start;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:14px;line-height:1.3}
+.journey button:focus-visible{outline:3px solid var(--sel)}
+.journey b{font:700 15px var(--f-d)}
+.journey small{color:var(--muted);font-family:var(--f-m);font-size:12px}
+.journey button[aria-current=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+@media (max-width:900px){.journey{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:480px){.journey{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sec{display:grid;gap:18px}
+.sec>p{color:var(--muted);max-width:74ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface);gap:2px;flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:7px 14px;min-height:36px;border-radius:999px;cursor:pointer;font:600 14px var(--f-b);color:var(--muted)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.proto{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+@media (max-width:1100px){.proto{grid-template-columns:minmax(0,1fr)}}
+.slist{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px}
+@media (max-width:700px){.slist{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}.slist button{flex:none}}
+.slist button{all:unset;cursor:pointer;padding:8px 12px;border-radius:10px;font-size:14px;border:1px solid var(--line);background:var(--bg)}
+.slist button b{font-family:var(--f-m);font-size:12px;color:var(--accent);margin-inline-end:6px}
+.slist button[aria-current=true]{background:var(--surface);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink);font-weight:600}
+.slist button:focus-visible{outline:3px solid var(--sel)}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:10px;overflow-x:auto}
+.mwrap{position:relative;width:100%;min-width:600px;aspect-ratio:960/600;border-radius:10px;overflow:hidden;box-shadow:0 1px 0 var(--line)}
+.notes{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:12px}
+.notes h3{font-size:18px}
+.notes ol{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.notes li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;font-size:15px}
+.notes li i{font:700 13px var(--f-m);font-style:normal;width:24px;height:24px;border-radius:50%;background:var(--sel);color:#fff;display:grid;place-items:center}
+.notes small{display:block;color:var(--muted);font-family:var(--f-m);font-size:12px;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;display:grid;gap:8px;align-content:start}
+.card h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.card h3 small{font:500 13px var(--f-b);color:var(--muted)}
+.card p{font-size:15px}
+.card .need{color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;background:var(--soft);color:var(--accent);margin-inline-end:4px}
+.scn{display:grid;gap:12px}
+details.s{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 18px}
+details.s summary{cursor:pointer;padding:16px 0;font:700 18px var(--f-d);list-style:none;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+details.s summary::-webkit-details-marker{display:none}
+details.s summary span{font:500 14px var(--f-b);color:var(--muted)}
+details.s summary::before{content:"+";font-family:var(--f-m);color:var(--accent);width:14px}
+details.s[open] summary::before{content:"–"}
+details.s ol{margin:0 0 18px;padding-inline-start:22px;display:grid;gap:8px;max-width:84ch}
+details.s ol li::marker{color:var(--accent);font-weight:700}
+.ref{font-family:var(--f-m);font-size:12px;color:var(--muted);white-space:nowrap}
+.ref a{color:var(--muted)}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:start;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-size:13px;font-weight:600;color:var(--muted);background:var(--sunk)}
+tbody tr:last-child td,tbody tr:last-child th{border-bottom:0}
+td.id{font-family:var(--f-m);font-size:13px;white-space:nowrap;font-weight:700}
+tr.grp td{background:var(--sunk);font-family:var(--f-d);font-weight:700;font-size:15px}
+.pr{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.pr.p-i{background:var(--ink);color:var(--bg)}.pr.p-m{background:var(--soft);color:var(--accent)}.pr.p-s{border:1px solid var(--line);color:var(--muted)}
+.filters{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.filters input{font:16px var(--f-b);padding:8px 12px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);width:min(320px,100%)}
+.count{color:var(--muted);font-size:14px}
+.arch{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:12px}
+.arch svg{display:block;width:100%;min-width:720px;height:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}}
+ul.list{margin:0;padding-inline-start:20px;display:grid;gap:8px;max-width:80ch}
+ul.list li::marker{color:var(--accent)}
+.sw{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.sw div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface);font-size:13px}
+.sw i{display:block;height:46px}
+.sw p{padding:8px 10px;line-height:1.35}
+.sw code{font-family:var(--f-m);font-size:12px;color:var(--muted)}
+.tl{list-style:none;margin:0 0 0 8px;padding:0;border-inline-start:2px solid var(--line);display:grid}
+.tl li{position:relative;padding:0 0 16px 22px;max-width:84ch}
+.tl li::before{content:"";position:absolute;inset-inline-start:-7px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--surface);border:2px solid var(--accent)}
+.tl b{display:block;font-family:var(--f-d);font-size:16px}
+.foot{border-top:1px solid var(--line);padding-top:18px;font-size:14px;color:var(--muted);display:grid;gap:6px}
+@media (max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.4em}.stack td::before{content:attr(data-l);float:inline-start;width:7.4em;margin-inline-start:-7.4em;color:var(--muted);font-size:12px}.stack tr.grp{padding:0}.stack tr.grp td{padding:8px 14px}.stack tr.grp td::before{content:none}}
+
+/* ---------- the mock app (always the app's light theme, 960 × 600 canvas) ---------- */
+.m{position:absolute;inset:0 auto auto 0;width:960px;height:600px;transform-origin:0 0;background:#E6ECEE;color:#132029;font:14px/1.45 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.m[dir=rtl]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
+.m [data-p]{position:relative}
+.m .pn{position:absolute;top:-9px;inset-inline-end:-9px;z-index:3;width:22px;height:22px;border-radius:50%;background:#FF6B1A;color:#fff;font:700 12px "JetBrains Mono",monospace;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.m .ab{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:#FBFCFC;border-bottom:1px solid #CAD5DA}
+.m .lg{display:flex;align-items:center;gap:7px;font:700 16px "Chakra Petch",sans-serif;white-space:nowrap}
+.m .lg svg{width:10px;height:15px;fill:#132029}
+.m .nav{display:flex;gap:2px}.m .nav span{padding:6px 11px;border-radius:999px;color:#566873;font-weight:600;font-size:13px;white-space:nowrap}.m .nav .on{background:#132029;color:#fff}
+.m .sp{flex:1}
+.m .ic{width:34px;height:34px;border-radius:10px;border:1px solid #CAD5DA;background:#FBFCFC;display:grid;place-items:center}
+.m .ic svg{width:18px;height:18px;stroke:#132029;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m .av{width:34px;height:34px;border-radius:50%;background:#A65A22;color:#fff;display:grid;place-items:center;font-weight:700}
+.m .lang{display:flex;border:1px solid #CAD5DA;border-radius:999px;padding:2px;font-size:12px;font-weight:700}.m .lang span{padding:4px 10px;border-radius:999px;color:#566873}.m .lang .on{background:#132029;color:#fff}
+.m .bd{flex:1;min-height:0;padding:16px;display:grid;gap:12px}
+.m .cd{background:#FBFCFC;border:1px solid #CAD5DA;border-radius:14px;padding:14px}
+.m .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;background:#132029;color:#fff;font-weight:700;white-space:nowrap}
+.m .bt.gh{background:#FBFCFC;color:#132029;border:1px solid #CAD5DA}
+.m .bt.ac{background:#A65A22}
+.m .bt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.m h4{margin:0;font:700 22px/1.2 "Chakra Petch","IBM Plex Sans Arabic",sans-serif}
+.m h5{margin:0;font:700 16px/1.25 "Chakra Petch","IBM Plex Sans Arabic",sans-serif}
+.m[dir=rtl] h4,.m[dir=rtl] h5{font-family:"IBM Plex Sans Arabic",sans-serif}
+.m .mu{color:#566873}
+.m .sm{font-size:12px}
+.m .row{display:flex;align-items:center;gap:10px}
+.m .ch{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#EEF2F3;border:1px solid #CAD5DA;white-space:nowrap}
+.m .ch.ok{background:#E3F3EA;border-color:#9ED2B2;color:#1F6B42}
+.m .ch.wa{background:#FFF3D6;border-color:#E9C46A;color:#7A5300}
+.m .ch.er{background:#FDE7E5;border-color:#F0A39C;color:#9B2C22}
+.m .k{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#132029;color:#fff;font:700 13px "Chakra Petch","IBM Plex Sans Arabic",sans-serif}
+.m .stp{display:flex;gap:6px}
+.m .stp span{flex:1;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:#FBFCFC;border:1px solid #CAD5DA;font-size:12px;font-weight:600;color:#566873;white-space:nowrap}
+.m .stp span i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#EEF2F3;font:700 11px "JetBrains Mono",monospace}
+.m .stp .dn{color:#1F6B42}.m .stp .dn i{background:#2E9E57;color:#fff}
+.m .stp .on{border-color:#132029;color:#132029;box-shadow:inset 0 0 0 1px #132029}.m .stp .on i{background:#132029;color:#fff}
+.m .bar3{height:8px;border-radius:4px;background:#CAD5DA;overflow:hidden}.m .bar3 i{display:block;height:100%;background:#2E9E57}
+.m .brd{background:#0F1A21;border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.m .brd svg{width:100%;height:100%}
+.m .blk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
+.m .code{font:12px/1.55 "JetBrains Mono",monospace;background:#0F1A21;color:#D7E2E8;border-radius:10px;padding:10px 12px;direction:ltr;text-align:left;white-space:pre}
+.m table{border-collapse:collapse;width:100%;font-size:12.5px}
+.m th,.m td{padding:6px 8px;border-bottom:1px solid #E1E8EB;text-align:start}
+.m th{color:#566873;font-weight:600;background:#EEF2F3}
+.m .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
+.m .in{height:40px;border:1px solid #CAD5DA;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.m .ltr{direction:ltr;unicode-bidi:isolate}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="logo" role="img" aria-label="TunBra"><svg viewBox="0 0 50 76" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></svg><b aria-hidden="true">TunBra</b></span>
+    <small>Projet STEM4ALL · Hub numérique et kits SignoBot · version de travail du 3 décembre 2026</small>
+  </header>
+
+  <section class="hero">
+    <h1>Scénario du Hub STEM4ALL</h1>
+    <p class="lede">Ce dossier dit ce que la solution doit faire, pour qui, et écran par écran. Les prestataires partent de ce scénario, des maquettes et du cahier des charges pour faire le développement complet : Hub web, application PC hors-ligne, espace éducateur, administration, et lien avec les cartes SignoBoard.</p>
+    <div class="chips"><span class="chip">6 profils d’utilisateurs</span><span class="chip">6 scénarios</span><span class="chip">10 écrans maquettés</span><span class="chip">56 exigences</span><span class="chip">Arabe et français</span><span class="chip">Web, PC hors-ligne, Android</span><span class="chip">WCAG 2.1 AA</span></div>
+    <div class="journey" id="journey" aria-label="Le parcours d’une activité, de la connexion au badge"></div>
+  </section>
+
+  <nav class="scroll" aria-label="Sections">
+    <a href="#maquettes">Maquettes</a><a href="#profils">Utilisateurs</a><a href="#scenarios">Scénarios</a><a href="#cdc">Cahier des charges</a><a href="#archi">Architecture</a><a href="#charte">Charte UI</a><a href="#roles">Qui fait quoi</a><a href="#recette">Recette</a><a href="#decisions">À décider</a>
+  </nav>
+
+  <section class="sec" id="maquettes" aria-labelledby="h-m">
+    <h2 id="h-m">Maquettes UX/UI</h2>
+    <p>Dix écrans de référence, à intégrer tels quels pour la structure, les textes et l’accessibilité ; le prestataire affine le visuel avec la charte UI. Chaque numéro orange renvoie à une note et aux exigences du cahier des charges. L’arabe est la langue par défaut.</p>
+    <div class="bar">
+      <div class="seg" role="group" aria-label="Langue des maquettes" id="mlang"><button type="button" data-l="ar" aria-pressed="true">عربي</button><button type="button" data-l="fr" aria-pressed="false">Français</button></div>
+      <span class="count">Lien direct vers un écran : ajouter #e1 à #e10 à l’adresse.</span>
+    </div>
+    <div class="proto">
+      <div class="slist" id="slist" role="group" aria-label="Écrans"></div>
+      <div class="frame"><div class="mwrap" id="mwrap"><div class="m" id="mock" role="img"></div></div></div>
+      <aside class="notes" id="notes" aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="sec" id="profils" aria-labelledby="h-p">
+    <h2 id="h-p">Pour qui</h2>
+    <p>Six personnages fictifs, construits à partir des publics du projet. Chaque écran doit marcher pour chacun d’eux, sans version à part.</p>
+    <div class="cards" id="personas"></div>
+  </section>
+
+  <section class="sec" id="scenarios" aria-labelledby="h-s">
+    <h2 id="h-s">Scénarios d’usage</h2>
+    <p>Ce que chaque personnage fait, étape par étape. Les renvois E1 à E10 sont les écrans, les codes comme C1 sont les exigences. Ces scénarios servent aussi de tests de recette.</p>
+    <div class="scn" id="scn"></div>
+  </section>
+
+  <section class="sec" id="cdc" aria-labelledby="h-c">
+    <h2 id="h-c">Cahier des charges</h2>
+    <p>Exigences fonctionnelles et de qualité. « Indispensable » doit être livré pour la recette ; « Important » est attendu dans le marché ; « Souhaité » peut être proposé en option chiffrée.</p>
+    <div class="filters">
+      <div class="seg" role="group" aria-label="Priorité" id="prio"><button type="button" data-v="" aria-pressed="true">Toutes</button><button type="button" data-v="i" aria-pressed="false">Indispensable</button><button type="button" data-v="m" aria-pressed="false">Important</button><button type="button" data-v="s" aria-pressed="false">Souhaité</button></div>
+      <label class="sr" for="q" style="position:absolute;left:-9999px">Chercher une exigence</label>
+      <input id="q" type="search" placeholder="Chercher : braille, USB, hors-ligne…" autocomplete="off">
+      <span class="count" id="cnt"></span>
+    </div>
+    <div class="tw"><table class="stack"><thead><tr><th>N°</th><th>Exigence</th><th>Priorité</th><th>Écrans</th></tr></thead><tbody id="req"></tbody></table></div>
+  </section>
+
+  <section class="sec" id="archi" aria-labelledby="h-a">
+    <h2 id="h-a">Architecture cible</h2>
+    <p>Un seul code d’interface pour le web et le PC. Le navigateur envoie les programmes par Web Serial ; l’application PC embarque le compilateur et marche sans internet. Les choix techniques ci-dessous sont une proposition : le prestataire peut en proposer d’autres s’il respecte les exigences.</p>
+    <div class="arch"><svg viewBox="0 0 960 400" role="img" aria-labelledby="arch-t">
+      <title id="arch-t">Architecture : navigateur, application PC et Android reliés au serveur ; programme envoyé à la carte du club par USB ; carte reliée à la SignoBoard par des fils</title>
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <g font-family="IBM Plex Sans, sans-serif" font-size="13" fill="currentColor" style="color:var(--muted)">
+        <g stroke="currentColor" stroke-width="2" fill="none" marker-end="url(#ar)">
+          <path d="M240 70H408"/><path d="M240 175C320 175 330 110 408 100"/><path d="M240 285C330 285 340 130 408 118"/>
+          <path d="M610 80H700"/><path d="M130 105V140" marker-end="none"/>
+          <path d="M150 105C150 330 610 340 700 320"/><path d="M240 195C420 210 560 300 700 305"/>
+          <path d="M810 345V360" marker-end="none"/>
+        </g>
+        <text x="258" y="60">HTTPS · API</text><text x="268" y="160">synchro au retour du réseau</text>
+        <text x="618" y="70">code → .hex</text><text x="300" y="352">Web Serial (Chrome, Edge) · USB</text><text x="420" y="246">arduino-cli embarqué · USB</text>
+      </g>
+      <g font-family="IBM Plex Sans, sans-serif" style="color:var(--ink)">
+        <g fill="var(--surface)" stroke="var(--line)" stroke-width="1.5">
+          <rect x="20" y="35" width="220" height="70" rx="12"/><rect x="20" y="140" width="220" height="70" rx="12"/><rect x="20" y="250" width="220" height="70" rx="12"/>
+          <rect x="410" y="35" width="200" height="120" rx="12"/><rect x="700" y="35" width="240" height="90" rx="12"/>
+          <rect x="700" y="270" width="240" height="75" rx="12"/><rect x="700" y="360" width="240" height="36" rx="10"/>
+        </g>
+        <g fill="currentColor" font-size="15" font-weight="700">
+          <text x="36" y="64">Hub web</text><text x="36" y="169">Application PC Windows</text><text x="36" y="279">Application Android</text>
+          <text x="426" y="64">Serveur du Hub</text><text x="716" y="64">Service de compilation</text><text x="716" y="299">Carte du club</text><text x="716" y="383" font-size="14">SignoBoard (fils Dupont)</text>
+        </g>
+        <g fill="currentColor" font-size="12.5" style="color:var(--muted)">
+          <text x="36" y="86">navigateur, 3D, blocs, simulation</text><text x="36" y="191">Tauri : même interface, hors-ligne</text><text x="36" y="301">option : leçons, blocs, simulation</text>
+          <text x="426" y="86">comptes, classes, progression</text><text x="426" y="106">activités, médias, statistiques</text><text x="426" y="126">base de données, sauvegardes</text>
+          <text x="716" y="86">arduino-cli dans un conteneur</text><text x="716" y="106">pour le Hub web</text>
+          <text x="716" y="321">Arduino Uno, Nano, Mega ou ESP32</text>
+        </g>
+      </g>
+    </svg></div>
+    <div class="tw"><table class="stack"><thead><tr><th>Brique</th><th>Proposition</th><th>Pourquoi</th></tr></thead><tbody id="stack"></tbody></table></div>
+  </section>
+
+  <section class="sec" id="charte" aria-labelledby="h-u">
+    <h2 id="h-u">Charte UI</h2>
+    <p>Les règles visuelles et d’interaction communes à tous les écrans. Le prototype « Arduino Lab » déjà réalisé sert de référence pour la 3D, les blocs et la simulation : <a href="https://montassarmoussah-bot.github.io/demo-tunbraille/">démo en ligne</a>.</p>
+    <div class="sw" id="swatches"></div>
+    <div class="two">
+      <ul class="list" id="rules1"></ul>
+      <ul class="list" id="rules2"></ul>
+    </div>
+  </section>
+
+  <section class="sec" id="roles" aria-labelledby="h-r">
+    <h2 id="h-r">Qui fait quoi</h2>
+    <p>Le projet fournit le scénario, les contenus et la validation avec les jeunes. Les prestataires livrent une solution complète, en état de marche, avec son code.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Élément</th><th>Projet</th><th>Prestataire lot 1 (Hub)</th><th>Prestataire lot 2 (kits)</th></tr></thead><tbody id="raci"></tbody></table></div>
+    <div class="two">
+      <div class="sec" style="gap:12px"><h3>Livrables du lot 1</h3><ul class="list" id="deliv"></ul></div>
+      <div class="sec" style="gap:12px"><h3>Jalons indicatifs</h3><ol class="tl" id="miles"></ol></div>
+    </div>
+  </section>
+
+  <section class="sec" id="recette" aria-labelledby="h-t">
+    <h2 id="h-t">Recette</h2>
+    <p>La solution est acceptée quand ces huit tests passent, avec de vrais jeunes et éducateurs des clubs, sur le matériel des clubs.</p>
+    <div class="tw"><table class="stack"><thead><tr><th>Test</th><th>Avec</th><th>Réussi si</th><th>Exigences</th></tr></thead><tbody id="tests"></tbody></table></div>
+  </section>
+
+  <section class="sec" id="decisions" aria-labelledby="h-d">
+    <h2 id="h-d">À décider avant le lancement</h2>
+    <ul class="list" id="dec"></ul>
+  </section>
+
+  <footer class="foot">
+    <p>Scénario du Hub STEM4ALL · document de travail · décembre 2026. Les personnages, prénoms et chiffres des maquettes sont des exemples.</p>
+    <p>Les activités et le câblage suivent la carte SignoBoard (révision C) : 15 modules, barrette de 44 broches, lettres-codes en braille.</p>
+  </footer>
+</div>
+
+<script>
+{
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let L = 'ar', cur = 1;
+const t = (ar, fr) => L === 'ar' ? ar : fr;
+const P = n => `<b class="pn">${n}</b>`;
+const IC = {
+  a11y: '<svg viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="2"/><path d="M5 8l7 1.5L19 8M12 9.5V15m0 0l-3.5 6M12 15l3.5 6"/></svg>',
+  speak: '<svg viewBox="0 0 24 24"><path d="M11 5L6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 010 7M18.5 5.5a9 9 0 010 13"/></svg>',
+  play: '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg>',
+  usb: '<svg viewBox="0 0 24 24"><path d="M12 3v14M8 7l4-4 4 4M7 13v2a2 2 0 002 2h6a2 2 0 002-2v-2M10 21h4"/></svg>',
+  check: '<svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>',
+  qr: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>',
+  print: '<svg viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></svg>',
+  plus: '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+  screen: '<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>'
+};
+const DOTS = '<svg viewBox="0 0 50 76"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></svg>';
+
+/* app bar shared by the screens */
+function appbar(role, nav, onIdx) {
+  const navs = nav.map((n, i) => `<span class="${i === onIdx ? 'on' : ''}">${n}</span>`).join('');
+  return `<div class="ab"><span class="lg">${DOTS}STEM4ALL Hub</span><div class="nav">${navs}</div><span class="sp"></span>
+    <div class="lang"><span class="${L === 'ar' ? 'on' : ''}">عربي</span><span class="${L === 'fr' ? 'on' : ''}">FR</span></div>
+    <span class="ic" title="Accessibilité">${IC.a11y}</span><span class="ic">${IC.speak}</span><span class="av">${role}</span></div>`;
+}
+const YNAV = () => [t('مساري', 'Mon parcours'), t('شاراتي', 'Mes badges'), t('مساعدة', 'Aide')];
+
+/* the SignoBoard seen from above, with one module and its header group highlighted */
+const ZB = [[60,60,240,360,'A','ا'],[320,60,300,360,'B','ب'],[640,60,280,360,'C','ت'],[940,60,260,360,'D','ث'],[1220,60,480,360,'E','ج'],[1720,60,420,360,'F','ح'],[60,440,400,620,'G','خ'],[480,440,340,620,'H','د'],[840,440,800,620,'',''],[1660,440,480,620,'I','ذ'],[60,1080,420,360,'J','ر'],[500,1080,240,360,'K','ز'],[760,1080,340,360,'M','ش'],[1120,1080,280,360,'N','ص'],[1420,1080,400,360,'L','س'],[1840,1080,300,360,'O','ض']];
+function board(wire) {
+  let s = '<svg viewBox="-20 -20 2240 1600"><rect width="2200" height="1560" rx="50" fill="#101417"/>';
+  ZB.forEach(([x, y, w, h, c, a]) => {
+    const on = c === 'C';
+    s += `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="18" fill="${on ? '#3A2A10' : '#161B1F'}" stroke="${on ? '#FF6B1A' : '#5D6870'}" stroke-width="${on ? 14 : 4}"/>`;
+    if (c) s += `<text x="${x + w - 44}" y="${y + 66}" font-size="56" font-weight="700" fill="${on ? '#FFB27A' : '#8A969E'}" text-anchor="middle" font-family="Chakra Petch, IBM Plex Sans Arabic">${L === 'ar' ? a : c}</text>`;
+  });
+  ['#E5483E', '#F2C230', '#34B36A'].forEach((c, i) => { s += `<circle cx="780" cy="${245 + i * 65}" r="27" fill="${c}"/>`; });
+  [638, 760, 882, 1004].forEach((y, r) => { const n = [4, 3, 5, 4][r]; for (let k = 0; k < n; k++) s += `<rect x="${950 + k * 102}" y="${y - 12}" width="${[60, 60, 140, 80][r]}" height="24" rx="4" fill="#3A4046"/>`; });
+  s += '<rect x="1135" y="612" width="96" height="52" rx="10" fill="none" stroke="#FF6B1A" stroke-width="12"/>';
+  if (wire) s += '<path d="M1183 640C1200 380 1500 300 2190 250" fill="none" stroke="#F2C230" stroke-width="16" stroke-linecap="round"/><circle cx="1183" cy="640" r="18" fill="#F2C230"/>';
+  return s + '</svg>';
+}
+const shapes = ['<circle cx="12" cy="12" r="6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>', '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.5 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/>', '<path d="M20 14a8 8 0 11-10-10 6 6 0 0010 10z"/>', '<path d="M12 21c-5-4-8-7-8-11a4 4 0 018-1 4 4 0 018 1c0 4-3 7-8 11z"/>', '<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/>', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', '<path d="M5 20c0-8 5-14 14-16-1 9-6 15-14 16zM5 20l7-8"/>', '<path d="M3 12h4l3-8 4 16 3-8h4"/>', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>'];
+const pic = (i, on) => `<span style="width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:${on ? '#132029' : '#FBFCFC'};border:1px solid #CAD5DA"><svg viewBox="0 0 24 24" style="width:30px;height:30px;fill:none;stroke:${on ? '#fff' : '#132029'};stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${shapes[i]}</svg></span>`;
+
+/* ---------- the ten screens ---------- */
+const S = [
+ { id: 'e1', fr: 'Bienvenue', html: () => `
+  <div class="bd" style="place-items:center">
+    <div class="cd" style="width:760px;padding:26px;display:grid;gap:18px">
+      <div><h4>${t('مرحبا بك في STEM4ALL Hub', 'Bienvenue au Hub STEM4ALL')}</h4><p class="mu">${t('اختر لغتك وطريقة الاستعمال التي تناسبك.', 'Choisis ta langue et la façon d’utiliser le Hub qui te convient.')}</p></div>
+      <div class="row" data-p>${P(1)}<span class="bt" style="flex:1;height:54px;font-size:18px">عربي</span><span class="bt gh" style="flex:1;height:54px;font-size:18px">Français</span></div>
+      <div data-p style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${P(2)}
+        ${[[t('رؤية', 'Vision'), t('نص كبير وتباين قوي', 'Texte grand, fort contraste'), 1], [t('قراءة', 'Lecture'), t('خط واضح وقراءة صوتية', 'Police lisible, voix'), 0], [t('هدوء', 'Calme'), t('بلا حركة ولا أصوات مفاجئة', 'Sans animation ni son soudain'), 0], [t('لغة الإشارة', 'Langue des signes'), t('فيديو بلغة الإشارة التونسية', 'Vidéos en LST'), 0], [t('مفتاح خارجي', 'Contacteur'), t('زر واحد يكفي', 'Un seul bouton suffit'), 0]]
+          .map(([a, b, on]) => `<div class="cd" style="padding:12px;${on ? 'border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}"><h5>${a}</h5><p class="mu sm">${b}</p><p class="sm" style="margin-top:6px;font-weight:700;color:${on ? '#1F6B42' : '#566873'}">${on ? t('مفعّل', 'Activé') : t('غير مفعّل', 'Désactivé')}</p></div>`).join('')}
+      </div>
+      <div class="row"><span class="bt ac" data-p style="height:50px;padding:0 30px">${P(4)}${t('متابعة', 'Continuer')}</span><span class="bt gh" data-p>${P(3)}${IC.speak}${t('اقرأ الشاشة', 'Lire l’écran')}</span><span class="sp"></span><span class="mu sm">${t('يمكنك تغيير هذا في أي وقت.', 'Modifiable à tout moment.')}</span></div>
+    </div>
+  </div>`,
+  notes: [['La langue s’écrit dans sa propre langue. Arabe par défaut, interface de droite à gauche.', 'J1'], ['Profils cumulables, gardés pour le jeune et sur l’appareil. Chaque carte dit « activé » en texte, pas seulement par la couleur.', 'A4 · I4 · I7'], ['La touche Espace ou ce bouton lit l’écran à voix haute, avant même la connexion.', 'I5'], ['Boutons de 48 px au moins, tout au clavier, focus toujours visible.', 'I3']] },
+
+ { id: 'e2', fr: 'Connexion du jeune', html: () => `
+  <div class="ab"><span class="lg">${DOTS}STEM4ALL Hub</span><span class="sp"></span><div class="lang"><span class="${L === 'ar' ? 'on' : ''}">عربي</span><span class="${L === 'fr' ? 'on' : ''}">FR</span></div><span class="ic">${IC.a11y}</span><span class="bt gh" style="height:34px" data-p>${P(4)}${t('دخول المؤطرين', 'Espace éducateurs')}</span></div>
+  <div class="bd" style="grid-template-columns:1fr 1.25fr 1.25fr">
+    <div class="cd" data-p style="display:grid;gap:12px;align-content:start">${P(1)}<h5>${t('1. رمز القسم', '1. Code de la classe')}</h5>
+      <div class="in ltr" style="font:700 24px 'JetBrains Mono';letter-spacing:.2em;justify-content:center;height:56px">K7P · 24</div>
+      <span class="bt gh">${IC.qr}${t('امسح رمز QR', 'Scanner le QR')}</span><p class="mu sm">${t('يعطيك المؤطر الرمز أو يعرضه على الشاشة.', 'L’éducateur donne le code ou l’affiche au tableau.')}</p></div>
+    <div class="cd" data-p style="display:grid;gap:8px;align-content:start">${P(2)}<h5>${t('2. اختر اسمك', '2. Choisis ton prénom')}</h5>
+      ${[[t('أمين', 'Amine'), 0], [t('ياسمين', 'Yasmine'), 1], [t('ريان', 'Rayen'), 0], [t('نور', 'Nour'), 0], [t('يوسف', 'Youssef'), 0]].map(([n, on], i) => `<div class="row cd" style="padding:8px 10px;${on ? 'border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}">${pic(i + 2, false).replace('58px;height:58px', '34px;height:34px').replace('30px;height:30px', '18px;height:18px')}<b>${n}</b></div>`).join('')}</div>
+    <div class="cd" data-p style="display:grid;gap:10px;align-content:start">${P(3)}<h5>${t('3. صورك السرية', '3. Tes 3 images secrètes')}</h5>
+      <div style="display:grid;grid-template-columns:repeat(3,58px);gap:10px;justify-content:center">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => pic(i, [1, 4, 6].includes(i))).join('')}</div>
+      <p class="mu sm">${t('اخترت 3 صور من 3. كل صورة لها اسم يُقرأ بصوت عالٍ.', 'Trois images choisies sur trois. Chaque image a un nom lu à voix haute.')}</p><span class="bt ac">${t('دخول', 'Entrer')}</span></div>
+  </div>`,
+  notes: [['Pas de mot de passe pour les jeunes : code de la classe ou QR imprimé par l’éducateur.', 'A2 · G1'], ['La liste des prénoms de la classe, avec un pictogramme, lue à voix haute.', 'A2 · I5'], ['Trois images secrètes parmi neuf. Chaque image a un nom pour le lecteur d’écran.', 'A2 · I2'], ['Éducateurs et administrateurs entrent par e-mail et mot de passe.', 'A3']] },
+
+ { id: 'e3', fr: 'Mon parcours', html: () => `
+  ${appbar('ي', YNAV(), 0)}
+  <div class="bd" style="grid-template-rows:auto 1fr">
+    <div class="row" style="gap:12px">
+      <div class="cd" style="flex:1.4;display:grid;gap:8px"><h4>${t('مرحبا ياسمين', 'Bonjour Yasmine')}</h4><div class="row"><div class="bar3" style="flex:1"><i style="width:27%"></i></div><b class="sm">${t('4 من 15 نشاطا', '4 activités sur 15')}</b></div></div>
+      <div class="cd row" data-p style="flex:1.6;gap:12px">${P(1)}<div style="flex:1"><p class="mu sm">${t('تابع من حيث توقفت', 'Reprends où tu t’es arrêtée')}</p><h5>${t('إشارة المرور · الخطوة 3 من 5', 'Feu tricolore · étape 3 sur 5')}</h5></div><span class="bt ac">${IC.play}${t('تابع', 'Continuer')}</span></div>
+      <span class="ch ok" data-p style="height:34px">${P(2)}${IC.usb.replace('<svg', '<svg style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2"')}${t('Arduino Uno متصلة', 'Arduino Uno connectée')}</span>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start" data-p>${P(3)}
+      ${[['A', 'ا', 'مصباح يومض', 'LED qui clignote', 2], ['B', 'ب', 'ضوء الشرطة', 'Gyrophare', 2], ['C', 'ت', 'إشارة المرور', 'Feu tricolore', 1], ['D', 'ث', 'مزج الألوان', 'Mélanger les couleurs', 0], ['J', 'ر', 'زر ومصباح', 'Bouton et LED', 0], ['N', 'ص', 'لحن', 'Mélodie', 0], ['G', 'خ', 'العد من 0 إلى 9', 'Compter de 0 à 9', 3], ['K', 'ز', 'مصباح آلي', 'Lampe automatique', 3]]
+        .map(([c, a, ar, fr, st], i) => `<div class="cd" style="display:grid;gap:8px;${st === 3 ? 'opacity:.6' : ''}${st === 1 ? ';border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}"><div class="row"><span class="mu sm" style="font-family:JetBrains Mono">${i + 1}</span><span class="sp"></span><span class="k">${L === 'ar' ? a : c}</span></div><h5>${t(ar, fr)}</h5>
+          <span class="ch ${['', 'wa', 'ok', ''][st]}" ${i === 6 ? 'data-p' : ''}>${i === 6 ? P(4) : ''}${[t('جديد', 'Nouveau'), t('بصدد الإنجاز', 'En cours'), '✓ ' + t('أُنجز', 'Fait'), t('مغلق من المؤطر', 'Fermé par l’éducateur')][st]}</span></div>`).join('')}
+    </div>
+  </div>`,
+  notes: [['Le jeune reprend l’activité et l’étape où il s’est arrêté.', 'B3'], ['État de la carte toujours visible : connectée, absente, ou mauvaise carte.', 'E1 · E3'], ['Chaque activité montre la lettre du module à câbler, comme sur la plaque.', 'C1 · B1'], ['Statut écrit en toutes lettres, jamais par la couleur seule. L’éducateur ouvre ou ferme les activités.', 'I1 · B4']] },
+
+ { id: 'e4', fr: 'Activité · Comprendre', html: () => `
+  ${appbar('ي', YNAV(), 0)}
+  <div class="bd" style="grid-template-rows:auto 1fr">
+    <div class="stp" data-p>${P(1)}${[t('أفهم', 'Comprendre'), t('أوصّل', 'Câbler'), t('أبرمج', 'Programmer'), t('أجرّب', 'Tester'), t('اختبار', 'Quiz')].map((s, i) => `<span class="${i === 0 ? 'on' : ''}"><i>${i + 1}</i>${s}</span>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:12px;min-height:0">
+      <div class="brd" data-p>${P(2)}${board(false)}</div>
+      <div class="cd" style="display:grid;gap:10px;align-content:start">
+        <h4>${t('إشارة المرور', 'Feu tricolore')}</h4>
+        <p>${t('إشارة المرور تنظّم السير: الأحمر قف، الأصفر انتبه، الأخضر مُرّ. ستبرمج ثلاثة مصابيح لتشتعل بالترتيب.', 'Le feu règle la circulation : rouge on s’arrête, jaune attention, vert on passe. Tu vas programmer trois LED qui s’allument dans l’ordre.')}</p>
+        <div class="row"><span class="bt gh" data-p>${P(3)}${IC.speak}${t('استمع', 'Écouter')}</span><span class="ch">${t('الوحدة', 'Module')} <span class="k">${L === 'ar' ? 'ت' : 'C'}</span></span></div>
+        <div data-p style="height:118px;border-radius:12px;background:#22303A;display:grid;place-items:center;color:#fff">${P(4)}<div class="row">${IC.play.replace('<svg', '<svg style="width:28px;height:28px;fill:#fff"')}<b>${t('فيديو بلغة الإشارة · 1:40', 'Vidéo en langue des signes · 1:40')}</b></div><span class="sm" style="opacity:.8">${t('ترجمة مكتوبة: عربي، فرنسي', 'Sous-titres : arabe, français')}</span></div>
+        <span class="bt ac">${t('التالي: أوصّل', 'Suivant : câbler')}</span>
+      </div>
+    </div>
+  </div>`,
+  notes: [['Cinq étapes, toujours dans le même ordre. On peut revenir à une étape faite.', 'B2'], ['La SignoBoard en 3D : la zone C et son groupe de broches sont mis en avant. Rotation au clavier.', 'C2'], ['La leçon est lue à voix haute.', 'I5'], ['Une vidéo en langue des signes tunisienne et des sous-titres pour chaque leçon.', 'I6']] },
+
+ { id: 'e5', fr: 'Activité · Câbler', html: () => `
+  ${appbar('ي', YNAV(), 0)}
+  <div class="bd" style="grid-template-rows:auto 1fr">
+    <div class="stp">${[t('أفهم', 'Comprendre'), t('أوصّل', 'Câbler'), t('أبرمج', 'Programmer'), t('أجرّب', 'Tester'), t('اختبار', 'Quiz')].map((s, i) => `<span class="${i === 0 ? 'dn' : i === 1 ? 'on' : ''}"><i>${i === 0 ? '✓' : i + 1}</i>${s}</span>`).join('')}</div>
+    <div style="display:grid;grid-template-columns:1.15fr 1fr;gap:12px;min-height:0">
+      <div class="brd" data-p>${P(2)}${board(true)}</div>
+      <div class="cd" style="display:grid;gap:8px;align-content:start">
+        <div class="row"><h5 style="flex:1">${t('5 أسلاك', '5 fils à brancher')}</h5><span class="ch" data-p>${P(1)}${t('اللوحة: Arduino Uno', 'Carte : Arduino Uno')} ▾</span></div>
+        <table data-p>${P(4)}<tbody>${[[1, 'R', 'D2', 2], [2, 'J', 'D3', 1], [3, 'V', 'D4', 0]].map(([n, p, d, st]) => `<tr style="${st === 1 ? 'background:#FFF3D6' : ''}"><td>${t('السلك', 'Fil')} ${n}</td><td><span class="k">${L === 'ar' ? 'ت' : 'C'}</span> <b class="ltr">${p}</b></td><td>→ <b class="ltr">${d}</b></td><td><span class="ch ${st === 2 ? 'ok' : st === 1 ? 'wa' : ''}">${st === 2 ? '✓ ' + t('موصول', 'Branché') : st === 1 ? t('الآن', 'Maintenant') : t('بعد', 'Ensuite')}</span></td></tr>`).join('')}
+          <tr><td>${t('السلك', 'Fil')} 4</td><td><b>ALIM 5V</b></td><td>→ <b>5V</b></td><td><span class="ch">${t('بعد', 'Ensuite')}</span></td></tr><tr><td>${t('السلك', 'Fil')} 5</td><td><b>ALIM GND</b></td><td>→ <b>GND</b></td><td><span class="ch">${t('بعد', 'Ensuite')}</span></td></tr></tbody></table>
+        <div class="cd" data-p style="background:#EEF2F3;display:grid;gap:4px">${P(3)}<b>${t('ابحث عن الحرف ت على لوحة التوصيل', 'Cherche la lettre C sur la barrette')}</b><span style="font-size:26px;letter-spacing:.15em">${L === 'ar' ? '⠞' : '⠉'}</span><span class="mu sm">${t('ثم البرغي الثاني في الإطار: J', 'puis la 2e broche du cadre : J')}</span></div>
+        <div class="row"><span class="bt gh">${IC.speak}${t('اقرأ الأسلاك', 'Lire les fils')}</span><span class="bt">${IC.check}${t('وصّلت السلك 2', 'J’ai branché le fil 2')}</span></div>
+      </div>
+    </div>
+  </div>`,
+  notes: [['Le câblage change selon la carte choisie : Arduino Uno ou ESP32.', 'C3'], ['Un fil à la fois, montré en 3D de la barrette jusqu’à la carte.', 'C2'], ['La lettre du module et son braille, exactement comme sur la plaque tactile.', 'C1'], ['« Branché » se coche au clavier ou au lecteur d’écran ; la liste se lit à voix haute.', 'C1 · C4']] },
+
+ { id: 'e6', fr: 'Activité · Programmer', html: () => `
+  ${appbar('ي', YNAV(), 0)}
+  <div class="bd" style="grid-template-rows:auto 1fr">
+    <div class="row"><div class="lang" style="font-size:13px" data-p>${P(3)}<span class="on">${t('كتل', 'Blocs')}</span><span>${t('كود', 'Code')}</span></div><span class="sp"></span><span class="bt gh" data-p>${P(5)}${IC.plus}${t('أضف كتلة', 'Ajouter un bloc')}</span><span class="bt gh">${IC.play}${t('محاكاة', 'Simuler')}</span><span class="bt ac">${IC.usb}${t('تحقّق وأرسل', 'Vérifier et envoyer')}</span></div>
+    <div style="display:grid;grid-template-columns:150px 1fr 230px;gap:12px;min-height:0">
+      <div class="cd" data-p style="display:grid;gap:6px;align-content:start;padding:10px">${P(1)}${[[t('أضواء', 'Lumières'), '#C99A12'], [t('الوقت', 'Temps'), '#3B7BE0'], [t('منطق', 'Logique'), '#2E9E57'], [t('حلقات', 'Boucles'), '#8E5BD6'], [t('صوت', 'Son'), '#9B6FDE'], [t('محركات', 'Moteurs'), '#EE7F2F'], [t('حساسات', 'Capteurs'), '#3E86E0']].map(([n, c]) => `<div class="row sm" style="font-weight:600"><span class="dot" style="background:${c};width:12px;height:12px;border-radius:3px"></span>${n}</div>`).join('')}</div>
+      <div class="cd" data-p style="background:repeating-linear-gradient(0deg,#F3F6F7 0 23px,#E6ECEE 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#E6ECEE 23px 24px);display:grid;gap:6px;align-content:start">${P(2)}
+        <span class="blk" style="background:#B07D0E;justify-self:start">${t('عند تشغيل اللوحة', 'Quand la carte démarre')}</span>
+        <span class="blk" style="background:#8E5BD6;justify-self:start">${t('كرّر دائما', 'Répéter toujours')}</span>
+        ${[[t('أشعل', 'Allumer'), 'V', 'D4', '#C99A12'], [t('انتظر 3 ث', 'Attendre 3 s'), '', '', '#3B7BE0'], [t('أطفئ', 'Éteindre'), 'V', 'D4', '#C99A12'], [t('أشعل', 'Allumer'), 'J', 'D3', '#C99A12'], [t('انتظر 1 ث', 'Attendre 1 s'), '', '', '#3B7BE0'], [t('أطفئ', 'Éteindre'), 'J', 'D3', '#C99A12'], [t('أشعل', 'Allumer'), 'R', 'D2', '#C99A12']].map(([a, p, d, c]) => `<span class="blk" style="background:${c};justify-self:start;margin-inline-start:26px">${a}${p ? ` <span class="k" style="background:rgba(0,0,0,.25)">${L === 'ar' ? 'ت' : 'C'}·${p}</span> <span class="ltr" style="opacity:.85">${d}</span>` : ''}</span>`).join('')}
+      </div>
+      <div style="display:grid;gap:10px;align-content:start">
+        <div class="cd" data-p style="display:grid;gap:8px">${P(4)}<b>${t('المحاكاة', 'Simulation')}</b><div class="row" style="justify-content:center;gap:14px">${[['#E5483E', 0], ['#F2C230', 0], ['#34B36A', 1]].map(([c, on]) => `<span style="width:30px;height:30px;border-radius:50%;background:${c};opacity:${on ? 1 : .25};box-shadow:${on ? '0 0 18px ' + c : 'none'}"></span>`).join('')}</div><p class="sm mu">${t('السطر الجاري: أشعل ت·V', 'Ligne en cours : allumer C·V')}</p></div>
+        <div class="code">digitalWrite(4, HIGH);  // C·V
+delay(3000);
+digitalWrite(4, LOW);</div>
+      </div>
+    </div>
+  </div>`,
+  notes: [['Catégories de blocs aux couleurs des groupes de la SignoBoard, en arabe et en français.', 'D1'], ['Les blocs parlent la langue de la carte : lettre du module (C·V) et broche (D4).', 'C1 · D1'], ['Le code Arduino généré est visible, copiable et modifiable.', 'D2'], ['Simulation avec la ligne en cours, moniteur série et chronogramme.', 'D3 · D4'], ['On ajoute et relie les blocs sans glisser-déposer : menu, clavier ou contacteur.', 'D5 · D6']] },
+
+ { id: 'e7', fr: 'Envoyer à la carte', html: () => `
+  ${appbar('ي', YNAV(), 0)}
+  <div class="bd" style="background:rgba(19,32,41,.45);place-items:center">
+    <div class="cd" style="width:600px;padding:22px;display:grid;gap:12px">
+      <div class="row"><h4 style="flex:1">${t('إرسال إلى اللوحة', 'Envoyer à la carte')}</h4><span class="ch" data-p>${P(1)}<span class="ltr">USB · COM3 · Arduino Uno</span></span></div>
+      ${[[t('التحقق من البرنامج', 'Vérifier le programme'), 2], [t('الترجمة لـ Arduino Uno', 'Compiler pour Arduino Uno'), 2], [t('إيجاد اللوحة', 'Trouver la carte'), 2], [t('رفع البرنامج', 'Téléverser'), 1], [t('تشغيل البرنامج', 'Lancer le programme'), 0]].map(([s, st], i) => `<div class="row" style="padding:8px 10px;border-radius:10px;${st === 1 ? 'background:#FFF3D6' : ''}" ${i === 3 ? 'data-p' : ''}>${i === 3 ? P(2) : ''}<span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:${st === 2 ? '#2E9E57' : st === 1 ? '#E9C46A' : '#EEF2F3'};color:${st ? '#fff' : '#566873'}">${st === 2 ? '✓' : i + 1}</span><b style="flex:1">${s}</b>${st === 1 ? '<div class="bar3" style="width:160px"><i style="width:72%;background:#E9A23B"></i></div><b class="sm ltr">72 %</b>' : st === 2 ? `<span class="sm mu">${t('تم', 'OK')}</span>` : ''}</div>`).join('')}
+      <div class="cd" data-p style="background:#FDE7E5;border-color:#F0A39C;display:grid;gap:4px">${P(3)}<b style="color:#9B2C22">${t('مثال على خطأ: لم نجد اللوحة', 'Exemple d’erreur : carte introuvable')}</b><span>${t('تحقّق من أن كابل USB موصول جيدا، ثم اضغط «أعد المحاولة».', 'Vérifie que le câble USB est bien branché, puis appuie sur « Réessayer ».')}</span><span class="row" style="margin-top:4px"><span class="bt" style="height:36px">${t('أعد المحاولة', 'Réessayer')}</span><span class="bt gh" style="height:36px">${t('شاهد كيف', 'Voir comment')}</span></span></div>
+      <p class="mu sm" data-p>${P(4)}${t('على الويب: الترجمة عبر الإنترنت ثم Web Serial. في تطبيق الحاسوب: كل شيء دون إنترنت.', 'Sur le web : compilation en ligne puis Web Serial. Dans l’application PC : tout se fait sans internet.')}</p>
+    </div>
+  </div>`,
+  notes: [['La carte et le port sont trouvés seuls ; le jeune n’a rien à choisir s’il n’y a qu’une carte.', 'E1 · E2'], ['Chaque étape est annoncée à voix haute et par un son court.', 'I5'], ['Une erreur dit toujours la cause et la solution, avec une aide en image.', 'E3'], ['Web : service de compilation, puis Web Serial dans Chrome ou Edge. PC : compilateur embarqué, hors-ligne.', 'E1 · K2']] },
+
+ { id: 'e8', fr: 'Quiz et badge', html: () => `
+  ${appbar('ي', YNAV(), 0)}
+  <div class="bd" style="grid-template-columns:1.5fr 1fr">
+    <div class="cd" style="display:grid;gap:12px;align-content:start">
+      <div class="row"><span class="mu sm">${t('السؤال 2 من 3', 'Question 2 sur 3')}</span><span class="sp"></span><span class="bt gh" style="height:34px">${IC.speak}${t('استمع', 'Écouter')}</span></div>
+      <h4>${t('أي مصباح يوجد في أعلى إشارة المرور؟', 'Quelle LED est en haut du feu ?')}</h4>
+      <div data-p style="display:grid;gap:8px">${P(1)}${[[t('الأحمر', 'Rouge'), '#E5483E', 1], [t('الأصفر', 'Jaune'), '#F2C230', 0], [t('الأخضر', 'Vert'), '#34B36A', 0]].map(([a, c, ok]) => `<div class="row cd" style="padding:12px 14px;font-size:17px;font-weight:700;${ok ? 'border-color:#2E9E57;box-shadow:inset 0 0 0 2px #2E9E57;background:#E3F3EA' : ''}"><span style="width:20px;height:20px;border-radius:50%;background:${c}"></span>${a}<span class="sp"></span>${ok ? '✓' : ''}</div>`).join('')}</div>
+      <div class="cd" data-p style="background:#E3F3EA;border-color:#9ED2B2">${P(2)}<b>${t('صحيح!', 'Bravo !')}</b> ${t('الأحمر دائما في الأعلى، حتى لمن لا يميز الألوان.', 'Le rouge est toujours en haut, même pour qui ne distingue pas les couleurs.')}</div>
+    </div>
+    <div class="cd" style="display:grid;gap:12px;place-items:center;text-align:center;align-content:center" data-p>${P(4)}
+      <svg viewBox="0 0 120 120" style="width:130px;height:130px"><circle cx="60" cy="60" r="54" fill="#A65A22"/><circle cx="60" cy="60" r="42" fill="#FBFCFC"/>${['#E5483E', '#F2C230', '#34B36A'].map((c, i) => `<circle cx="60" cy="${36 + i * 24}" r="9" fill="${c}"/>`).join('')}</svg>
+      <h4>${t('شارة: إشارة المرور', 'Badge : Feu tricolore')}</h4><p class="mu" data-p>${P(3)}${t('النتيجة 3 من 3 · المحاولة الأولى', 'Score 3 sur 3 · premier essai')}</p><span class="bt ac">${t('النشاط التالي', 'Activité suivante')}</span></div>
+  </div>`,
+  notes: [['Grosses réponses, lues à voix haute, au clavier ou au contacteur. Jamais la couleur seule.', 'F1 · I1'], ['La correction explique tout de suite, en une phrase.', 'F1'], ['Score enregistré ; deux essais au moins.', 'F2'], ['Badge et progression visibles dans « Mon parcours ».', 'B5']] },
+
+ { id: 'e9', fr: 'Éducateur · Ma classe', html: () => `
+  ${appbar('س', [t('قسمي', 'Ma classe'), t('الأنشطة', 'Activités'), t('بطاقات', 'Fiches'), t('العدد', 'Kits')], 0)}
+  <div class="bd" style="grid-template-rows:auto auto 1fr">
+    <div class="row"><div style="flex:1"><h4>${t('نادي العلوم · الفوج أ', 'Club STEM · Groupe A')}</h4><p class="mu sm">${t('12 شابا · 8 متصلون الآن', '12 jeunes · 8 en ligne')}</p></div>
+      <span class="bt gh" data-p>${P(3)}${IC.print}${t('اطبع الرموز', 'Imprimer les codes')}</span><span class="bt gh">${IC.plus}${t('أضف شابا', 'Ajouter')}</span><span class="bt" data-p>${P(5)}${IC.screen}${t('عرض على الشاشة', 'Projeter')}</span></div>
+    <div class="cd row" data-p style="background:#FFF3D6;border-color:#E9C46A">${P(2)}<b style="flex:1">${t('ريان عالق في خطوة «أوصّل» منذ 12 دقيقة.', 'Rayen est bloqué à l’étape « Câbler » depuis 12 minutes.')}</b><span class="bt" style="height:34px">${t('أرى', 'Voir')}</span></div>
+    <div class="cd" style="padding:6px 8px" data-p>${P(1)}<table><thead><tr><th>${t('الشاب', 'Jeune')}</th><th>${t('الملف', 'Profil')}</th>${[1, 2, 3, 4, 5, 6].map(n => `<th style="text-align:center">${n}</th>`).join('')}<th>${t('الحالة', 'État')}</th></tr></thead><tbody>
+      ${[[t('أمين', 'Amine'), '', [2, 2, 2, 1, 0, 0], 1], [t('ياسمين', 'Yasmine'), t('قراءة صوتية', 'Voix · NVDA'), [2, 2, 1, 0, 0, 0], 1], [t('ريان', 'Rayen'), t('لغة الإشارة', 'LST'), [2, 1, 0, 0, 0, 0], 2], [t('نور', 'Nour'), t('مفتاح خارجي', 'Contacteur'), [2, 2, 0, 0, 0, 0], 1], [t('يوسف', 'Youssef'), '', [2, 2, 2, 2, 1, 0], 1], [t('إيناس', 'Ines'), t('رؤية', 'Vision'), [2, 0, 0, 0, 0, 0], 0]]
+        .map(([n, p, a, s], i) => `<tr><td><b>${n}</b></td><td ${i === 1 ? 'data-p' : ''}>${i === 1 ? P(4) : ''}${p ? `<span class="ch">${p}</span>` : ''}</td>${a.map(v => `<td style="text-align:center;font-weight:700;color:${v === 2 ? '#1F6B42' : v === 1 ? '#7A5300' : '#9AA7AE'}">${v === 2 ? '✓' : v === 1 ? '◐' : '·'}</td>`).join('')}<td><span class="dot" style="background:${s === 1 ? '#2E9E57' : s === 2 ? '#E9A23B' : '#B5C0C6'}"></span> <span class="sm">${s === 1 ? t('متصل', 'En ligne') : s === 2 ? t('عالق', 'Bloqué') : t('غائب', 'Absent')}</span></td></tr>`).join('')}
+    </tbody></table></div>
+  </div>`,
+  notes: [['Progression par jeune et par activité, en direct quand le réseau le permet. ✓ fait, ◐ en cours.', 'G2'], ['Alerte quand un jeune reste bloqué plus de 10 minutes sur une étape.', 'G3'], ['Codes et QR de la classe à imprimer, fiches en gros caractères et en braille (BRF).', 'G1 · G5'], ['Le profil d’accessibilité de chaque jeune est visible pour préparer la séance.', 'A4'], ['Mode projection : une étape en grand pour toute la classe.', 'G4']] },
+
+ { id: 'e10', fr: 'Administration · Contenus et kits', html: () => `
+  ${appbar('م', [t('المحتوى', 'Contenus'), t('المستعملون', 'Utilisateurs'), t('النوادي', 'Clubs'), t('العدد', 'Kits'), t('إحصائيات', 'Statistiques')], 0)}
+  <div class="bd" style="grid-template-columns:230px 1fr 220px">
+    <div class="cd" style="padding:8px;display:grid;gap:4px;align-content:start">${[[t('إشارة المرور', 'Feu tricolore'), 1, 1], [t('مزج الألوان', 'Mélanger les couleurs'), 1, 0], [t('روبوت يسير', 'Robot qui roule'), 1, 0], [t('ميزان حرارة', 'Thermomètre'), 0, 0], [t('نشاط 16 جديد', 'Activité 16 (nouvelle)'), 0, 0]].map(([n, pub, on]) => `<div class="row" style="padding:7px 8px;border-radius:8px;${on ? 'background:#EEF2F3;font-weight:700' : ''}"><span style="flex:1" class="sm">${n}</span><span class="ch ${pub ? 'ok' : ''}" style="font-size:11px">${pub ? t('منشور', 'Publié') : t('مسودة', 'Brouillon')}</span></div>`).join('')}</div>
+    <div class="cd" data-p style="display:grid;gap:10px;align-content:start">${P(1)}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" data-p>${P(3)}<div><p class="sm mu">${t('العنوان بالعربية', 'Titre en arabe')}</p><div class="in" dir="rtl">إشارة المرور</div></div><div><p class="sm mu">${t('العنوان بالفرنسية', 'Titre en français')}</p><div class="in" dir="ltr">Feu tricolore</div></div></div>
+      <div data-p>${P(2)}<p class="sm mu">${t('التوصيل', 'Câblage')}</p><table><thead><tr><th>${t('الحرف', 'Lettre')}</th><th>Arduino Uno</th><th>ESP32</th></tr></thead><tbody>${[['R', 'D2', 'GPIO 25'], ['J', 'D3', 'GPIO 26'], ['V', 'D4', 'GPIO 27']].map(([p, u, e]) => `<tr><td><span class="k">${L === 'ar' ? 'ت' : 'C'}</span> ${p}</td><td class="ltr">${u}</td><td class="ltr">${e}</td></tr>`).join('')}</tbody></table></div>
+      <div class="row"><span class="ch ok">✓ ${t('فيديو لغة الإشارة', 'Vidéo LST')} · 1:40</span><span class="ch ok">✓ ${t('ترجمة مكتوبة', 'Sous-titres')}</span><span class="ch">${t('3 أسئلة', '3 questions')}</span><span class="sp"></span><span class="bt gh" style="height:36px">${t('معاينة', 'Prévisualiser')}</span><span class="bt ac" style="height:36px">${t('نشر', 'Publier')}</span></div>
+    </div>
+    <div class="cd" data-p style="display:grid;gap:8px;align-content:start">${P(4)}<h5>${t('العدد · 20', 'Kits · 20')}</h5><div class="row"><span class="ch ok">18 OK</span><span class="ch wa">2 ${t('للتثبت', 'à vérifier')}</span></div>${['SB-07', 'SB-15'].map(k => `<div class="cd" style="padding:8px"><b class="ltr">${k}</b><p class="sm mu">${t('آخر فحص: الحساس E', 'Dernier autotest : module E')}</p></div>`).join('')}</div>
+  </div>`,
+  notes: [['L’équipe projet ajoute ou modifie une activité sans développeur, puis la publie.', 'H1'], ['Le câblage est saisi une fois pour Uno et pour ESP32 ; le Hub montre celui de la carte choisie.', 'C3 · H1'], ['Arabe et français obligatoires avant de publier ; tous les textes vivent hors du code.', 'J2'], ['Suivi des 20 kits et de leur dernier autotest.', 'H2 · E5']] }
+];
+
+/* ---------- prototype viewer ---------- */
+const mock = $('#mock'), wrapM = $('#mwrap');
+const fit = () => { mock.style.transform = `scale(${wrapM.clientWidth / 960})`; };
+const ro = new ResizeObserver(fit); ro.observe(wrapM);
+function show(n, scroll) {
+  cur = n; const sc = S[n - 1];
+  mock.dir = L === 'ar' ? 'rtl' : 'ltr'; mock.lang = L;
+  mock.setAttribute('aria-label', `Maquette E${n} : ${sc.fr}`);
+  mock.innerHTML = sc.html();
+  $$('#slist button').forEach(b => b.setAttribute('aria-current', +b.dataset.n === n));
+  $$('#journey button').forEach(b => b.setAttribute('aria-current', +b.dataset.n === n));
+  $('#notes').innerHTML = `<h3>E${n} · ${esc(sc.fr)}</h3><ol>${sc.notes.map(([x, r], i) => `<li><i>${i + 1}</i><span>${x}<small>${r.split(' · ').map(c => `<a href="#cdc" data-req="${c}">${c}</a>`).join(' · ')}</small></span></li>`).join('')}</ol>`;
+  fit();
+  if (scroll) $('#maquettes').scrollIntoView({ block: 'start', behavior: 'instant' });
+}
+$('#slist').innerHTML = S.map((s, i) => `<button type="button" data-n="${i + 1}"><b>E${i + 1}</b>${s.fr}</button>`).join('');
+$('#slist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.n); history.replaceState(null, '', '#e' + b.dataset.n); } });
+$$('#mlang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; $$('#mlang button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(cur); }));
+const J = [['Se connecter', 'Code de classe, prénom, images', 2], ['Choisir', 'Mon parcours, reprise', 3], ['Comprendre', 'Leçon, voix, langue des signes', 4], ['Câbler', 'Fil par fil, par lettre', 5], ['Programmer', 'Blocs ou code', 6], ['Tester', 'Simulation', 6], ['Envoyer', 'USB vers la carte', 7], ['Valider', 'Quiz et badge', 8]];
+$('#journey').innerHTML = J.map(([a, b, n]) => `<button type="button" data-n="${n}"><small>E${n}</small><b>${a}</b><span>${b}</span></button>`).join('');
+$('#journey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.n, true); history.replaceState(null, '', '#e' + b.dataset.n); } });
+
+/* ---------- personas ---------- */
+const PER = [
+  ['Amine', '13 ans · club de quartier', 'N’a jamais programmé. Utilise le PC du club : Windows 10, 4 Go de RAM.', 'Commencer vite, voir la LED s’allumer en moins de 20 minutes.', ['Débutant']],
+  ['Yasmine', '15 ans · aveugle', 'Lit le braille arabe, utilise NVDA au collège, très à l’aise au clavier.', 'Tout faire seule au clavier, câbler la carte sans voir, entendre le résultat.', ['Lecteur d’écran', 'Braille']],
+  ['Rayen', '12 ans · sourd', 'Communique en langue des signes tunisienne, lit l’arabe.', 'Comprendre la leçon en langue des signes, des retours visuels et vibrants à la place du son.', ['Langue des signes']],
+  ['Nour', '14 ans · mobilité réduite des mains', 'Utilise un contacteur adapté et le clavier ; le glisser-déposer lui est difficile.', 'Programmer sans glisser-déposer, de grandes cibles, du temps sans limite.', ['Contacteur']],
+  ['Salma', 'éducatrice · 12 jeunes', 'Anime deux séances par semaine ; l’internet du club coupe souvent.', 'Préparer une séance en 10 minutes, voir qui bloque, travailler hors-ligne.', ['Éducatrice']],
+  ['Équipe projet', 'coordination STEM4ALL', 'Gère les contenus, les 20 kits et les rapports pour le bailleur.', 'Ajouter une activité sans développeur, suivre les kits, sortir des statistiques.', ['Administration']]
+];
+$('#personas').innerHTML = PER.map(([n, w, s, need, tags]) => `<div class="card"><h3>${n}<small>${w}</small></h3><p>${s}</p><p class="need"><b>Besoin :</b> ${need}</p><p>${tags.map(x => `<span class="tag">${x}</span>`).join('')}</p></div>`).join('');
+
+/* ---------- scenarios ---------- */
+const SCN = [
+  ['S1 · Amine découvre le Hub', 'première séance, 30 minutes', [
+    ['Salma projette le QR de la classe au tableau (mode projection).', 'E9', 'G1 · G4'],
+    ['Amine scanne le QR, choisit son prénom et ses 3 images secrètes.', 'E2', 'A2'],
+    ['Il garde l’arabe et ne choisit aucun profil.', 'E1', 'J1 · A4'],
+    ['« Mon parcours » ouvre l’activité 1, LED qui clignote ; la carte est déjà détectée.', 'E3', 'B1 · E1'],
+    ['Il lit la leçon et voit la zone A en 3D.', 'E4', 'B2 · C2'],
+    ['Il branche 3 fils en suivant la liste : A·L vers D13, ALIM 5V, ALIM GND.', 'E5', 'C1'],
+    ['Il assemble 4 blocs, lance la simulation, puis envoie le programme.', 'E6 · E7', 'D1 · D3 · E1'],
+    ['La LED clignote sur la SignoBoard. Il répond au quiz et gagne son premier badge.', 'E8', 'F1 · B5']]],
+  ['S2 · Yasmine fait le feu tricolore avec NVDA', 'lecteur d’écran et braille', [
+    ['NVDA lit chaque écran en arabe ; tout se fait au clavier.', 'E1 à E8', 'I2 · I3'],
+    ['À « Câbler », elle fait lire la liste des fils, cherche la lettre ت en braille sur la plaque, suit la barrette jusqu’au cadre ت et branche les broches dans l’ordre R, J, V.', 'E5', 'C1 · C4'],
+    ['Elle coche chaque fil « branché » avec Entrée ; le Hub annonce le fil suivant.', 'E5', 'C4 · I5'],
+    ['Elle ajoute les blocs par le menu au clavier ; NVDA lit chaque bloc et sa place.', 'E6', 'D5 · D6'],
+    ['Le programme écrit « rouge », « jaune », « vert » sur le moniteur série ; le Hub le lit à voix haute. Elle ajoute un bip (module ص) à chaque changement.', 'E6 · E7', 'E4 · D4'],
+    ['Quiz au clavier, réponses lues : elle valide l’activité seule.', 'E8', 'F1']]],
+  ['S3 · Rayen suit la leçon en langue des signes', 'retours visuels et vibrants', [
+    ['Son profil « langue des signes » ouvre la vidéo dès l’étape « Comprendre », avec sous-titres.', 'E4', 'I6 · A4'],
+    ['Les sons du Hub sont doublés par un flash du bord de l’écran.', 'E7', 'I1'],
+    ['Dans l’activité 9, la distance s’affiche sur l’écran OLED (module د) et fait vibrer le vibreur (module ص).', 'E6', 'D3'],
+    ['Quand il bloque, l’alerte arrive chez Salma, qui vient l’aider.', 'E9', 'G3']]],
+  ['S4 · Nour programme sans glisser-déposer', 'contacteur et grandes cibles', [
+    ['Profil « contacteur » : le focus avance seul, un appui choisit.', 'E1', 'I7'],
+    ['« Ajouter un bloc » ouvre la liste des blocs ; le bloc choisi se place sous le bloc sélectionné.', 'E6', 'D6'],
+    ['Aucune étape n’a de limite de temps ; toutes les cibles font 44 px au moins.', 'tous', 'I3'],
+    ['Pour tester son programme, elle utilise le contacteur branché sur la prise jack de la SignoBoard (module ر).', 'E5 · E6', 'C1']]],
+  ['S5 · Salma anime une séance sans internet', 'application PC hors-ligne', [
+    ['La veille, en ligne : elle ouvre les activités 3 à 5 et imprime les codes, les fiches en gros caractères et le fichier braille.', 'E9', 'B4 · G1 · G5'],
+    ['Au club, sans internet : chaque PC ouvre l’application, avec contenus et compilateur embarqués.', 'E3 à E8', 'K2 · K5'],
+    ['Les programmes partent vers les cartes par USB, sans réseau.', 'E7', 'E1 · K2'],
+    ['Le suivi en direct attend le réseau ; la progression est gardée sur chaque PC.', 'E9', 'G2 · K3'],
+    ['Le soir, le réseau revient : tout se synchronise sans perte et le tableau de la classe se met à jour.', 'E9', 'K3']]],
+  ['S6 · L’équipe projet ajoute une activité', 'administration', [
+    ['Elle crée l’activité 16 : titres arabe et français, câblage Uno et ESP32, blocs de départ, quiz, vidéo en langue des signes.', 'E10', 'H1 · C3'],
+    ['La publication est refusée tant qu’un texte manque dans une des deux langues.', 'E10', 'J2'],
+    ['Elle suit les 20 kits : deux ont un module E à vérifier après l’autotest.', 'E10', 'H2 · E5'],
+    ['Elle exporte les statistiques anonymes par club, sexe et tranche d’âge pour le rapport.', 'E10', 'H3']]]
+];
+$('#scn').innerHTML = SCN.map(([h, sub, steps], k) => `<details class="s"${k === 0 ? ' open' : ''}><summary>${h}<span>${sub}</span></summary><ol>${steps.map(([x, e, r]) => `<li>${x} <span class="ref">${e} · ${r}</span></li>`).join('')}</ol></details>`).join('');
+
+/* ---------- requirements ---------- */
+const G = { A: 'Comptes et profils', B: 'Parcours et activités', C: 'Câblage guidé de la SignoBoard', D: 'Programmation et simulation', E: 'Communication avec la carte', F: 'Quiz et progression', G: 'Espace éducateur', H: 'Administration et contenus', I: 'Accessibilité', J: 'Langues', K: 'Plateformes et hors-ligne', L: 'Performance, sécurité, hébergement' };
+const R = [
+  ['A1', 'Trois rôles : jeune, éducateur, administrateur ; chacun ne voit que ses écrans.', 'i', 'E3 E9 E10'],
+  ['A2', 'Connexion des jeunes sans mot de passe : code de classe ou QR, puis prénom et 3 images secrètes.', 'i', 'E2'],
+  ['A3', 'Éducateurs et administrateurs : e-mail et mot de passe, réinitialisation par e-mail.', 'i', 'E2'],
+  ['A4', 'Profil d’accessibilité gardé pour chaque jeune et sur l’appareil : vision, lecture, calme, langue des signes, contacteur.', 'i', 'E1 E9'],
+  ['A5', 'Données minimales sur les mineurs : prénom, club, tranche d’âge et sexe pour les statistiques ; ni photo, ni adresse.', 'i', 'E9'],
+  ['B1', 'Les 15 activités de la SignoBoard, rangées par niveaux ; textes fournis par le projet.', 'i', 'E3'],
+  ['B2', 'Chaque activité suit 5 étapes : comprendre, câbler, programmer, tester, quiz ; retour possible à une étape faite.', 'i', 'E4 E5 E6 E7 E8'],
+  ['B3', 'Le jeune reprend là où il s’est arrêté, sur n’importe quel appareil.', 'i', 'E3'],
+  ['B4', 'L’éducateur ouvre ou ferme les activités pour sa classe.', 'm', 'E3 E9'],
+  ['B5', 'Badges et progression visibles par le jeune.', 'm', 'E3 E8'],
+  ['C1', 'Câblage fil par fil : lettre du module, broche du module, broche de la carte (ex. C·R → D2), lu à voix haute.', 'i', 'E5'],
+  ['C2', 'Vue 3D de la SignoBoard qui met en avant la zone et le fil en cours ; rotation et zoom au clavier.', 'i', 'E4 E5'],
+  ['C3', 'Câblage adapté à la carte choisie : Arduino Uno ou ESP32.', 'm', 'E5 E10'],
+  ['C4', 'Case « branché » pour chaque fil, au clavier et au lecteur d’écran.', 'm', 'E5'],
+  ['D1', 'Éditeur par blocs (Blockly) en arabe et en français, aux couleurs des groupes de la SignoBoard.', 'i', 'E6'],
+  ['D2', 'Code Arduino généré, visible, copiable et modifiable.', 'i', 'E6'],
+  ['D3', 'Simulation : LED, 7 segments, écran, buzzer, vibreur, servos, moteurs et capteurs réglables, avec la ligne en cours.', 'i', 'E6'],
+  ['D4', 'Moniteur série et chronogramme des broches.', 'm', 'E6'],
+  ['D5', 'Blocs utilisables au clavier et au lecteur d’écran.', 'i', 'E6'],
+  ['D6', 'Ajouter, déplacer et relier les blocs sans glisser-déposer : menu, clavier ou contacteur.', 'i', 'E6'],
+  ['E1', 'Envoi du programme par USB : Web Serial dans Chrome ou Edge ; compilateur intégré, hors-ligne, dans l’application PC.', 'i', 'E3 E7'],
+  ['E2', 'Cartes reconnues : Arduino Uno et ESP32 au minimum, Nano et Mega ensuite.', 'i', 'E7'],
+  ['E3', 'Chaque erreur dit la cause et la solution : câble, port, carte, programme.', 'i', 'E3 E7'],
+  ['E4', 'Le Hub lit ce que la carte envoie (moniteur série, capteurs) et peut le dire à voix haute.', 'm', 'E6 E7'],
+  ['E5', 'Activité 0 : autotest de la SignoBoard, module par module, avec rapport envoyé au Hub.', 'm', 'E10'],
+  ['F1', 'Quiz de fin d’activité : grosses réponses lues à voix haute, correction qui explique.', 'i', 'E8'],
+  ['F2', 'Score enregistré, deux essais au moins.', 'm', 'E8'],
+  ['G1', 'Créer une classe, ajouter des jeunes, imprimer les codes et les QR.', 'i', 'E9'],
+  ['G2', 'Tableau de progression par jeune et par activité, en direct quand le réseau le permet.', 'i', 'E9'],
+  ['G3', 'Alerte quand un jeune reste bloqué plus de 10 minutes sur une étape.', 's', 'E9'],
+  ['G4', 'Mode projection pour montrer une étape à toute la classe.', 'm', 'E9'],
+  ['G5', 'Fiches imprimables par activité, en gros caractères, et fichier braille (BRF) prêt à embosser.', 'm', 'E9'],
+  ['H1', 'Éditeur d’activités sans développeur : textes AR/FR, câblage Uno et ESP32, blocs de départ, quiz, vidéo en langue des signes.', 'i', 'E10'],
+  ['H2', 'Gestion des utilisateurs, des clubs et des 20 kits (état, dernier autotest).', 'm', 'E10'],
+  ['H3', 'Statistiques anonymes par club, activité, sexe et tranche d’âge, exportables en tableur.', 'm', 'E10'],
+  ['H4', 'Sauvegarde quotidienne et export complet des données.', 'i', '—'],
+  ['I1', 'Conformité WCAG 2.1 niveau AA sur tous les écrans, en arabe et en français ; jamais d’information par la couleur seule.', 'i', 'tous'],
+  ['I2', 'Lecteurs d’écran : NVDA sous Windows et TalkBack sous Android, en arabe et en français.', 'i', 'tous'],
+  ['I3', 'Tout se fait au clavier, focus toujours visible, cibles de 44 px au moins, pas de limite de temps.', 'i', 'tous'],
+  ['I4', 'Texte jusqu’à 200 %, contraste élevé, police lisible, mode calme sans animation.', 'i', 'E1'],
+  ['I5', 'Lecture à voix haute des consignes, des étapes et des résultats (synthèse vocale arabe et française).', 'm', 'E1 E4 E7'],
+  ['I6', 'Une vidéo en langue des signes tunisienne et des sous-titres pour chaque leçon.', 'm', 'E4'],
+  ['I7', 'Mode contacteur : le focus avance seul, un seul bouton suffit pour choisir.', 's', 'E1'],
+  ['I8', 'Tests avec des jeunes en situation de handicap avant la recette, rapport d’audit WCAG.', 'i', '—'],
+  ['J1', 'Arabe par défaut, de droite à gauche, et français ; changement de langue à tout moment.', 'i', 'tous'],
+  ['J2', 'Tous les textes dans des fichiers de traduction, jamais dans le code ; publication bloquée si une langue manque.', 'i', 'E10'],
+  ['K1', 'Hub web pour Chrome et Edge récents.', 'i', '—'],
+  ['K2', 'Application PC Windows (Tauri) qui marche sans internet : contenus, 3D, blocs et compilateur embarqués.', 'i', 'E7'],
+  ['K3', 'Synchronisation de la progression au retour du réseau, sans perte ni doublon.', 'm', 'E9'],
+  ['K4', 'Application Android : leçons, blocs et simulation ; l’envoi à la carte vient plus tard.', 's', '—'],
+  ['K5', 'Fluide sur PC modeste : Windows 10, 4 Go de RAM, carte graphique intégrée.', 'i', '—'],
+  ['L1', 'Premier affichage en moins de 5 s en 4G ; 3D à 30 images par seconde au moins sur PC modeste.', 'm', '—'],
+  ['L2', 'HTTPS partout, mots de passe chiffrés, droits par rôle, journal des actions d’administration.', 'i', '—'],
+  ['L3', 'Données des mineurs protégées selon la loi organique n° 2004-63 ; accord des parents recueilli par le club.', 'i', '—'],
+  ['L4', 'Hébergement avec SSL, sauvegardes et disponibilité de 99 %.', 'i', '—'],
+  ['L5', 'Code source, contenus et comptes remis au projet en fin de marché, avec la documentation.', 'i', '—']
+];
+const PRL = { i: 'Indispensable', m: 'Important', s: 'Souhaité' };
+let fP = '', fQ = '';
+function drawReq() {
+  const q = fQ.trim().toLowerCase();
+  let html = '', n = 0, lastG = '';
+  R.forEach(([id, x, p, e]) => {
+    if (fP && p !== fP) return;
+    if (q && !(id + ' ' + x + ' ' + G[id[0]]).toLowerCase().includes(q)) return;
+    if (id[0] !== lastG) { lastG = id[0]; html += `<tr class="grp"><td colspan="4">${lastG} · ${G[lastG]}</td></tr>`; }
+    html += `<tr id="r-${id}"><td class="id">${id}</td><td>${x}</td><td><span class="pr p-${p}">${PRL[p]}</span></td><td class="ref">${e}</td></tr>`; n++;
+  });
+  $('#req').innerHTML = html || '<tr><td colspan="4">Aucune exigence ne correspond. Essayez un autre mot.</td></tr>';
+  $('#cnt').textContent = `${n} exigence${n > 1 ? 's' : ''} sur ${R.length}`;
+}
+$$('#prio button').forEach(b => b.addEventListener('click', () => { fP = b.dataset.v; $$('#prio button').forEach(x => x.setAttribute('aria-pressed', x === b)); drawReq(); }));
+$('#q').addEventListener('input', e => { fQ = e.target.value; drawReq(); });
+drawReq();
+$('#notes').addEventListener('click', e => {
+  const a = e.target.closest('[data-req]'); if (!a) return;
+  e.preventDefault(); fP = ''; fQ = ''; $('#q').value = ''; $$('#prio button').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === '')); drawReq();
+  const row = document.getElementById('r-' + a.dataset.req);
+  if (row) { row.scrollIntoView({ block: 'center' }); row.style.outline = '3px solid var(--sel)'; setTimeout(() => { row.style.outline = ''; }, 1800); }
+});
+
+/* ---------- architecture stack ---------- */
+const ST = [
+  ['Interface', 'TypeScript, un framework web au choix, Three.js pour la 3D, Blockly pour les blocs', 'Une seule interface pour le web et le PC ; le prototype existant utilise déjà Three.js et Blockly.'],
+  ['Serveur et données', 'Supabase (PostgreSQL, comptes, stockage des vidéos) ou équivalent', 'Comptes, rôles et règles d’accès prêts à l’emploi ; base standard exportable.'],
+  ['Hébergement', 'Cloudflare Pages pour le Hub, serveur de données avec sauvegardes quotidiennes', 'Rapide depuis la Tunisie, SSL inclus, coût faible.'],
+  ['Application PC', 'Tauri v2 (Windows), arduino-cli et cœurs Uno et ESP32 embarqués', 'Installeur léger, marche sans internet, envoie à la carte sans navigateur.'],
+  ['Compilation web', 'arduino-cli dans un conteneur, derrière une API', 'Un navigateur ne sait pas compiler ; le fichier .hex est renvoyé puis envoyé par Web Serial.'],
+  ['Voix et vidéo', 'Synthèse vocale du système (arabe, français) ; vidéos MP4 avec sous-titres WebVTT', 'Pas de service payant ; marche hors-ligne sur le PC.'],
+  ['Tests', 'axe-core automatique, puis tests manuels NVDA, TalkBack et clavier, puis tests avec les jeunes', 'Les outils automatiques trouvent environ un tiers des problèmes ; le reste se voit avec les vrais utilisateurs.']
+];
+$('#stack').innerHTML = ST.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('');
+
+/* ---------- UI kit ---------- */
+const SWC = [['#E6ECEE', 'Fond', '#E6ECEE · nuit #0C1318'], ['#FBFCFC', 'Surface', '#FBFCFC · nuit #141F27'], ['#132029', 'Encre', '#132029 · nuit #E3EBEE'], ['#A65A22', 'Accent cuivre', 'actions principales'], ['#2E9E57', 'Réussi', 'avec ✓ et un mot'], ['#E9A23B', 'Attention', 'avec un mot'], ['#D8433A', 'Erreur', 'avec la solution'], ['#FF6B1A', 'Focus', 'contour de 3 px'], ['#E8B321', 'Voir', 'groupe SignoBoard'], ['#9B6FDE', 'Entendre et sentir', 'groupe SignoBoard'], ['#3E86E0', 'Entrées', 'groupe SignoBoard'], ['#EE7F2F', 'Mouvement', 'groupe SignoBoard'], ['#1FA898', 'Liaisons', 'groupe SignoBoard']];
+$('#swatches').innerHTML = SWC.map(([c, n, d]) => `<div><i style="background:${c}"></i><p><b>${n}</b><br><code>${c}</code><br>${d}</p></div>`).join('');
+$('#rules1').innerHTML = [
+  '<b>Titres :</b> Chakra Petch (latin) et IBM Plex Sans Arabic (arabe), 22 à 32 px.',
+  '<b>Texte :</b> IBM Plex Sans et IBM Plex Sans Arabic, 16 px au moins ; Atkinson Hyperlegible dans le profil « lecture ».',
+  '<b>Code :</b> JetBrains Mono, toujours de gauche à droite, même dans l’interface arabe.',
+  '<b>Boutons :</b> 48 px de haut, cibles de 44 × 44 px au moins, une icône toujours accompagnée d’un mot.',
+  '<b>Rayons :</b> 14 px pour les cartes, 12 px pour les boutons, pilules pour les filtres.'
+].map(x => `<li>${x}</li>`).join('');
+$('#rules2').innerHTML = [
+  '<b>Droite à gauche :</b> en arabe la mise en page se retourne ; chiffres, broches (D2, GPIO 25) et code restent de gauche à droite.',
+  '<b>États :</b> survol, focus, appuyé, désactivé, erreur, chargement, vide : chacun dessiné pour chaque composant.',
+  '<b>Couleur :</b> jamais seule ; un mot, une forme ou une icône dit la même chose.',
+  '<b>Mouvement :</b> une seule animation utile par écran, coupée par le profil « calme » et par le réglage du système.',
+  '<b>Thème sombre :</b> mêmes tokens en version nuit, contraste AA vérifié dans les deux thèmes.'
+].map(x => `<li>${x}</li>`).join('');
+
+/* ---------- who does what ---------- */
+const RACI = [
+  ['Scénario, maquettes, cahier des charges', 'Fournit (ce dossier) et valide', 'Affine et intègre', '—'],
+  ['Textes des 15 activités, en arabe et en français', 'Fournit', 'Intègre', 'Vérifie le câblage'],
+  ['Vidéos en langue des signes', 'Fournit, ou confie en option', 'Intègre et sous-titre', '—'],
+  ['Hub web, application PC, espace éducateur, administration', 'Valide à chaque jalon', 'Développe complètement', '—'],
+  ['Communication USB et firmware d’autotest', 'Valide', 'Hub et envoi', 'Firmware et tests carte'],
+  ['Cartes SignoBoard, plaques tactiles, assemblage', 'Valide le prototype', '—', 'Conçoit et fabrique'],
+  ['Relecture du braille', 'Avec un transcripteur', '—', 'Corrige les plaques'],
+  ['Tests avec les jeunes', 'Trouve les jeunes et les clubs', 'Organise et corrige', 'Présente les kits'],
+  ['Hébergement, SSL, sauvegardes', 'Garde les comptes', 'Met en place et remet', '—'],
+  ['Formation des 20 éducateurs', 'Organise', 'Forme au Hub', 'Forme aux kits']
+];
+$('#raci').innerHTML = RACI.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<td><b>${c}</b></td>`).join('')}</tr>`).join('');
+$('#deliv').innerHTML = ['Hub web en ligne, avec son nom de domaine et SSL.', 'Application PC Windows installable, testée hors-ligne sur un PC de club.', 'Espace éducateur et administration, avec les 15 activités saisies.', 'Code source commenté, scripts d’installation, documentation technique.', 'Guide d’utilisation accessible, en arabe et en français, pour jeunes et éducateurs.', 'Rapport d’audit WCAG 2.1 AA et compte rendu des tests avec les jeunes.', 'Formation des éducateurs et période de garantie, durée à fixer au marché.'].map(x => `<li>${x}</li>`).join('');
+$('#miles').innerHTML = [['Semaines 1–2 · Cadrage', 'Maquettes affinées et validées, architecture, plan de tests.'], ['Semaine 4 · Premier parcours', 'Un jeune fait les activités 1 à 3 de bout en bout, carte comprise.'], ['Semaine 6 · Tout le périmètre', '15 activités, espace éducateur, administration.'], ['Semaine 7 · Hors-ligne et accessibilité', 'Application PC, synchronisation, tests NVDA, TalkBack et avec les jeunes.'], ['Semaine 8 · Recette et formation', 'Les 8 tests de recette passent, mise en ligne, formation.']].map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
+
+/* ---------- acceptance ---------- */
+const T = [
+  ['R1 · Premier pas', 'Un jeune de 10 à 12 ans sans expérience', 'Il se connecte seul et termine l’activité 1, carte comprise, en moins de 20 minutes.', 'A2 · B2 · E1'],
+  ['R2 · Sans voir', 'Une jeune aveugle avec NVDA', 'Elle fait l’activité 3 seule, câblage compris, sans aide visuelle.', 'C1 · C4 · D5 · I2'],
+  ['R3 · Sans entendre', 'Un jeune sourd', 'Il comprend la leçon de l’activité 6 par la vidéo et les sous-titres, et valide le quiz.', 'I6 · F1'],
+  ['R4 · Sans glisser', 'Une jeune avec contacteur', 'Elle construit un programme de 5 blocs sans glisser-déposer.', 'D6 · I7'],
+  ['R5 · Sans internet', 'Une éducatrice sur un PC de club', 'Le programme part vers la carte hors-ligne ; la progression remonte au retour du réseau.', 'K2 · K3'],
+  ['R6 · Préparer vite', 'Une éducatrice', 'Elle crée une classe de 12 jeunes et imprime codes et fiches en moins de 10 minutes.', 'G1 · G5'],
+  ['R7 · Sans développeur', 'L’équipe projet', 'Elle ajoute et publie une activité 16 complète, en deux langues.', 'H1 · J2'],
+  ['R8 · Audit', 'Un auditeur accessibilité', 'Aucun défaut bloquant WCAG 2.1 AA, en arabe comme en français.', 'I1 · I3']
+];
+$('#tests').innerHTML = T.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="ref">${r[3]}</td></tr>`).join('');
+$('#dec').innerHTML = [
+  '<b>Le nom du Hub</b> visible par les jeunes, en arabe et en français.',
+  '<b>La connexion des jeunes</b> par code de classe et images secrètes : à valider avec les éducateurs.',
+  '<b>Les vidéos en langue des signes :</b> tournées par le projet ou confiées en option au prestataire.',
+  '<b>L’application Android :</b> dans le marché ou plus tard.',
+  '<b>L’hébergement des données des mineurs :</b> en Tunisie ou dans un nuage, avec l’avis du projet sur la loi n° 2004-63.',
+  '<b>La garantie et la maintenance :</b> durée et contenu.'
+].map(x => `<li>${x}</li>`).join('');
+
+/* ---------- start: screen from the address, else E3 ---------- */
+const fromHash = () => { const m = /^#e(\d+)$/.exec(location.hash); if (m && +m[1] >= 1 && +m[1] <= S.length) { show(+m[1], true); return true; } return false; };
+addEventListener('hashchange', fromHash);
+if (!fromHash()) show(3);
+}
+</script>
+</body>
+</html>
