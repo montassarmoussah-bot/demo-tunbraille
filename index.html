@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="TunBra : leçons Arduino interactives en 3D, programmation par blocs et outils d'accessibilité.">
+<meta name="description" content="Arduino Lab : leçons Arduino interactives en 3D, programmation par blocs et outils d'accessibilité.">
 <style>html{color-scheme:light}body{margin:0}img{max-width:100%}</style>
-<title>TunBra Arduino Lab</title>
+<title>Arduino Lab STEM4ALL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Poppins:wght@700&family=Atkinson+Hyperlegible:wght@400;700&display=swap">
@@ -257,12 +257,14 @@ html[lang="ar"] .edu h2, html[lang="ar"] .tdr h2 { font-family: var(--f-body); }
 .xlog { margin: 0; min-height: 90px; max-height: 160px; overflow: auto; background: var(--code-bg); color: var(--code-ink); border-radius: 10px; padding: 10px 12px; font-family: var(--f-mono); font-size: 12.5px; white-space: pre-wrap; direction: ltr; text-align: left; }
 @media (max-width: 640px) { .stats { grid-template-columns: 1fr 1fr 1fr; } .stat b { font-size: 20px; } }
 
-/* ---- TunBra identity ---- */
+/* ---- brand ---- */
 .tb-logo { display: inline-flex; align-items: center; gap: 7px; color: var(--ink); flex: none; }
 .brand .tb-dots { width: 15px; height: 23px; fill: currentColor; color: inherit; }
 .tb-word { font-family: "Poppins", var(--f-display); font-weight: 700; font-size: 25px; letter-spacing: -0.015em; line-height: 1; }
 .brand-sep { width: 1px; height: 30px; background: var(--line); flex: none; }
 .brand b { font-size: 19px; }
+.credit { font-family: "Poppins", var(--f-display); font-weight: 700; font-size: 14px; letter-spacing: .01em; color: var(--muted); white-space: nowrap; }
+.foot-wrap .credit { font-size: 15px; color: var(--ink); }
 .braille { margin: -4px 0 0; font-size: 22px; letter-spacing: 0.16em; color: var(--muted); line-height: 1.2; direction: ltr; unicode-bidi: isolate; }
 .foot-wrap { display: flex; flex-direction: column; align-items: center; gap: 6px; padding-block: 18px 8px; border-top: 1px solid var(--line); }
 .foot-wrap .tb-dots { width: 11px; height: 17px; fill: currentColor; }
@@ -393,12 +395,9 @@ html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xm
   <button class="skip" id="skip" type="button" data-i18n="skip"></button>
   <header class="top">
     <div class="brand">
-      <span class="tb-logo" role="img" aria-label="TunBra" dir="ltr">
-        <svg class="tb-dots" viewBox="0 0 50 76" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></svg>
-        <span class="tb-word" aria-hidden="true">TunBra</span>
-      </span>
-      <span class="brand-sep" aria-hidden="true"></span>
       <div><b>Arduino Lab</b><span data-i18n="tagline"></span></div>
+      <span class="brand-sep" aria-hidden="true"></span>
+      <span class="credit" dir="ltr">UX/UI – msign</span>
     </div>
     <div class="top-ctl">
     <div class="seg" role="group" id="view-seg">
@@ -512,11 +511,7 @@ html.a11y-cursor, html.a11y-cursor * { cursor: url("data:image/svg+xml,%3Csvg xm
   </div>
 
   <footer class="foot-wrap">
-    <span class="tb-logo small" role="img" aria-label="TunBra" dir="ltr">
-      <svg class="tb-dots" viewBox="0 0 50 76" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></svg>
-      <span class="tb-word" aria-hidden="true">TunBra</span>
-    </span>
-    <span class="braille" aria-hidden="true">⠞⠥⠝⠃⠗⠁</span>
+    <span class="credit" dir="ltr">UX/UI – msign</span>
     <p class="foot" data-i18n="foot"></p>
   </footer>
 </div>
@@ -617,8 +612,8 @@ const I18N = {
     ],
     labels: { mcu: 'ATmega328P', pins: 'D10 · D9 · D8', gnd: 'GND', usb: 'USB-B', led: 'LED ×3', res: '220 Ω', rail: 'GND (−)', btn: 'زر D2', buz: 'Buzzer D11' },
     comments: ['// إشارة مرور باستعمال Arduino Uno', '// الأحمر والأصفر والأخضر على المنافذ 10 و9 و8', '// يطفئ الأضواء الثلاثة ثم يشعل الضوء المطلوب'],
-    foot: 'عرض تعليمي من TunBra، مستوحى من دروس Learn Arduino التفاعلية. اللوحة ثلاثية الأبعاد مبنية بالكود باستعمال Three.js.',
-    a11y: 'إمكانية الوصول', a11ySub: 'أداة TunBra', textSize: 'حجم النص', tContrast: 'تباين عالٍ', tLegible: 'خط سهل القراءة',
+    foot: 'عرض تعليمي مستوحى من دروس Learn Arduino التفاعلية. اللوحة ثلاثية الأبعاد مبنية بالكود باستعمال Three.js.',
+    a11y: 'إمكانية الوصول', a11ySub: 'إعدادات للجميع', textSize: 'حجم النص', tContrast: 'تباين عالٍ', tLegible: 'خط سهل القراءة',
     tSpacing: 'تباعد النص', tFocus: 'إبراز التركيز', tCalm: 'إيقاف الحركة', tCursor: 'مؤشر كبير',
     read: 'اقرأ الدرس بصوت عالٍ', stopRead: 'أوقف القراءة', a11yReset: 'إعادة الضبط', close: 'إغلاق', skip: 'انتقل إلى الدرس',
     noTts: 'القراءة الصوتية غير متاحة في هذا المتصفح',
@@ -680,8 +675,8 @@ const I18N = {
     ],
     labels: { mcu: 'ATmega328P', pins: 'D10 · D9 · D8', gnd: 'GND', usb: 'USB-B', led: 'LED ×3', res: '220 Ω', rail: 'Rail GND (−)', btn: 'Bouton D2', buz: 'Buzzer D11' },
     comments: ['// Feu tricolore avec une Arduino Uno', '// Rouge, jaune et vert sur les broches 10, 9 et 8', '// Éteint les trois feux, puis allume celui demandé'],
-    foot: 'Démo pédagogique TunBra, inspirée des leçons interactives Learn Arduino. La carte 3D est construite en code avec Three.js.',
-    a11y: 'Accessibilité', a11ySub: 'Outil TunBra', textSize: 'Taille du texte', tContrast: 'Contraste élevé', tLegible: 'Police lisible',
+    foot: 'Démo pédagogique inspirée des leçons interactives Learn Arduino. La carte 3D est construite en code avec Three.js.',
+    a11y: 'Accessibilité', a11ySub: 'Réglages pour tous', textSize: 'Taille du texte', tContrast: 'Contraste élevé', tLegible: 'Police lisible',
     tSpacing: 'Espacement du texte', tFocus: 'Focus visible', tCalm: 'Arrêter les animations', tCursor: 'Grand curseur',
     read: 'Lire la leçon à voix haute', stopRead: 'Arrêter la lecture', a11yReset: 'Réinitialiser', close: 'Fermer', skip: 'Aller à la leçon',
     noTts: 'La lecture vocale n’est pas disponible dans ce navigateur',
@@ -1890,8 +1885,8 @@ function drawAnalyzer() {
   });
 }
 
-/* ---------------- accessibility widget (TunBra) ---------------- */
-const A11Y_KEY = 'tunbra-a11y';
+/* ---------------- accessibility widget ---------------- */
+const A11Y_KEY = 'stem4all-a11y';
 const A11Y_DEFAULT = { ts: 0, contrast: false, legible: false, spacing: false, focus: false, calm: false, cursor: false };
 const a11y = Object.assign({}, A11Y_DEFAULT);
 try { Object.assign(a11y, JSON.parse(localStorage.getItem(A11Y_KEY) || '{}')); } catch (e) {}

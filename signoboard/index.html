@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>TunBra SignoBoard</title>
+<title>SignoBoard</title>
 <meta name="description" content="SignoBoard : la carte de modules du kit SignoBot, inspirée d’EasyBoard, sans microcontrôleur, avec pilote de moteurs L298N, braille, relief et lettres-codes pour câbler sans voir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -60,6 +60,7 @@ code, .mono { font-family: var(--f-mono); }
 .tb-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
 .tb-logo svg { width: 15px; height: 23px; fill: currentColor; }
 .tb-word { font-family: "Poppins", var(--f-display); font-weight: 700; font-size: 24px; letter-spacing: -0.015em; line-height: 1; }
+.credit { font-family: "Poppins", var(--f-display); font-weight: 700; font-size: 20px; letter-spacing: -.01em; }
 .top small { color: var(--muted); font-size: 13px; }
 
 .hero { display: grid; gap: 14px; max-width: 880px; }
@@ -160,10 +161,7 @@ ul.list li::marker, ol.list li::marker { color: var(--accent); font-weight: 700;
 <div class="wrap">
 
   <header class="top">
-    <span class="tb-logo" role="img" aria-label="TunBra">
-      <svg viewBox="0 0 50 76" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="38" cy="12" r="4.5"/><circle cx="12" cy="38" r="10"/><circle cx="38" cy="38" r="10"/><circle cx="12" cy="64" r="4.5"/><circle cx="38" cy="64" r="10"/></svg>
-      <span class="tb-word" aria-hidden="true">TunBra</span>
-    </span>
+    <span class="credit">UX/UI – msign</span>
     <small>Kit SignoBot · dossier de conception PCB · révision C, sans microcontrôleur · 1<sup>er</sup> décembre 2026</small>
   </header>
 
@@ -404,7 +402,7 @@ Fil 3 : lettre L, broche IN2  →  Arduino D8</pre></div>
   <section class="sec" aria-labelledby="h-dec">
     <h2 id="h-dec">À décider avant le schéma</h2>
     <ul class="list">
-      <li><b>Le nom.</b> SignoBoard, ou une autre proposition : TunBra Signo, SignoBot Board.</li>
+      <li><b>Le nom.</b> SignoBoard, ou une autre proposition : SignoBot Board.</li>
       <li><b>La carte du kit.</b> Arduino Uno, la plus simple et en 5 V, ou ESP32, avec Wi-Fi et Bluetooth intégrés et en 3,3 V. La SignoBoard marche avec les deux.</li>
       <li><b>Le robot.</b> Avec le L298N et deux moteurs TT, la carte peut faire rouler un petit robot. Faut-il un châssis et des roues dans le kit ?</li>
       <li><b>La taille.</b> 220 × 156 mm laisse la place au braille aux dimensions standard. Plus petite, il faut enlever des modules ou raccourcir les mots en braille.</li>
@@ -415,8 +413,8 @@ Fil 3 : lettre L, broche IN2  →  Arduino D8</pre></div>
   </section>
 
   <footer class="foot">
-    <p>SignoBoard v1.0, révision C · conception TunBra pour le kit SignoBot (projet STEM4ALL) · décembre 2026.</p>
-    <p>Inspiration : EasyBoard d’AkramsLab (Liban), pour le principe d’une carte de modules en zones avec une barrette de contrôle. Le dessin, la barrette, les repères et la marque de SignoBoard sont propres à TunBra ; rien n’est repris du PCB ni de la marque d’AkramsLab.</p>
+    <p>SignoBoard v1.0, révision C · kit SignoBot (projet STEM4ALL) · UX/UI – msign · décembre 2026.</p>
+    <p>Inspiration : EasyBoard d’AkramsLab (Liban), pour le principe d’une carte de modules en zones avec une barrette de contrôle. Le dessin, la barrette, les repères et la marque de SignoBoard sont propres au projet ; rien n’est repris du PCB ni de la marque d’AkramsLab.</p>
   </footer>
 </div>
 
@@ -784,10 +782,10 @@ function pcbSVG() {
   HOLES.forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="26" fill="${C.gold}"/><circle cx="${x}" cy="${y}" r="17" class="hole"/>`; });
   Z.concat(BAR).forEach(z => { s += frameZone(z, false) + (PCB[z.id] ? PCB[z.id]() : ''); });
   s += headerSVG('pcb');
-  s += logo(500, 1466, 0.8, C.silk) + txt(550, 1512, 'TunBra', 40, C.silk, 'class="t-brand" font-weight="700"');
-  s += txt(740, 1510, 'SignoBoard v1.0', 30, C.silk, 'class="t-disp" font-weight="700"');
-  s += txt(1000, 1507, 'kit SignoBot · STEM4ALL', 18, C.silk, 'class="t-mono" opacity=".8"');
-  s += txt(1290, 1507, '220 × 156 mm · rév. C', 16, C.silk, 'class="t-mono" opacity=".7"');
+  s += txt(500, 1510, 'SignoBoard v1.0', 30, C.silk, 'class="t-disp" font-weight="700"');
+  s += txt(770, 1507, 'kit SignoBot · STEM4ALL', 18, C.silk, 'class="t-mono" opacity=".8"');
+  s += txt(1040, 1507, '220 × 156 mm · rév. C', 16, C.silk, 'class="t-mono" opacity=".7"');
+  s += txt(1290, 1508, 'UX/UI – msign', 18, C.silk, 'class="t-brand" font-weight="700"');
   return s;
 }
 function plateSVG(lang) {
@@ -796,8 +794,8 @@ function plateSVG(lang) {
   HOLES.forEach(([x, y]) => { s += `<circle cx="${x}" cy="${y}" r="22" fill="#C9CCC6"/><circle cx="${x}" cy="${y}" r="17" class="hole"/>`; });
   Z.concat(BAR).forEach(z => { s += frameZone(z, true, AR) + (P[z.id] ? P[z.id]() : ''); });
   s += headerSVG('plate', AR);
-  s += logo(500, 1466, 0.8, C.ink) + txt(550, 1512, 'TunBra', 40, C.ink, 'class="t-brand" font-weight="700"');
-  s += txt(740, 1512, 'SignoBoard', 28, C.ink, 'class="t-disp" font-weight="700"');
+  s += txt(500, 1512, 'SignoBoard', 28, C.ink, 'class="t-disp" font-weight="700"');
+  s += txt(700, 1512, 'UX/UI – msign', 18, C.ink, 'class="t-brand" font-weight="700"');
   s += `<path d="M1078 1560a22 22 0 0 1 44 0z" class="hole"/>`;
   s += brailleSVG(toBr(AR ? 'أمام' : 'avant', AR ? BR_AR : BR_FR), 1160, 1470, C.ink);
   s += txt(AR ? 1560 : 1470, 1514, AR ? 'أمام ▼' : 'avant ▼', 22, C.ink, `${AR ? 'text-anchor="end" class="t-ar"' : 'class="t-disp"'} font-weight="700"`);

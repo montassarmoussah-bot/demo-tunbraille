@@ -1,6 +1,8 @@
-# Démo TunBraille
+# Démo Hub STEM4ALL et kit SignoBot
 
-Démo interactive de TunBra pour apprendre l’Arduino et la robotique, en arabe et en français.
+Démo interactive pour apprendre l’Arduino et la robotique, en arabe et en français.
+
+UX/UI – msign
 
 **Voir la démo :** https://montassarmoussah-bot.github.io/demo-tunbraille/
 
