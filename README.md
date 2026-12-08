@@ -1,28 +1,43 @@
-# Démo Hub STEM4ALL et kit SignoBot
-
-Démo interactive pour apprendre l’Arduino et la robotique, en arabe et en français.
+# Projet STEM4ALL · Hub numérique et kit SignoBot
 
 UX/UI – msign
 
-**Voir la démo :** https://montassarmoussah-bot.github.io/demo-tunbraille/
+Ce dépôt réunit les deux parties du projet. Chacune a sa propre branche, avec ses fichiers et sa description :
 
-## Autres pages
+| Branche | Projet | Contenu |
+|---|---|---|
+| [`hub-web`](https://github.com/montassarmoussah-bot/demo-tunbraille/tree/hub-web) | **Hub numérique STEM4ALL**, la plateforme web | Démo Arduino Lab, scénario, maquettes UX/UI, cahier des charges, documentation |
+| [`signobot`](https://github.com/montassarmoussah-bot/demo-tunbraille/tree/signobot) | **Kit SignoBot**, la carte SignoBoard | Dessin de la carte, modules, brochage, nomenclature, fabrication, documentation |
 
-- **SignoBoard**, la carte de modules du kit SignoBot (15 modules, barrette à lettres-codes en braille, compatible Arduino et ESP32) : https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/
-- **Scénario du Hub STEM4ALL** : profils, scénarios d’usage, maquettes UX/UI, cahier des charges et recette : https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/
+La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages).
 
-## Ce que contient la démo
+## Liens publics
 
-- **Parcours par niveaux** sur une maquette 3D animée :
-  1. Feu tricolore (LED, buzzer, bouton)
-  2. Radar de recul (capteur à ultrasons HC-SR04)
-  3. Barrière automatique (servomoteur SG90)
-- **Programmation par blocs** (Blockly) et **code Arduino** généré, copiable dans l’IDE.
-- **Simulation** : la ligne de code en cours, les messages de la carte et les signaux des broches.
-- **Vérifier et envoyer à la carte** : contrôle du programme puis envoi USB / UART (simulé dans cette démo).
-- **Quiz** par niveau, suivi de la progression et vue Éducateur (données d’exemple).
-- **Accessibilité** : profils rapides (Vision, Lecture, Calme), taille du texte, contraste élevé, police lisible, lecture vocale, navigation au clavier.
+| Page | Lien |
+|---|---|
+| Démo du Hub (Arduino Lab) | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
+| Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
 
-## Technique
+## Documentation
 
-Chaque page est un seul fichier HTML, sans étape de compilation : `index.html` (démo), `signoboard/index.html` et `scenario/index.html`. La démo charge Three.js 0.128 et Blockly 10.4.3 depuis un CDN.
+- [Les deux projets](docs/SignoBot-Hub-STEM4ALL-Documentation.pdf)
+- [Hub numérique STEM4ALL](docs/Hub-STEM4ALL-Documentation.pdf)
+- [Kit SignoBot](docs/SignoBot-Documentation.pdf)
+
+## En bref
+
+**Hub numérique STEM4ALL.** Une plateforme web, avec une application PC qui marche sans internet. On y apprend la robotique, l’électronique et la programmation pas à pas : leçon avec voix et langue des signes, câblage guidé, blocs ou code Arduino, simulation, envoi à la carte par USB, quiz. Les éducateurs y suivent leurs classes. Arabe par défaut et français, accessible au lecteur d’écran, au clavier et au contacteur.
+
+**Kit SignoBot.** Une carte de 15 modules, la SignoBoard, sans microcontrôleur, qu’on relie à l’Arduino ou à l’ESP32 du club. Chaque module a une lettre-code en braille, reprise au-dessus de ses broches : un jeune aveugle peut câbler seul. Plaque tactile imprimée en 3D, retour par la lumière, le son et la vibration, pilote L298N pour faire rouler un robot.
+
+## Organisation des fichiers sur `main`
+
+```
+index.html               démo du Hub          (vient de hub-web)
+scenario/index.html      scénario du Hub      (vient de hub-web)
+signoboard/index.html    carte SignoBoard     (vient de signobot)
+docs/                    documentation PDF
+```
+
+Une modification se fait d’abord dans la branche du projet concerné, puis est reportée sur `main` pour être publiée.
