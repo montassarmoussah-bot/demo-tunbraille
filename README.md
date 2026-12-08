@@ -14,6 +14,8 @@ Le Hub est une plateforme web, accompagnée d’une application PC qui marche sa
 | Scénario : profils, maquettes UX/UI, cahier des charges, recette | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Documentation PDF | [docs/Hub-STEM4ALL-Documentation.pdf](docs/Hub-STEM4ALL-Documentation.pdf) |
 
+La démo (`index.html`) s’ouvre sur la **SignoBoard** du kit SignoBot : 15 activités, de la LED qui clignote au robot qui évite les obstacles. La carte est en 3D avec ses 15 modules (lettres A à O) et sa barrette de contrôle de 44 broches. Chaque fil va d’une broche Arduino à un code de la barrette, par exemple `D2 → C · R`. La simulation suit le code ligne par ligne : LED, 7 segments, écran OLED, son, capteur de distance, moteurs et servo. Les 3 niveaux sur breadboard restent accessibles avec le bouton « Breadboard · 3 niveaux ».
+
 ## Pour qui
 
 - Les jeunes des clubs STEM, dont des jeunes aveugles, sourds ou à mobilité réduite.
