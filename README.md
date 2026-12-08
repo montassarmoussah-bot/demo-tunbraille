@@ -15,7 +15,7 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 
 | Page | Lien |
 |---|---|
-| Démo du Hub (Arduino Lab) | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Démo du Hub (Arduino Lab) : la SignoBoard en 3D, 15 activités, et 3 niveaux sur breadboard | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
 | Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
 
