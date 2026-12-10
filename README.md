@@ -2,7 +2,7 @@
 
 **Branche `signobot` · le kit de robotique éducative du projet STEM4ALL**
 
-UX/UI – msign
+by TunBraille · Project STEM4ALL
 
 SignoBot est un kit de robotique éducative pensé pour tous les jeunes, avec ou sans handicap. Il s’appuie sur la SignoBoard, une carte de 15 modules qu’on relie par des fils à une Arduino ou une ESP32, et qu’un jeune aveugle peut câbler seul.
 
