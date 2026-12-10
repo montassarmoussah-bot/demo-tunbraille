@@ -75,6 +75,9 @@ for d in sorted(glob.glob(f'{src}/M?_*/M?-A*')):
     b = re.sub(r'\n\| De \| Vers.*?(?=\n\n|\n\*\*|$)', '\n', b, flags=re.S)
     out[aid] = {'t': title, 'i': inline(cap(first[1])), 'l': [inline(cap(x)) for x in pts], 'h': to_html(re.sub(r'\n{2,}', '\n', b)), 'c': codes}
 
+# le Hub a son propre ordre (HUB.parts, m2.js) : le renvoi se fait par le titre, pas par le numéro
+out['M2-A11']['l'] = [x.replace('(comme en leçon 10)', '(comme dans « Piloter un moteur »)') for x in out['M2-A11']['l']]
+
 with io.open(os.path.join(os.path.dirname(__file__), '../assets/data/fiches.js'), 'w', encoding='utf-8', newline='\n') as f:
     f.write('/* Généré par outils/fiches.py à partir des fiches d’activité du projet (L2). Ne pas modifier à la main. */\n')
     f.write('(function (r) { const F = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')).replace('</script', '<\\/script') + ';\nif (typeof module !== "undefined") module.exports = F; else r.HUB_FICHES = F; })(typeof window !== "undefined" ? window : globalThis);\n')

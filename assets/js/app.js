@@ -24,7 +24,7 @@ const MODS = {
   M5: { s: ['Rover', 'العربة'], t: ['Rover NOQTA', 'عربة NOQTA'], d: ['Monte un vrai petit robot pièce par pièce, câble‑le, puis conduis‑le dans l’arène.', 'ركّب روبوتاً صغيراً حقيقياً قطعة قطعة، ووصّله، ثم قده في الساحة.'], n: ['Projet', 'مشروع'], m: 30 }
 };
 const SB = [['LED qui clignote', 'مصباح يومض', 'A · L → D13'], ['Gyrophare', 'ضوء الشرطة', 'B · R B → D2 D3'], ['Feu tricolore', 'إشارة المرور', 'C · R J V → D2 D3 D4'], ['Mélanger les couleurs', 'مزج الألوان', 'D · R V B → D9 D10 D11'], ['Bouton et LED', 'زر ومصباح', 'J · B1 → D7'], ['Mélodie', 'لحن', 'N · BZ → D8'], ['Compter de 0 à 9', 'العد من 0 إلى 9', 'G · a…g → D2…D8'], ['Lampe automatique', 'مصباح آلي', 'K · L → A0'], ['Radar sonore', 'رادار صوتي', 'E · TR EC → D5 D6'], ['Manette', 'ذراع التحكم', 'I · X Y SW → A1 A2 D7'], ['Servo au joystick', 'سيرفو بالعصا', 'O · S1 → D9'], ['Robot qui roule', 'روبوت يسير', 'L · ENA…ENB → D5…D10'], ['Thermomètre sur l’écran', 'ميزان حرارة على الشاشة', 'M · T → D4'], ['LED pilotée par Bluetooth', 'مصباح بالبلوتوث', 'F · TX RX → D10 D11'], ['Robot qui évite les obstacles', 'روبوت يتفادى العوائق', 'L + E']];
-const mod = id => id.slice(0, 2), inMod = m => HUB.order.filter(i => mod(i) === m), num = id => +id.slice(4), title = id => lang === 'ar' ? HUB.L[id].a.t : F[id].t, isDone = id => !!(prog[id] && prog[id].q);
+const mod = id => id.slice(0, 2), inMod = m => HUB.order.filter(i => mod(i) === m), num = id => inMod(mod(id)).indexOf(id) + 1, title = id => lang === 'ar' ? HUB.L[id].a.t : F[id].t, isDone = id => !!(prog[id] && prog[id].q);
 const doneIn = m => inMod(m).filter(isDone).length, sbDone = () => Object.keys(store.get('stem4all-progress', {}) || {}).filter(k => /^sb-/.test(k)).length;
 const href = id => `#${id}`;
 
@@ -76,6 +76,7 @@ function home() {
 }
 const modCard = m => { const n = inMod(m).length, d = doneIn(m); return `<a class="card mod" href="#${m}"><span class="lico" style="--acc:${ACC[m]}" aria-hidden="true">${ic(MIC[m])}</span><h3>${lx(MODS[m].t)}</h3><p>${lx(MODS[m].d)}</p>${bar(d, n)}<div class="meta"><span>${lx(MODS[m].n)}</span><span>${x(`${d} sur ${n}`, `${d} من ${n}`)}</span></div></a>`; };
 const actList = (m, a, b) => `<div class="lessons grid">${inMod(m).slice(a || 0, b || 99).map(i => lcard(i)).join('')}</div>`;
+const partList = m => HUB.parts[m] ? HUB.parts[m].map(p => `<section class="grp"><h2>${lx(p.t)}</h2><p class="lead">${lx(p.d)}</p><div class="lessons grid">${p.a.map(i => lcard(i)).join('')}</div></section>`).join('') : actList(m);
 function fond() {
   nav('fond'); setTitle(x('Fondamentaux', 'الأساسيات')); off();
   $('#main').innerHTML = `<div class="page"><div class="sec-h"><div><h1>${x('Fondamentaux', 'الأساسيات')}</h1><p>${x('Du premier circuit au rover. Suis l’ordre, ou ouvre directement ce qui t’intéresse.', 'من أول دارة إلى العربة. اتبع الترتيب أو افتح مباشرة ما يهمّك.')}</p></div></div><div class="mods">${Object.keys(MODS).map(modCard).join('')}</div>${Object.keys(MODS).map(m => `<section class="grp"><h2>${lx(MODS[m].t)}</h2>${actList(m)}</section>`).join('')}</div>`;
@@ -90,7 +91,7 @@ function roverPage() {
 function modPage(m) {
   if (m === 'M5') return roverPage();
   if (!MODS[m]) return fond(); nav(m); setTitle(lx(MODS[m].t)); off(); const n = inMod(m), t = n.find(i => !isDone(i)) || n[0];
-  $('#main').innerHTML = `<div class="page">${modbar(m)}<div class="sec-h"><div><h1>${lx(MODS[m].t)}</h1><p>${lx(MODS[m].d)}</p></div><a class="btn pri" href="${href(t)}">${doneIn(m) ? x('Continuer', 'تابع') : x('Commencer', 'ابدأ')} ${ic('next', 'flip')}</a></div>${actList(m)}</div>`;
+  $('#main').innerHTML = `<div class="page">${modbar(m)}<div class="sec-h"><div><h1>${lx(MODS[m].t)}</h1><p>${lx(MODS[m].d)}</p></div><a class="btn pri" href="${href(t)}">${doneIn(m) ? x('Continuer', 'تابع') : x('Commencer', 'ابدأ')} ${ic('next', 'flip')}</a></div>${partList(m)}</div>`;
 }
 function signobot() {
   nav('sb'); setTitle('SignoBot'); off(); const P = store.get('stem4all-progress', {}) || {};
