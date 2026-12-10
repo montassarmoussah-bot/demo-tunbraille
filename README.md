@@ -2,7 +2,7 @@
 
 **Branche `hub-web` · la plateforme web du projet STEM4ALL**
 
-UX/UI – msign
+by TunBraille · Project STEM4ALL
 
 Le Hub est une plateforme web, accompagnée d’une application PC qui marche sans internet. Les jeunes y apprennent la robotique, l’électronique et la programmation pas à pas, puis envoient leur programme sur le kit SignoBot. Les éducateurs y suivent leurs classes, et l’équipe du projet y gère les contenus et les kits.
 
@@ -10,11 +10,31 @@ Le Hub est une plateforme web, accompagnée d’une application PC qui marche sa
 
 | Quoi | Lien |
 |---|---|
-| Démo du Hub (Arduino Lab) | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Le Hub : Fondamentaux et SignoBot | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Atelier SignoBot (SignoBoard en 3D) | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
 | Scénario : profils, maquettes UX/UI, cahier des charges, recette | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Documentation PDF | [docs/Hub-STEM4ALL-Documentation.pdf](docs/Hub-STEM4ALL-Documentation.pdf) |
 
-La démo (`index.html`) s’ouvre sur la **SignoBoard** du kit SignoBot : 15 activités, de la LED qui clignote au robot qui évite les obstacles. La carte est en 3D avec ses 15 modules (lettres A à O) et sa barrette de contrôle de 44 broches. Chaque fil va d’une broche Arduino à un code de la barrette, par exemple `D2 → C · R`. La simulation suit le code ligne par ligne : LED, 7 segments, écran OLED, son, capteur de distance, moteurs et servo. Les 3 niveaux sur breadboard restent accessibles avec le bouton « Breadboard · 3 niveaux ».
+Le Hub (`index.html`) a deux parties.
+
+**1. Fondamentaux : 80 activités en 5 modules**, d’après les livrables du projet (L2 pour les quatre premiers, L3 pour le rover).
+
+| Module | Activités | Contenu |
+|---|---|---|
+| Électronique de base | 20 | courant, résistance, LED, condensateur, transistor, 555, portes logiques |
+| Programmer avec Arduino | 15 | entrées, sorties, capteurs, son, moteurs |
+| Objets connectés avec ESP32 | 19 | Wi-Fi, Bluetooth, écran OLED, radar, serrure, suiveur solaire |
+| Laboratoire robotique | 11 | huit cartes, liaisons entre cartes, robot à deux roues |
+| Rover NOQTA | 15 | 6 activités pour construire le rover, 9 missions pour le conduire |
+
+Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câbler, Calculer ou Programmer, Quiz.
+
+- Le circuit est **calculé à partir des fils branchés** : un clic sur un fil le débranche, et le montage réagit.
+- Les programmes Arduino des fiches **s’exécutent pour de vrai** dans la page. Le jeune peut les modifier ; les erreurs sont expliquées en arabe et en français, avec le numéro de ligne.
+- Le **rover NOQTA**, piloté par un Arduino Uno, se monte pièce par pièce, se câble broche par broche, puis roule dans une arène : ses moteurs, son capteur et ses chocs sont simulés, et un fil débranché change vraiment sa conduite.
+- Une page Composants montre chaque pièce en 3D, son rôle et les activités qui l’utilisent.
+
+**2. SignoBot : 15 activités sur la SignoBoard** (`signobot/index.html`), avec ses modules A à O, sa barrette de 44 broches, la programmation par blocs et les 3 niveaux sur breadboard. Les anciens liens (`#sb-3`, `#feu`…) y renvoient.
 
 ## Pour qui
 
@@ -53,7 +73,18 @@ La démo (`index.html`) s’ouvre sur la **SignoBoard** du kit SignoBot : 15 act
 - Synchronisation de la progression au retour du réseau.
 - Pensé pour les PC modestes des clubs : Windows 10, 4 Go de mémoire.
 
-**Prototype de cette branche** : chaque page est un seul fichier HTML, sans étape de compilation. La démo charge Three.js 0.128 (3D) et Blockly 10.4.3 (blocs) depuis un CDN.
+**Prototype de cette branche** : HTML, CSS et JavaScript, sans étape de compilation. Three.js 0.128 (3D) et Blockly 10.4.3 (blocs) sont chargés depuis un CDN.
+
+| Fichier | Rôle |
+|---|---|
+| `assets/data/m1.js` à `m5.js` | les activités : composants, fils, réglages, textes arabes, quiz (`m5.js` contient aussi le français et les programmes du rover) |
+| `assets/data/fiches.js` | textes français et programmes, générés depuis les fiches par `outils/fiches.py` |
+| `assets/js/sim.js` | calcul du circuit et comportement des composants |
+| `assets/js/arduino.js` | interpréteur des programmes Arduino |
+| `assets/js/parts3d.js`, `stage.js` | composants et établi en 3D |
+| `assets/js/rover.js`, `rover3d.js`, `rover-ui.js` | rover : déplacement et capteur, modèle 3D et arène, interface |
+| `assets/js/app.js`, `assets/hub.css` | pages, accessibilité, même design que l’atelier SignoBot |
+| `outils/test.js` | vérifie les 80 activités : `node outils/test.js` |
 
 ## Où en est le projet
 
