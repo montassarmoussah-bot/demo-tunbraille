@@ -80,7 +80,7 @@ L('M2-A10', {
 L('M2-A11', {
   p: { ...DRV, m: ['motor', [3.2, -8.8], { fan: 1 }], t: ['tmp36', [2.8, 5.6], { back: 1, fan: 'm' }] }, w: 'uno.5V t.vcc r | t.out uno.A0 y | t.gnd uno.GND k | uno.D6 r.a y | r.b q.b b | uno.5V m.+ r | m.- q.c o | q.e uno.GND k', cd: { uno: 0 },
   e: { temp: 26 }, c: [env('temp', 10, 60, '°C', ['Chaleur autour du capteur', 'الحرارة حول الحسّاس'])], r: ['V uno.A0 uno.GND', 'I m'], s: [['uno.A0', 'A0']], sv: 1.2, ss: 16,
-  a: { t: 'قياس الحرارة', i: 'منظّم حرارة يشغّل مروحة.', l: ['يعطي TMP36 ‏0,5 V عند 0 °C ثم 10 mV إضافية لكل درجة.', 'التحويل: الجهد = القياس × 5 / 1023، ثم °C = (الجهد − 0,5) × 100.', 'فوق الحدّ تنطلق المروحة عبر ترانزستور (كما في النشاط 10).', 'المروحة تبرّد الحسّاس: تستقرّ الحرارة حول الحدّ (تنظيم).'] },
+  a: { t: 'قياس الحرارة', i: 'منظّم حرارة يشغّل مروحة.', l: ['يعطي TMP36 ‏0,5 V عند 0 °C ثم 10 mV إضافية لكل درجة.', 'التحويل: الجهد = القياس × 5 / 1023، ثم °C = (الجهد − 0,5) × 100.', 'فوق الحدّ تنطلق المروحة عبر ترانزستور (كما في نشاط «التحكّم في محرّك»).', 'المروحة تبرّد الحسّاس: تستقرّ الحرارة حول الحدّ (تنظيم).'] },
   y: [['Monte à 45 °C : le ventilateur démarre, refroidit, s’arrête, repart.', 'ارفع إلى 45 °C: تنطلق المروحة وتبرّد ثم تتوقّف وتنطلق من جديد.'], ['Change LIMITE à 25.', 'غيّر LIMITE إلى 25.']],
   q: [['Le TMP36 donne 0,75 V. Il fait…', 'يعطي TMP36 ‏0,75 V. الحرارة…', ['7,5 °C', '25 °C', '75 °C'], 1], ['Le ventilateur démarre quand…', 'تنطلق المروحة عندما…', [['la température dépasse LIMITE', 'تتجاوز الحرارة LIMITE'], ['on appuie sur un bouton', 'نضغط زراً']], 0]]
 });
@@ -110,5 +110,15 @@ L('M2-A15', {
   y: [['Appuie de plus en plus fort jusqu’à faire sonner la cloche.', 'اضغط أقوى فأقوى حتى يرنّ الجرس.'], ['Baisse REPERE à 600 pour une cloche plus facile.', 'أنقص REPERE إلى 600 ليصبح الجرس أسهل.']],
   q: [['Quand on appuie, la résistance du capteur…', 'عندما نضغط فإن مقاومة الحسّاس…', [['monte', 'ترتفع'], ['baisse', 'تنخفض']], 1], ['Pourquoi ce n’est pas une balance ?', 'لماذا هو ليس ميزاناً؟', [['La réponse n’est pas proportionnelle', 'الاستجابة غير متناسبة'], ['Il est trop petit', 'هو صغير جداً']], 0]]
 });
+/* ordre des activités : quatre parties, chacune finit par quelque chose qui marche.
+   Le code M2-Axx reste celui de la fiche ; le numéro affiché est la place dans le module. */
+HUB.parts = HUB.parts || {};
+HUB.parts.M2 = [
+  { t: ['Premiers programmes', 'البرامج الأولى'], d: ['Allumer une LED, lire un bouton, jouer une note. À la fin, un piano.', 'تشغيل LED وقراءة زر وعزف نغمة. وفي النهاية بيانو.'], a: ['M2-A01', 'M2-A02', 'M2-A03', 'M2-A08', 'M2-A09'] },
+  { t: ['Doser la lumière et la vitesse', 'ضبط الضوء والسرعة'], d: ['Une même idée, le PWM, pour une lampe, une couleur et un moteur.', 'فكرة واحدة، PWM، لمصباح ولون ومحرّك.'], a: ['M2-A04', 'M2-A05', 'M2-A10'] },
+  { t: ['Mesurer et bouger', 'القياس والحركة'], d: ['Deux capteurs, puis deux moteurs qui s’arrêtent où on veut.', 'حسّاسان، ثم محرّكان يتوقّفان حيث نريد.'], a: ['M2-A06', 'M2-A07', 'M2-A12', 'M2-A13'] },
+  { t: ['Projets', 'مشاريع'], d: ['Un capteur et une réaction : un écran, un ventilateur, une cloche.', 'حسّاس وردّة فعل: شاشة ومروحة وجرس.'], a: ['M2-A14', 'M2-A11', 'M2-A15'] }
+];
+{ const o = HUB.parts.M2.flatMap(p => p.a); HUB.order = HUB.order.filter(i => !o.includes(i)).concat(o); }
 if (typeof module !== 'undefined') module.exports = HUB;
 })(typeof window !== 'undefined' ? window : globalThis);

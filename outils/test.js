@@ -94,6 +94,8 @@ Object.assign(T, {
   'M5-A15': l => { l.go(10); t('M5-A15', 'roule', l.W.len > 0.5, l.W.len); }
 });
 const t0 = Date.now();
+/* module Arduino : chaque activité une seule fois, et jamais avant ce dont elle a besoin */
+{ const o = HUB.order.filter(i => i.startsWith('M2')), p = k => o.indexOf('M2-A' + k), need = [['09', '03'], ['09', '08'], ['05', '04'], ['10', '04'], ['06', '04'], ['11', '10'], ['11', '06'], ['13', '03'], ['14', '04'], ['15', '06'], ['15', '08'], ['15', '12']]; t('M2', 'ordre complet', o.length === 15 && new Set(o).size === 15 && HUB.order.indexOf(o[0]) === HUB.order.filter(i => i.startsWith('M1')).length, o); need.forEach(([a, b]) => t('M2', `A${a} après A${b}`, p(a) > p(b), o)); }
 for (const id of HUB.order) {
   try {
     const L = HUB.L[id]; t(id, 'fiche', !!F[id], 0); t(id, 'test écrit', !!T[id], 0);

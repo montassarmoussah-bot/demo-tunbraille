@@ -22,7 +22,7 @@ Le Hub (`index.html`) a deux parties.
 | Module | Activités | Contenu |
 |---|---|---|
 | Électronique de base | 20 | courant, résistance, LED, condensateur, transistor, 555, portes logiques |
-| Programmer avec Arduino | 15 | entrées, sorties, capteurs, son, moteurs |
+| Programmer avec Arduino | 15 | quatre parties : premiers programmes, doser la lumière et la vitesse, mesurer et bouger, projets |
 | Objets connectés avec ESP32 | 19 | Wi-Fi, Bluetooth, écran OLED, radar, serrure, suiveur solaire |
 | Laboratoire robotique | 11 | huit cartes, liaisons entre cartes, robot à deux roues |
 | Rover NOQTA | 15 | 6 activités pour construire le rover, 9 missions pour le conduire |
