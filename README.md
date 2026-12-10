@@ -1,12 +1,12 @@
 # Projet STEM4ALL · Hub numérique et kit SignoBot
 
-UX/UI – msign
+by TunBraille · Project STEM4ALL
 
 Ce dépôt réunit les deux parties du projet. Chacune a sa propre branche, avec ses fichiers et sa description :
 
 | Branche | Projet | Contenu |
 |---|---|---|
-| [`hub-web`](https://github.com/montassarmoussah-bot/demo-tunbraille/tree/hub-web) | **Hub numérique STEM4ALL**, la plateforme web | Démo Arduino Lab, scénario, maquettes UX/UI, cahier des charges, documentation |
+| [`hub-web`](https://github.com/montassarmoussah-bot/demo-tunbraille/tree/hub-web) | **Hub numérique STEM4ALL**, la plateforme web | Le Hub (Fondamentaux et SignoBot), scénario, maquettes UX/UI, cahier des charges, documentation |
 | [`signobot`](https://github.com/montassarmoussah-bot/demo-tunbraille/tree/signobot) | **Kit SignoBot**, la carte SignoBoard | Dessin de la carte, modules, brochage, nomenclature, fabrication, documentation |
 
 La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages).
@@ -15,7 +15,8 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 
 | Page | Lien |
 |---|---|
-| Démo du Hub (Arduino Lab) : la SignoBoard en 3D, 15 activités, et 3 niveaux sur breadboard | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Le Hub : 80 activités Fondamentaux en 3D (électronique, Arduino, ESP32, robotique, rover) et SignoBot | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Atelier SignoBot : la SignoBoard en 3D, 15 activités, et 3 niveaux sur breadboard | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
 | Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
 
@@ -34,7 +35,9 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 ## Organisation des fichiers sur `main`
 
 ```
-index.html               démo du Hub          (vient de hub-web)
+index.html, assets/      le Hub               (vient de hub-web)
+signobot/index.html      atelier SignoBot     (vient de hub-web)
+outils/                  tests et génération  (vient de hub-web)
 scenario/index.html      scénario du Hub      (vient de hub-web)
 signoboard/index.html    carte SignoBoard     (vient de signobot)
 docs/                    documentation PDF
