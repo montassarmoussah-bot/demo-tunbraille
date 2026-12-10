@@ -60,7 +60,7 @@ const T = {
   'M3-A15': l => { l.S.env.use = 100; l.go(6); let on = 0, off = 0, mx = 0, mn = 100; for (let i = 0; i < 3600; i++) { l.tick(1 / 60); l.P.rl.on ? on++ : off++; mx = Math.max(mx, l.P.t.lv); mn = Math.min(mn, l.P.t.lv); } t('M3-A15', 'hystérésis 25-90', on && off && near(mx, 91, 0.06) && near(mn, 24, 0.12), [mn, mx, on, off]); let r; l.request('/', x => { r = x; }); l.go(0.5); t('M3-A15', 'page', r && /Reservoir/.test(r.body), r); },
   'M3-A16': l => { const k = n => { l.P.k.keys[n] = 1; l.go(0.12); l.P.k.keys[n] = 0; l.go(0.12); }; l.go(0.6); [1, 4, 7, 10, 11].forEach(k); l.go(0.4); const a = l.P.s.a; l.go(4); t('M3-A16', '2580# ouvre', a > 80 && l.P.s.a < 5, [a, l.P.s.a]); [0, 11].forEach(k); t('M3-A16', 'mauvais code', l.P.s.a < 5, 0); },
   'M3-A17': l => { l.S.env.sun = 130; l.go(4); const a = l.P.s.a; l.S.env.sun = 50; l.go(4); t('M3-A17', 'suit le soleil', Math.abs(a - 130) < 12 && Math.abs(l.P.s.a - 50) < 12, [a, l.P.s.a]); },
-  'M3-A18': l => { l.go(14); t('M3-A18', 'plus proche 45 cm', /Plus proche : 4[45] cm a (4|5|6)\d deg/.test(l.o.out) && l.P.o.src, l.o.out); },
+  'M3-A18': l => { l.go(20); t('M3-A18', 'plus proche 45 cm', /Plus proche : 4[45] cm a (4|5|6)\d deg/.test(l.o.out) && l.P.o.src, l.o.out); },
   'M3-A19': l => { l.go(3); t('M3-A19', 'origine', /Origine/.test(l.o.out) && near(l.P.ax.mm, 10, 0.1), [l.P.ax.mm, l.o.out]); l.P.k.keys[1] = 1; l.go(0.1); l.P.k.keys[1] = 0; l.go(5); t('M3-A19', 'bac 2', l.P.ax.balls[1] === 1 && near(l.P.ax.mm, 10, 0.1), [l.P.ax.balls, l.P.ax.mm]); },
   'M4-A01': l => { l.go(0.2); t('M4-A01', 'allumée', l.P.l.on > 0.5, l.P.l.on); },
   'M4-A02': l => { l.go(0.1); l.P.s.down = 1; l.go(0.1); t('M4-A02', 'suit', l.P.l.on > 0.5 && /appuye/.test(l.o.out), l.o.out); },
@@ -93,10 +93,10 @@ Object.assign(T, {
   'M5-A14': win('M5-A14', 60),
   'M5-A15': l => { l.go(10); t('M5-A15', 'roule', l.W.len > 0.5, l.W.len); }
 });
-const t0 = Date.now();
+const t0 = Date.now(), K = require(d('js/blocs.js'));
 /* module Arduino : chaque activité une seule fois, et jamais avant ce dont elle a besoin */
 { const o = HUB.order.filter(i => i.startsWith('M2')), p = k => o.indexOf('M2-A' + k), need = [['09', '03'], ['09', '08'], ['05', '04'], ['10', '04'], ['06', '04'], ['11', '10'], ['11', '06'], ['13', '03'], ['14', '04'], ['15', '06'], ['15', '08'], ['15', '12']]; t('M2', 'ordre complet', o.length === 15 && new Set(o).size === 15 && HUB.order.indexOf(o[0]) === HUB.order.filter(i => i.startsWith('M1')).length, o); need.forEach(([a, b]) => t('M2', `A${a} après A${b}`, p(a) > p(b), o)); }
-for (const id of HUB.order) {
+const check = id => {
   try {
     const L = HUB.L[id]; t(id, 'fiche', !!F[id], 0); t(id, 'test écrit', !!T[id], 0);
     (L.q || []).forEach((q, k) => t(id, 'quiz ' + k, q[3] < q[2].length && q[0] && q[1], q)); t(id, 'arabe', L.a && L.a.t && L.a.i && L.a.l.length > 2, 0);
@@ -104,6 +104,33 @@ for (const id of HUB.order) {
     if (L.m) t(id, 'calculs', L.m(l.S, l.v).every(x => x[0] && x[1] !== undefined && !/NaN|undefined/.test(x.join())), L.m(l.S, l.v));
     T[id](l);
   } catch (e) { ko++; console.log('ERREUR', id, e.message, (e.stack || '').split('\n')[1]); }
-}
+};
+HUB.order.forEach(check); const ok1 = ok; let ok2 = 0;
+/* blocs : chaque programme devient des blocs, redevient du code, et doit passer les mêmes vérifications */
+let np = 0; for (const id of HUB.order) { if (!F[id].c.some(c => !c.py)) continue; const keep = F[id].c, fl = HUB.L[id].flow; F[id] = Object.assign({}, F[id], { c: keep.map(c => { if (c.py) return c; np++; const a = K.toCode(K.toBlocks(c.c)).code; t(id, 'aller-retour stable', K.toCode(K.toBlocks(a)).code === a, a); return Object.assign({}, c, { c: a }); }) }); HUB.L[id].flow = null; check(id); HUB.L[id].flow = fl; F[id] = Object.assign({}, F[id], { c: keep }); }
+ok2 = ok;
+/* atelier libre : chaque composant se branche tout seul et répond à ses blocs */
+const LB = require(d('js/libre.js')), N = v => ({ shadow: { type: 'l_num', fields: { V: String(v) } } }), PN = v => ({ shadow: { type: 'l_pin', fields: { V: v } } }), Q = (type, fields, inputs) => ({ type, fields, inputs }), ch = a => { for (let i = a.length - 2; i >= 0; i--) a[i].next = { block: a[i + 1] }; return { block: a[0] }; };
+const free = (cs, f) => { const pr = { n: 'Essai', p: [] }; cs.forEach(c => { if (!LB.add(pr.p, c)) throw new Error('pas de broche pour ' + c); }); const b = pr.p.map(q => q.b), st = { blocks: { blocks: [Q('p_loop', null, { DO: ch(f(...b)) })] } }, code = K.toCode(st).code; HUB.L['P-t'] = LB.build(pr, HUB); F['P-t'] = { t: 'Essai', c: [{ c: code }] }; t('atelier', cs + ' stable', K.toCode(K.toBlocks(code)).code === code, code); const l = lab('P-t'); if (l.error) t('atelier', cs + ' programme', false, [l.error, code]); return l; };
+const wait = Q('t_wait', null, { T: N(50) }), say = v => Q('m_println', null, { V: { block: v } }), W8 = () => JSON.parse(JSON.stringify(wait));
+try {
+  let l = free(['led'], a => [Q('io_dw', null, { P: PN(a[0]), V: { shadow: Q('l_lvl', { V: 'HIGH' }) } }), W8()]).go(0.4); t('atelier', 'LED', l.P.c0.on > 0.5, l.P.c0.on);
+  l = free(['led', 'btn'], (a, b) => [Q('c_ife', null, { C: { block: Q('io_dr', null, { P: PN(b[0]) }) }, DO: ch([Q('io_dw', null, { P: PN(a[0]), V: { shadow: Q('l_lvl', { V: 'HIGH' }) } })]), EL: ch([Q('io_dw', null, { P: PN(a[0]), V: { shadow: Q('l_lvl', { V: 'LOW' }) } })]) }), W8()]).go(0.4); const off = l.P.c0.on; l.P.c1.down = 1; l.go(0.4); t('atelier', 'bouton → LED', off < 0.1 && l.P.c0.on > 0.5, [off, l.P.c0.on]);
+  l = free(['rgb'], a => [Q('io_aw', null, { P: PN(a[0]), V: N(255) }), Q('io_aw', null, { P: PN(a[2]), V: N(255) }), W8()]).go(0.4); t('atelier', 'RVB violet', l.P.c0.rgb[0] > 0.5 && l.P.c0.rgb[1] < 0.1 && l.P.c0.rgb[2] > 0.5, l.P.c0.rgb);
+  l = free(['buz'], a => [Q('s_tone2', null, { P: PN(a[0]), F: { shadow: Q('s_note', { V: '440' }) } }), W8()]).go(0.4); t('atelier', 'buzzer la', l.P.c0.f === 440, l.P.c0.f);
+  l = free(['srv'], a => [Q('sv_to', { P: a[0] }, { A: N(120) }), W8()]).go(1.2); t('atelier', 'servo 120°', near(l.P.c0.a, 120, 0.03), l.P.c0.a);
+  l = free(['mot'], a => [Q('io_aw', null, { P: PN(a[1]), V: N(255) }), W8()]).go(1.5); t('atelier', 'moteur en arrière', l.P.c0m.w < -0.5, l.P.c0m.w);
+  l = free(['son'], a => [say(Q('x_dist', { A: a[0], B: a[1] })), W8()]).go(1); t('atelier', 'distance 40 cm', /(39|40)\n/.test(l.o.out), l.o.out);
+  l = free(['dht'], a => [say(Q('x_temp', { P: a[0] })), W8()]).go(1); t('atelier', 'DHT 22 °C', /22\.00/.test(l.o.out), l.o.out);
+  for (const [c, re] of [['pot', /51\d/], ['ldr', /\d{3}/], ['sol', /\d{3}/]]) { l = free([c], a => [say(Q('io_ar', null, { P: PN(a[0]) })), W8()]).go(0.6); t('atelier', c, re.test(l.o.out), l.o.out); }
+  l = free(['ecr'], () => [Q('e_show', { L: '2' }, { V: { shadow: Q('l_str', { V: 'Salam' }) } }), W8()]).go(1); const px = l.P.c0.src ? [...l.P.c0.src.buf] : []; t('atelier', 'écran, ligne 2', px.slice(0, 128 * 16).every(v => !v) && px.slice(128 * 16, 128 * 32).some(v => v), px.length);
+  l = free(['led', 'rgb', 'btn', 'buz', 'srv', 'son', 'dht', 'pot', 'ldr', 'sol', 'ecr'], a => [Q('io_dw', null, { P: PN(a[0]), V: { shadow: Q('l_lvl', { V: 'HIGH' }) } }), W8()]).go(0.5); const bs = Object.values(LB.build({ n: '', p: [] }, HUB)); t('atelier', 'onze composants ensemble', l.P.c0.on > 0.4 && bs.length > 5, l.P.c0.on);
+  const u = []; ['led', 'rgb', 'btn', 'buz', 'srv', 'son', 'dht', 'pot', 'ldr', 'sol', 'ecr'].forEach(c => LB.add(u, c)); const all = u.flatMap(q => q.b); t('atelier', 'une broche par signal', new Set(all).size === all.length, all);
+  const cl = LB.clean({ n: 'x'.repeat(99), p: [{ c: 'led', b: ['9'] }, { c: 'led', b: ['99'] }, { c: 'zzz', b: [] }, null] }); t('atelier', 'projet reçu vérifié', cl.p.length === 1 && cl.n.length === 60, cl);
+  for (const m of ['M2-A02', 'M5-A15']) { HUB.L['P-t'] = LB.build({ n: 'Copie', p: [], m }, HUB); F['P-t'] = { c: [{ c: K.VIERGE }] }; const z = lab('P-t').go(0.5); t('atelier', 'montage de ' + m, !z.error && !z.win, z.error); }
+} catch (e) { ko++; console.log('ERREUR atelier', e.message, (e.stack || '').split('\n')[1]); }
+/* départ « à compléter » : il se compile, et sa boucle ne contient pas la correction */
+for (const id of HUB.order) F[id].c.forEach((c, k) => { if (c.py) return; const s = K.skeleton(c.c, ['À toi']), q = K.toCode(K.toBlocks(s)).code, l = lab(id, undefined, F[id].c.map((x, i) => i === k ? s : x.c)); t(id, 'à compléter', !l.error && /void loop\(\) \{\s*\/\/ À toi\s*\}/.test(q), [l.error, s.slice(-120)]); });
+console.log(`${ok1} vérifications avec le code d’origine, ${ok2 - ok1} avec le code refait par les blocs (${np} programmes), ${ok - ok2} pour l’atelier libre et les départs`);
 console.log(`${HUB.order.length} leçons · ${ok} vérifications réussies · ${ko} échecs · ${Date.now() - t0} ms`);
 process.exit(ko ? 1 : 0);

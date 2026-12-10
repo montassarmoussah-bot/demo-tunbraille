@@ -132,7 +132,7 @@ function compile(src, lib) {
       if (eat('~')) return mk('int', [unary()], x => ~x);
       if (eat('&') || eat('*')) return unary();
       if (is('++') || is('--')) { const d = t.v === '++' ? 1 : -1; p++; const x = unary(); if (!x.set) err(t.line, '++ et -- s’utilisent sur une variable.', '++ و -- تُستعمل مع متغيّر.'); return x.set(mk(x.t, [x], v => v + d), v => v); }
-      if (is('(') && T[p + 1].k === 'id' && isType(T[p + 1].v)) {       // conversion (int)x
+      if (is('(') && T[p + 1].k === 'id' && isType(T[p + 1].v) && T[p + 2].v !== '(') {       // conversion (int)x
         p++; let ty = 'int'; while (pk().k === 'id') { if (!['const', 'unsigned'].includes(pk().v)) ty = pk().v; p++; } const ptr = eat('*'); need(')'); const x = unary(); return ptr ? mk('any', [x], v => Array.isArray(v) ? v : [v]) : cast(x, norm(ty));
       }
     }
@@ -324,7 +324,7 @@ function library(m, S, log) {                           // m : carte, S : circui
     setTextColor: V0(() => {}), setTextSize: V0((o, s) => { o.sz = s; }), setCursor: V0((o, x, y) => { o.cx = x; o.cy = y; }), setRotation: V0(() => {}),
     print: V0((o, v, ...r) => { const ts = r.pop(); text(o, fmt(v, ts[0], r[0])); }), println: V0((o, v, ...r) => { const ts = r.pop(); text(o, fmt(v, ts[0], r[0]) + '\n'); }), printf: V0((o, f, ...r) => { r.pop(); text(o, printf(f, r)); }),
     drawPixel: V0((o, x, y) => px(o, x, y)), drawLine: V0((o, a, b, c, d) => line(o, a, b, c, d, 1)),
-    drawRect: V0((o, x, y, w, h) => { line(o, x, y, x + w - 1, y); line(o, x, y + h - 1, x + w - 1, y + h - 1); line(o, x, y, x, y + h - 1); line(o, x + w - 1, y, x + w - 1, y + h - 1); }), fillRect: V0((o, x, y, w, h) => fill(o, x, y, w, h, 1)),
+    drawRect: V0((o, x, y, w, h) => { line(o, x, y, x + w - 1, y); line(o, x, y + h - 1, x + w - 1, y + h - 1); line(o, x, y, x, y + h - 1); line(o, x + w - 1, y, x + w - 1, y + h - 1); }), fillRect: V0((o, x, y, w, h, c) => fill(o, x, y, w, h, c === 0 ? 0 : 1)),
     drawCircle: V0((o, x, y, r) => { for (let a = 0; a < 360; a += 2) px(o, Math.round(x + r * Math.cos(a / 57.3)), Math.round(y + r * Math.sin(a / 57.3))); }),
     fillCircle: V0((o, x, y, r) => { x = Math.trunc(x); y = Math.trunc(y); for (let j = -r; j <= r; j++) for (let i = -r; i <= r; i++) if (i * i + j * j <= r * r + r) px(o, x + i, y + j); })
   };
@@ -392,7 +392,7 @@ function library(m, S, log) {                           // m : carte, S : circui
     esp_now_init: F('int', () => { m.now_on = true; return 0; }), esp_now_register_recv_cb: F('int', f => { m.recv = f; return 0; }), esp_now_add_peer: F('int', () => 0),
     esp_now_send: F('int', (to, data) => { m.sent = S.t; for (const id in S.parts) { const q = S.parts[id]; if (q !== m && q.m.mcu && q.recv) (q.cbs = q.cbs || []).push([0, (Array.isArray(data) ? data : [data]).slice()]); } return 0; })
   };
-  const konst = Object.assign({ HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, PI: Math.PI, LED_BUILTIN: B.led, SSD1306_WHITE: 1, SH110X_WHITE: 1, WHITE: 1, SSD1306_SWITCHCAPVCC: 2, WL_CONNECTED: 3, WIFI_STA: 1, WIFI_AP: 2, NEO_GRB: 82, NEO_KHZ800: 0, SERIAL_8N1: 28, DHT11: 11, DHT22: 22, WiFi: {}, Wire: {} }, serial);
+  const konst = Object.assign({ HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, PI: Math.PI, LED_BUILTIN: B.led, SSD1306_WHITE: 1, SH110X_WHITE: 1, WHITE: 1, SSD1306_BLACK: 0, SH110X_BLACK: 0, BLACK: 0, SSD1306_SWITCHCAPVCC: 2, WL_CONNECTED: 3, WIFI_STA: 1, WIFI_AP: 2, NEO_GRB: 82, NEO_KHZ800: 0, SERIAL_8N1: 28, DHT11: 11, DHT22: 22, WiFi: {}, Wire: {} }, serial);
   if (B.A0) for (let i = 0; i < 16; i++) konst['A' + i] = B.A0 + i;
   if (B === HS.BOARDS.nodemcu) Object.assign(konst, { D0: 16, D1: 5, D2: 4, D3: 0, D4: 2, D5: 14, D6: 12, D7: 13, D8: 15, A0: 17 });
   if (B === HS.BOARDS.bluepill) ['A', 'B', 'C'].forEach(l => { for (let i = 0; i < 16; i++) konst['P' + l + i] = ' ABC'.indexOf(l) * 100 + i; });
