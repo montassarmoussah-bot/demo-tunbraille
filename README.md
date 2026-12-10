@@ -15,7 +15,7 @@ Le Hub est une plateforme web, accompagnée d’une application PC qui marche sa
 | Scénario : profils, maquettes UX/UI, cahier des charges, recette | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Documentation PDF | [docs/Hub-STEM4ALL-Documentation.pdf](docs/Hub-STEM4ALL-Documentation.pdf) |
 
-Le Hub (`index.html`) a deux parties.
+Le Hub (`index.html`) a trois parties, et un espace pour l’éducateur.
 
 **1. Fondamentaux : 80 activités en 5 modules**, d’après les livrables du projet (L2 pour les quatre premiers, L3 pour le rover).
 
@@ -30,11 +30,20 @@ Le Hub (`index.html`) a deux parties.
 Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câbler, Calculer ou Programmer, Quiz.
 
 - Le circuit est **calculé à partir des fils branchés** : un clic sur un fil le débranche, et le montage réagit.
-- Les programmes Arduino des fiches **s’exécutent pour de vrai** dans la page. Le jeune peut les modifier ; les erreurs sont expliquées en arabe et en français, avec le numéro de ligne.
+- L’atelier montre d’abord le résultat attendu, puis le jeune écrit **son propre programme**, qui s’exécute pour de vrai dans la page. Les erreurs sont expliquées en arabe et en français.
+- Il programme **avec des blocs, en code Arduino, ou avec les deux côte à côte**. Les blocs deviennent du code, et le code redevient des blocs. Toucher un bloc suffit pour l’ajouter.
+- Trois départs : **vierge**, **à compléter** (tout est prêt sauf la boucle) ou **code prêt**. La correction s’ouvre à côté, en blocs ou en code.
+- Le programme s’enregistre dans le navigateur, se télécharge en `.ino` pour l’IDE Arduino et se partage par un lien.
 - Le **rover NOQTA**, piloté par un Arduino Uno, se monte pièce par pièce, se câble broche par broche, puis roule dans une arène : ses moteurs, son capteur et ses chocs sont simulés, et un fil débranché change vraiment sa conduite.
 - Une page Composants montre chaque pièce en 3D, son rôle et les activités qui l’utilisent.
 
 **2. SignoBot : 15 activités sur la SignoBoard** (`signobot/index.html`), avec ses modules A à O, sa barrette de 44 broches, la programmation par blocs et les 3 niveaux sur breadboard. Les anciens liens (`#sb-3`, `#feu`…) y renvoient.
+
+**3. Atelier libre** (`#atelier`) : le jeune invente ses projets. Il choisit parmi 12 composants, qui se câblent tout seuls sur l’Arduino Uno, ou reprend le montage d’une activité, puis il programme et teste.
+
+**Espace éducateur** (`#educateur`) : l’éducateur choisit le départ des activités, les vues permises (blocs, code ou les deux) et l’ouverture de la correction : visible, après un essai, ou fermée. Une correction fermée s’ouvre avec un code à 4 chiffres, différent pour chaque activité. Un lien donne ces réglages à toute la classe.
+
+> Le prototype n’a ni comptes ni serveur : ces réglages restent dans le navigateur ou voyagent dans le lien. Ils organisent la classe, mais ne protègent pas les corrections contre un jeune qui fouille dans les fichiers du site. Les comptes et le suivi à distance sont décrits dans le scénario.
 
 ## Pour qui
 
@@ -81,10 +90,13 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 | `assets/data/fiches.js` | textes français et programmes, générés depuis les fiches par `outils/fiches.py` |
 | `assets/js/sim.js` | calcul du circuit et comportement des composants |
 | `assets/js/arduino.js` | interpréteur des programmes Arduino |
+| `assets/js/blocs.js`, `blocs-ui.js` | catalogue des blocs, blocs → code et code → blocs ; éditeur Blockly |
+| `assets/js/prog.js` | onglet Programmer (départs, correction, partage) et espace éducateur |
+| `assets/js/libre.js` | atelier libre : projets, composants et câblage automatique |
 | `assets/js/parts3d.js`, `stage.js` | composants et établi en 3D |
 | `assets/js/rover.js`, `rover3d.js`, `rover-ui.js` | rover : déplacement et capteur, modèle 3D et arène, interface |
 | `assets/js/app.js`, `assets/hub.css` | pages, accessibilité, même design que l’atelier SignoBot |
-| `outils/test.js` | vérifie les 80 activités : `node outils/test.js` |
+| `outils/test.js` | vérifie les 80 activités, les refait avec le code sorti des blocs, et teste l’atelier libre : `node outils/test.js` |
 
 ## Où en est le projet
 
@@ -94,7 +106,9 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 ## Contenu de cette branche
 
 ```
-index.html                         démo du Hub (Arduino Lab)
+index.html, assets/                le Hub : Fondamentaux, atelier libre, espace éducateur
+signobot/index.html                atelier SignoBot
+outils/                            tests et génération des fiches
 scenario/index.html                scénario, maquettes UX/UI et cahier des charges
 docs/Hub-STEM4ALL-Documentation.pdf
 ```
