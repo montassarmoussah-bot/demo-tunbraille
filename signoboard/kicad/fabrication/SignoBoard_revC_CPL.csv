@@ -1,0 +1,107 @@
+Ref,Val,Package,PosX,PosY,Rot,Side
+"BZ1","Buzzer passif 12 mm","Buzzer_12x9.5RM7.6",114.700000,-127.500000,0.000000,top
+"C1","100 µF 10 V","CP_Radial_D6.3mm_P2.50mm",152.250000,-48.000000,0.000000,top
+"C2","100 nF","C_Disc_D5.0mm_W2.5mm_P5.00mm",166.500000,-129.500000,90.000000,top
+"C3","100 nF","C_Disc_D5.0mm_W2.5mm_P5.00mm",166.500000,-132.500000,-90.000000,top
+"C4","100 µF 25 V","CP_Radial_D8.0mm_P3.50mm",186.750000,-141.000000,0.000000,top
+"C5","100 µF 25 V","CP_Radial_D8.0mm_P3.50mm",197.250000,-98.500000,0.000000,top
+"C6","220 µF 10 V","CP_Radial_D8.0mm_P3.50mm",207.250000,-98.500000,0.000000,top
+"D1","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",127.920000,-48.000000,0.000000,top
+"D2","P6KE6.8CA","D_DO-15_P10.16mm_Horizontal",127.920000,-53.500000,0.000000,top
+"D3","LED verte ON","LED_D3.0mm",157.730000,-54.000000,0.000000,top
+"D4","LED 5 mm rouge","LED_D5.0mm",16.730000,-31.000000,0.000000,top
+"D5","LED 5 mm rouge","LED_D5.0mm",40.230000,-31.000000,0.000000,top
+"D6","LED 5 mm bleue","LED_D5.0mm",51.230000,-31.000000,0.000000,top
+"D7","LED 5 mm rouge","LED_D5.0mm",76.730000,-24.500000,0.000000,top
+"D8","LED 5 mm jaune","LED_D5.0mm",76.730000,-31.000000,0.000000,top
+"D9","LED 5 mm verte","LED_D5.0mm",76.730000,-37.500000,0.000000,top
+"D10","LED RGB cathode commune","LED_D5.0mm-4_RGB_Staggered_Pins",104.523500,-30.238000,0.000000,top
+"D11","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",120.190000,-117.500000,0.000000,top
+"D12","1N4148","D_DO-35_SOD27_P7.62mm_Horizontal",127.190000,-130.000000,0.000000,top
+"D13","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",143.600000,-120.080000,90.000000,top
+"D14","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",147.400000,-120.080000,90.000000,top
+"D15","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",151.200000,-120.080000,90.000000,top
+"D16","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",155.000000,-120.080000,90.000000,top
+"D17","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",158.799999,-120.080000,90.000000,top
+"D18","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",162.600000,-120.080000,90.000000,top
+"D19","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",166.399999,-120.080000,90.000000,top
+"D20","1N5819","D_DO-41_SOD81_P10.16mm_Horizontal",170.200000,-120.080000,90.000000,top
+"D21","LED verte VM","LED_D3.0mm",165.230000,-141.500000,0.000000,top
+"D22","1N5822","D_DO-201AD_P15.24mm_Horizontal",190.880000,-111.500000,0.000000,top
+"D23","1N5822","D_DO-201AD_P15.24mm_Horizontal",190.880000,-118.500000,0.000000,top
+"F1","MF-RHT050 (0,5 A)","Fuse_Bourns_MF-RHT050",143.450000,-47.400000,0.000000,top
+"F2","MF-RHT200 (2 A)","Fuse_Bourns_MF-RHT200",206.950000,-123.900000,0.000000,top
+"J1","HC-SR04 (VCC TRIG ECHO GND)","PinSocket_1x04_P2.54mm_Vertical",142.190000,-35.000000,90.000000,top
+"J2","HC-05 (EN VCC GND TXD RXD STATE)","PinSocket_1x06_P2.54mm_Vertical",177.200000,-24.000000,0.000000,top
+"J3","OLED 0,96" (GND VCC SCL SDA)","PinSocket_1x04_P2.54mm_Vertical",59.690000,-61.600000,90.000000,top
+"J4","Joystick (GND +5V VRx VRy SW)","PinSocket_1x05_P2.54mm_Vertical",174.000000,-68.000000,0.000000,top
+"J6","DHT11 (VCC DATA GND)","PinSocket_1x03_P2.54mm_Vertical",90.460000,-140.500000,90.000000,top
+"J7","Moteur M1","TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",172.500000,-127.500000,0.000000,top
+"J8","Moteur M2","TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",172.500000,-139.000000,0.000000,top
+"J9","Servo 1 (S + −)","PinHeader_1x03_P2.54mm_Vertical",190.960000,-127.000000,90.000000,top
+"J10","Servo 2 (S + −)","PinHeader_1x03_P2.54mm_Vertical",190.960000,-135.000000,90.000000,top
+"J11","Prise DC 5,5 × 2,1 mm 7–12 V","BarrelJack_Horizontal",206.000000,-140.566666,180.000000,top
+"JA","Barrette A","PinSocket_1x01_P2.54mm_Vertical",98.000000,-63.800000,90.000000,top
+"JB","Barrette B","PinSocket_1x02_P2.54mm_Vertical",105.670000,-63.800000,90.000000,top
+"JC","Barrette C","PinSocket_1x03_P2.54mm_Vertical",115.879999,-63.800000,90.000000,top
+"JD","Barrette D","PinSocket_1x03_P2.54mm_Vertical",128.630000,-63.800000,90.000000,top
+"JE","Barrette E","PinSocket_1x02_P2.54mm_Vertical",128.629999,-88.200000,90.000000,top
+"JF","Barrette F","PinSocket_1x02_P2.54mm_Vertical",108.210000,-100.399999,90.000000,top
+"JG","Barrette G","PinSocket_1x08_P2.54mm_Vertical",118.420000,-100.399999,90.000000,top
+"JH","Barrette H","PinSocket_1x02_P2.54mm_Vertical",98.000000,-100.399999,90.000000,top
+"JI","Barrette I","PinSocket_1x03_P2.54mm_Vertical",115.879999,-88.200000,90.000000,top
+"JJ","Barrette J","PinSocket_1x02_P2.54mm_Vertical",98.000000,-88.200000,90.000000,top
+"JK","Barrette K","PinSocket_1x01_P2.54mm_Vertical",108.210000,-88.200000,90.000000,top
+"JL","Barrette L","PinSocket_1x06_P2.54mm_Vertical",118.420000,-76.000000,90.000000,top
+"JM","Barrette M","PinSocket_1x01_P2.54mm_Vertical",138.840000,-88.200000,90.000000,top
+"JN","Barrette N","PinSocket_1x02_P2.54mm_Vertical",98.000000,-76.000000,90.000000,top
+"JO","Barrette O","PinSocket_1x02_P2.54mm_Vertical",108.210000,-76.000000,90.000000,top
+"JP1","NIVEAU 5 V / 3,3 V","PinHeader_1x03_P2.54mm_Vertical",159.200000,-97.860000,0.000000,top
+"JP2","Servos : barrette / prise","PinHeader_1x03_P2.54mm_Vertical",202.000000,-126.960000,0.000000,top
+"J_ALIM","Barrette ALIM","PinSocket_1x04_P2.54mm_Vertical",143.870000,-100.399999,90.000000,top
+"L1","33 µH 3 A","L_Radial_D12.0mm_P5.00mm_Fastron_11P",183.500000,-98.500000,0.000000,top
+"M1","Vibreur pièce 10 mm","PinHeader_1x02_P2.54mm_Vertical",133.000000,-123.230000,0.000000,top
+"Q1","BS250","TO-92_Inline",208.730000,-55.000000,0.000000,top
+"Q2","BC337","TO-92_Inline",113.530000,-116.500000,0.000000,top
+"Q3","BC337","TO-92_Inline",134.230000,-118.500000,0.000000,top
+"R1","1 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",143.190000,-53.500000,0.000000,top
+"R2","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",14.190000,-17.000000,0.000000,top
+"R3","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",43.190000,-14.000000,0.000000,top
+"R4","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",43.190000,-19.000000,0.000000,top
+"R5","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",75.190000,-10.500000,0.000000,top
+"R6","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",75.190000,-14.500000,0.000000,top
+"R7","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",75.190000,-18.500000,0.000000,top
+"R8","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",103.190000,-10.500000,0.000000,top
+"R9","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",103.190000,-14.500000,0.000000,top
+"R10","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",103.190000,-18.500000,0.000000,top
+"R11","1 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",129.190000,-15.000000,0.000000,top
+"R12","2,2 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",129.190000,-20.000000,0.000000,top
+"R13","1 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",186.190000,-40.000000,0.000000,top
+"R14","2,2 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",199.190000,-40.000000,0.000000,top
+"R15","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",9.500000,-103.810000,90.000000,top
+"R16","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",13.500000,-103.810000,90.000000,top
+"R17","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",17.500000,-103.810000,90.000000,top
+"R18","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",21.500000,-103.810000,90.000000,top
+"R19","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",25.500000,-103.810000,90.000000,top
+"R20","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",29.500000,-103.810000,90.000000,top
+"R21","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",33.500000,-103.810000,90.000000,top
+"R22","220 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",37.500000,-103.810000,90.000000,top
+"R23","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",196.190000,-52.000000,0.000000,top
+"R24","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",196.190000,-57.000000,0.000000,top
+"R25","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",11.190000,-142.000000,0.000000,top
+"R26","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",28.190000,-142.000000,0.000000,top
+"R27","GL5528","R_LDR_5.1x4.3mm_P3.4mm_Vertical",60.300000,-131.000000,0.000000,top
+"R28","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",58.190000,-140.000000,0.000000,top
+"R29","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",89.190000,-117.000000,0.000000,top
+"R30","100 Ω","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",138.000000,-139.310000,90.000000,top
+"R31","1 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",120.190000,-113.000000,0.000000,top
+"R32","1 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",130.190000,-113.000000,0.000000,top
+"R33","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",174.190000,-110.500000,0.000000,top
+"R34","10 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",174.190000,-113.800000,0.000000,top
+"R35","2,2 kΩ","R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal",174.190000,-117.100000,0.000000,top
+"SW1","Bouton rond B1 12 mm","SW_PUSH-12mm",8.750000,-128.500000,0.000000,top
+"SW2","Bouton carré B2 12 mm","SW_PUSH-12mm",25.750000,-128.500000,0.000000,top
+"SW3","VOL fort / doux / muet","SW_Slide_SP3T_Straight_CK_OS103012MU1QP1",122.916666,-141.000000,0.000000,top
+"U1","LTS-6980HR (cathode commune)","7SegmentLED_LTS6760_LTS6780",20.920000,-87.620000,90.000000,top
+"U2","L298N + dissipateur","TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical",144.610000,-140.370666,0.000000,top
+"U3","LM2596T-5.0","TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical",168.600000,-101.480000,0.000000,top

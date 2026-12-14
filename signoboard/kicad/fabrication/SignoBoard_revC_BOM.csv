@@ -1,0 +1,64 @@
+﻿Comment,Designator,Footprint,Quantity
+Barrette A,JA,PinSocket_1x01_P2.54mm_Vertical,1
+Barrette B,JB,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette C,JC,PinSocket_1x03_P2.54mm_Vertical,1
+Barrette D,JD,PinSocket_1x03_P2.54mm_Vertical,1
+Barrette N,JN,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette O,JO,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette L,JL,PinSocket_1x06_P2.54mm_Vertical,1
+Barrette J,JJ,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette K,JK,PinSocket_1x01_P2.54mm_Vertical,1
+Barrette I,JI,PinSocket_1x03_P2.54mm_Vertical,1
+Barrette E,JE,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette M,JM,PinSocket_1x01_P2.54mm_Vertical,1
+Barrette H,JH,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette F,JF,PinSocket_1x02_P2.54mm_Vertical,1
+Barrette G,JG,PinSocket_1x08_P2.54mm_Vertical,1
+Barrette ALIM,J_ALIM,PinSocket_1x04_P2.54mm_Vertical,1
+1N5819,"D1,D13,D14,D15,D16,D17,D18,D19,D20",D_DO-41_SOD81_P10.16mm_Horizontal,9
+"MF-RHT050 (0,5 A)",F1,Fuse_Bourns_MF-RHT050,1
+P6KE6.8CA,D2,D_DO-15_P10.16mm_Horizontal,1
+100 µF 10 V,C1,CP_Radial_D6.3mm_P2.50mm,1
+1 kΩ,"R1,R11,R13,R31,R32",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,5
+LED verte ON,D3,LED_D3.0mm,1
+"NIVEAU 5 V / 3,3 V",JP1,PinHeader_1x03_P2.54mm_Vertical,1
+220 Ω,"R2,R3,R4,R5,R6,R7,R8,R9,R10,R15,R16,R17,R18,R19,R20,R21,R22",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,17
+LED 5 mm rouge,"D4,D5,D7",LED_D5.0mm,3
+LED 5 mm bleue,D6,LED_D5.0mm,1
+LED 5 mm jaune,D8,LED_D5.0mm,1
+LED 5 mm verte,D9,LED_D5.0mm,1
+LED RGB cathode commune,D10,LED_D5.0mm-4_RGB_Staggered_Pins,1
+HC-SR04 (VCC TRIG ECHO GND),J1,PinSocket_1x04_P2.54mm_Vertical,1
+"2,2 kΩ","R12,R14,R35",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,3
+HC-05 (EN VCC GND TXD RXD STATE),J2,PinSocket_1x06_P2.54mm_Vertical,1
+LTS-6980HR (cathode commune),U1,7SegmentLED_LTS6760_LTS6780,1
+"OLED 0,96"" (GND VCC SCL SDA)",J3,PinSocket_1x04_P2.54mm_Vertical,1
+Joystick (GND +5V VRx VRy SW),J4,PinSocket_1x05_P2.54mm_Vertical,1
+10 kΩ,"R23,R24,R25,R26,R28,R29,R33,R34",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,8
+BS250,Q1,TO-92_Inline,1
+Bouton rond B1 12 mm,SW1,SW_PUSH-12mm,1
+Bouton carré B2 12 mm,SW2,SW_PUSH-12mm,1
+"Jack 3,5 mm contacteur",J5,Jack_3.5mm_CUI_SJ1-3523N_Horizontal,1
+GL5528,R27,R_LDR_5.1x4.3mm_P3.4mm_Vertical,1
+DHT11 (VCC DATA GND),J6,PinSocket_1x03_P2.54mm_Vertical,1
+Buzzer passif 12 mm,BZ1,Buzzer_12x9.5RM7.6,1
+VOL fort / doux / muet,SW3,SW_Slide_SP3T_Straight_CK_OS103012MU1QP1,1
+100 Ω,R30,R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,1
+BC337,"Q2,Q3",TO-92_Inline,2
+1N4148,"D11,D12",D_DO-35_SOD27_P7.62mm_Horizontal,2
+Vibreur pièce 10 mm,M1,PinHeader_1x02_P2.54mm_Vertical,1
+L298N + dissipateur,U2,TO-220-15_P2.54x5.08mm_StaggerOdd_Lead4.58mm_Vertical,1
+Moteur M1,J7,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",1
+Moteur M2,J8,"TerminalBlock_Phoenix_MKDS-1,5-2_1x02_P5.00mm_Horizontal",1
+100 nF,"C2,C3",C_Disc_D5.0mm_W2.5mm_P5.00mm,2
+100 µF 25 V,"C4,C5",CP_Radial_D8.0mm_P3.50mm,2
+LED verte VM,D21,LED_D3.0mm,1
+Servo 1 (S + −),J9,PinHeader_1x03_P2.54mm_Vertical,1
+Servo 2 (S + −),J10,PinHeader_1x03_P2.54mm_Vertical,1
+Servos : barrette / prise,JP2,PinHeader_1x03_P2.54mm_Vertical,1
+"Prise DC 5,5 × 2,1 mm 7–12 V",J11,BarrelJack_Horizontal,1
+MF-RHT200 (2 A),F2,Fuse_Bourns_MF-RHT200,1
+1N5822,"D22,D23",D_DO-201AD_P15.24mm_Horizontal,2
+LM2596T-5.0,U3,TO-220-5_P3.4x3.7mm_StaggerOdd_Lead3.8mm_Vertical,1
+33 µH 3 A,L1,L_Radial_D12.0mm_P5.00mm_Fastron_11P,1
+220 µF 10 V,C6,CP_Radial_D8.0mm_P3.50mm,1
