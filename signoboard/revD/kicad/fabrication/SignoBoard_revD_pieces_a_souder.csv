@@ -1,0 +1,47 @@
+﻿Quantité,Pièce,Repères,Empreinte KiCad
+1,Barrette A,JA,PinSocket_1x01_P2.54mm_Vertical
+1,Barrette B,JB,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette C,JC,PinSocket_1x03_P2.54mm_Vertical
+1,Barrette D,JD,PinSocket_1x03_P2.54mm_Vertical
+1,Barrette N,JN,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette O,JO,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette L,JL,PinSocket_1x06_P2.54mm_Vertical
+1,Barrette H,JH,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette J,JJ,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette K,JK,PinSocket_1x01_P2.54mm_Vertical
+1,Barrette I,JI,PinSocket_1x03_P2.54mm_Vertical
+1,Barrette E,JE,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette M,JM,PinSocket_1x01_P2.54mm_Vertical
+1,Barrette F,JF,PinSocket_1x02_P2.54mm_Vertical
+1,Barrette G,JG,PinSocket_1x08_P2.54mm_Vertical
+1,Barrette ALIM,J_ALIM,PinSocket_1x04_P2.54mm_Vertical
+1,"Prise alimentation détrompée (5V, vide, GND)",J12,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical
+1,LED 3 mm verte ON,D3,LED_D3.0mm
+1,"NIVEAU 5 V / 3,3 V",JP1,PinHeader_1x03_P2.54mm_Vertical
+1,LED 3 mm rouge défaut,D27,LED_D3.0mm
+1,Buzzer ACTIF 12 mm 3–5 V,BZ2,Buzzer_12x9.5RM7.6
+3,LED 5 mm rouge,"D4, D5, D7",LED_D5.0mm
+1,LED 5 mm bleue,D6,LED_D5.0mm
+1,LED 5 mm jaune,D8,LED_D5.0mm
+1,LED 5 mm verte,D9,LED_D5.0mm
+1,LED RGB cathode commune,D10,LED_D5.0mm-4_RGB_Staggered_Pins
+1,HC-SR04 (VCC TRIG ECHO GND),J1,PinSocket_1x04_P2.54mm_Vertical
+1,HC-05 (EN VCC GND TXD RXD STATE),J2,PinSocket_1x06_P2.54mm_Vertical
+1,LTS-6980HR (cathode commune),U1,7SegmentLED_LTS6760_LTS6780
+1,"OLED 0,96"" (GND VCC SCL SDA)",J3,PinSocket_1x04_P2.54mm_Vertical
+1,Joystick (GND +5V VRx VRy SW),J4,PinSocket_1x05_P2.54mm_Vertical
+1,Bouton rond B1 12 mm,SW1,SW_PUSH-12mm
+1,Bouton carré B2 12 mm,SW2,SW_PUSH-12mm
+1,"Jack 3,5 mm contacteur",J5,Jack_3.5mm_CUI_SJ1-3523N_Horizontal
+1,GL5528,R27,R_LDR_5.1x4.3mm_P3.4mm_Vertical
+1,DHT11 (VCC DATA GND),J6,PinSocket_1x03_P2.54mm_Vertical
+1,Buzzer passif 12 mm,BZ1,Buzzer_12x9.5RM7.6
+1,Vibreur pièce 10 mm,M1,PinHeader_1x02_P2.54mm_Vertical
+1,VOL fort / doux / muet,SW3,SW_Slide_SP3T_Straight_CK_OS103012MU1QP1
+1,Moteur M1 (JST XH),J7,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+1,Moteur M2 (JST XH),J8,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+1,LED 3 mm verte VM,D21,LED_D3.0mm
+1,Servo 1 (S + −),J9,PinHeader_1x03_P2.54mm_Vertical
+1,Servo 2 (S + −),J10,PinHeader_1x03_P2.54mm_Vertical
+1,Servos : barrette / prise,JP2,PinHeader_1x03_P2.54mm_Vertical
+1,"Prise DC 5,5 × 2,1 mm 7–12 V",J11,BarrelJack_Horizontal

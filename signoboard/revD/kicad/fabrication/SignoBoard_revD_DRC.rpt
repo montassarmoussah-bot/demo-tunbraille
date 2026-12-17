@@ -1,0 +1,101 @@
+** Drc report for signoboard_revD.kicad_pcb **
+** Created on 2026-12-15T23:57:25 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 21 DRC violations **
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(4.0000 mm, 122.5000 mm): Segment on Edge.Cuts
+    @(18.0000 mm, 124.0333 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(4.0000 mm, 122.5000 mm): Segment on Edge.Cuts
+    @(19.0000 mm, 121.0333 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(4.0000 mm, 122.5000 mm): Segment on Edge.Cuts
+    @(23.0000 mm, 124.0333 mm): Segment of J5 on F.Silkscreen
+[silk_edge_clearance]: Silkscreen clipped by board edge
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(4.0000 mm, 122.5000 mm): Segment on Edge.Cuts
+    @(24.0000 mm, 122.2333 mm): Segment of J5 on F.Silkscreen
+[lib_footprint_mismatch]: L’empreinte 'Jack_3.5mm_CUI_SJ1-3523N_Horizontal' ne correspond pas à la copie en librairie 'Connector_Audio'
+    Local override; warning
+    @(21.0000 mm, 117.7333 mm): Footprint J5
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(15.0000 mm, 121.0333 mm): Segment of J5 on F.Silkscreen
+    @(6.0000 mm, 115.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(27.0000 mm, 110.0333 mm): Segment of J5 on F.Silkscreen
+    @(6.0000 mm, 115.5000 mm): Segment on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(78.3765 mm, 20.4992 mm): Segment of D10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(126.0000 mm, 83.5000 mm): Arc on F.Silkscreen
+    @(121.9400 mm, 84.0600 mm): Rectangle of J12 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(127.5000 mm, 36.5000 mm): Segment on F.Silkscreen
+    @(121.9400 mm, 84.0600 mm): Rectangle of J12 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(165.5000 mm, 89.0000 mm): Segment on F.Silkscreen
+    @(161.0000 mm, 104.4667 mm): Segment of J11 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(165.5000 mm, 89.0000 mm): Segment on F.Silkscreen
+    @(169.8000 mm, 113.6667 mm): Segment of J11 on F.Silkscreen
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(78.5235 mm, 19.4380 mm): PTH pad 1 [N_D_R] of D10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(80.3015 mm, 20.9620 mm): PTH pad 2 [GND] of D10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(81.8255 mm, 19.4380 mm): PTH pad 3 [N_D_V] of D10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
+    @(83.3495 mm, 20.9620 mm): PTH pad 4 [N_D_B] of D10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+    @(83.3495 mm, 20.9620 mm): PTH pad 4 [N_D_B] of D10
+
+** Found 0 unconnected pads **
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
