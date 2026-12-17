@@ -104,6 +104,7 @@ python outils/finish.py       # plans de masse, vias thermiques, contrôle DRC
 python outils/export.py       # fichiers de fabrication
 cd ../boitier
 python boitier.py             # STL et contrôle des collisions
+python rendu_reel.py          # images réalistes, avec les modules enfichés
 ```
 
 `apercu.py` refait les images, avec un Python normal (numpy et Pillow). Toutes les positions sont dans `kicad/outils/definition.py` : la carte et le boîtier se déduisent de ce fichier.
