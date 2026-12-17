@@ -156,9 +156,9 @@ def main():
     ext = lambda d=0.0: rrect(-CLEAR - WALL + d, -CLEAR - WALL + d, W + 2 * (CLEAR + WALL - d), H + 2 * (CLEAR + WALL - d), RAYON + CLEAR + WALL - d)
     inner = rrect(-CLEAR, -CLEAR, W + 2 * CLEAR, H + 2 * CLEAR, RAYON + CLEAR)
     box = lambda ref: board.FindFootprintByReference(ref).GetCourtyard(P.F_CrtYd).BBox()
-    jd, ja = box('J11'), box('J5')                                                         # prise 7–12 V (bord droit), jack contacteur (bord du bas)
+    jd = box('J11')                                                                        # prise 7–12 V (bord droit)
     prise = rect(W - 14, tomm(jd.GetTop()) - 0.5, W + 9, tomm(jd.GetBottom()) + 0.5)
-    jack = rect(tomm(ja.GetLeft()) - 0.5, H - 14, tomm(ja.GetRight()) + 0.5, H + 9)
+    jack = P.SHAPE_POLY_SET()                                                              # plus de prise sur le bord du bas
 
     # --- base : fond avec ouïes sous le L298P et le régulateur, 4 entretoises, mur jusqu'au dessus de la carte
     pilots = union(*[circle(x, y, PILOT_D / 2) for x, y in HOLES]); feet = union(*[circle(x, y, 5.2) for x, y in [(13, 13), (W - 13, 13), (13, H - 13), (W - 13, H - 13)]])

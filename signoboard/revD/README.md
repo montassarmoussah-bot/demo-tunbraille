@@ -16,7 +16,7 @@ La rév. D garde les 15 modules A à O, la barrette de 44 broches et les 15 acti
 | 5 V des servos | LM2596 et grosse bobine (3 A) | AP63205 (2 A) et petite bobine, dessous |
 | Protection du 5 V | diode (perd environ 0,4 V) | inversion, tension trop haute et court-circuit, avec LED rouge et bip |
 | 3,3 V des capteurs | pris sur l'Arduino | fabriqué sur la carte : la broche 3V3 de la barrette ne sert plus |
-| Alimentation | fils un par un | une prise à 3 broches qui n'entre que dans un sens, ou la barrette |
+| Alimentation | fils un par un | deux broches + (5V) et − (GND) bien séparées, ou la barrette ; protégée contre l'inversion |
 | Moteurs M1 et M2 | borniers à vis | borniers à vis, pas de 5,08 mm (KF301-2P) |
 | Boîtier fermé | 17,6 mm, plaque à 49 trous, 4 manchons | 12,7 mm, cadre à fenêtres, 4 vis |
 
@@ -42,8 +42,7 @@ Les dessins sont originaux (`kicad/outils/pictos.py`). Il faut les tester avec d
 
 | Prise | Où | À quoi elle sert |
 |---|---|---|
-| Jack 3,5 mm « contacteur » | zone J, bord du bas | pour brancher un contacteur adapté : un gros bouton, une pédale ou un bouton au souffle, pour les personnes qui ne peuvent pas appuyer sur un petit bouton. Il agit comme le bouton B1. |
-| Prise à 3 broches, à droite du « + » | barrette | l'alimentation 5 V qui vient de l'Arduino ou de l'ESP32, par un câble qui n'entre que dans un sens. Elle fait la même chose que les broches 5V et GND de la barrette. Ce n'est pas une prise pour pile : une pile de 9 V déclenche l'alarme. |
+| Deux broches « + 5V » et « − GND » | barrette, à droite | l'alimentation 5 V de l'Arduino ou de l'ESP32, avec deux fils Dupont ordinaires. Elles sont écartées de 5 mm et marquées d'un grand + et d'un grand −. Elles font la même chose que les broches 5V et GND de la barrette. Ce n'est pas une entrée pour pile : une pile de 9 V déclenche l'alarme. |
 | Prise 7–12 V | zone O, bord droit | l'adaptateur secteur, pour les moteurs et les servos |
 | Borniers à vis M1 et M2 | zone L | les deux fils de chaque moteur, serrés au tournevis |
 
@@ -87,7 +86,7 @@ Les pièces du dessus se soudent à la main. Elles sont dans `SignoBoard_revD_pi
 - Les protections, dans l'ordre donné à la fin de `securite/SCENARIOS.md`.
 - Le courant des servos : 2 A au total par la prise 7–12 V. Par la barrette, la carte coupe vers 0,75 A (entre 0,55 et 0,95 A) : un petit servo au plus.
 - L'afficheur 7 segments est un modèle de 0,56″, comme en rév. C.
-- La prise jack, la prise 7–12 V et la place des modules enfichés (OLED, HC-05, joystick, HC-SR04) avec les pièces réellement achetées.
+- La prise 7–12 V et la place des modules enfichés (OLED, HC-05, joystick, HC-SR04) avec les pièces réellement achetées.
 - La lecture du braille, avec un lecteur ou un transcripteur.
 
 La page `signoboard/index.html` et la carte 3D du Hub montrent encore la rév. C.

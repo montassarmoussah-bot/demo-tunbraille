@@ -12,9 +12,9 @@ G = 1.27
 snap = lambda v: round(round(v / G) * G, 4)
 uid = lambda *k: str(uuid.uuid5(uuid.NAMESPACE_URL, 'signoboard:' + ':'.join(map(str, k))))
 FONT = '(effects (font (size 1.27 1.27)))'
-BLOCKS = [('alim', 'Alimentation : barrette 5 V protégée, prise détrompée, 3,3 V, cavalier NIVEAU'), ('alarme', 'Alarme : LED rouge et bip (inversion, plus de 5,9 V, court-circuit)'), ('A', 'A · LED'), ('B', 'B · Gyrophare'), ('C', 'C · Feu tricolore'),
+BLOCKS = [('alim', 'Alimentation : barrette 5 V protégée, broches + et −, 3,3 V, cavalier NIVEAU'), ('alarme', 'Alarme : LED rouge et bip (inversion, plus de 5,9 V, court-circuit)'), ('A', 'A · LED'), ('B', 'B · Gyrophare'), ('C', 'C · Feu tricolore'),
           ('D', 'D · LED RGB'), ('E', 'E · Distance HC-SR04 (ECHO ramené à 3,4 V)'), ('F', 'F · Bluetooth HC-05 (RX ramené à 3,4 V)'), ('G', 'G · Afficheur 7 segments'),
-          ('H', 'H · Écran OLED I2C'), ('I', 'I · Joystick (appui inversé : HIGH quand on appuie)'), ('J', 'J · Boutons et prise pour contacteur adapté'), ('K', 'K · Lumière'),
+          ('H', 'H · Écran OLED I2C'), ('I', 'I · Joystick (appui inversé : HIGH quand on appuie)'), ('J', 'J · Boutons'), ('K', 'K · Lumière'),
           ('M', 'M · Température DHT11'), ('N', 'N · Son et vibration, sélecteur VOL'), ('L', 'L · Moteurs CC L298P (dessous)'), ('O', 'O · Servos, prise 7–12 V, régulateur 5 V 2 A'),
           ('barrette', 'Barrette de contrôle : 44 broches femelles 2,54 mm'), ('meca', 'Fixation')]
 

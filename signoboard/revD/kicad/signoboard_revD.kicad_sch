@@ -1,6 +1,6 @@
 (kicad_sch (version 20250610) (generator "eeschema") (generator_version "10.0") (uuid "518f7dfc-6a83-580a-a220-e1d5add58683") (paper "A1") (title_block (title "SignoBoard · carte de modules du kit SignoBot") (date "2026-12-14") (rev "D") (company "by TunBraille · Project STEM4ALL") (comment 1 "Sans microcontrôleur : à relier à une Arduino Uno, Nano, Mega ou ESP32 par la barrette") (comment 2 "Généré par outils/gen_sch.py depuis outils/definition.py"))
 	(lib_symbols
-		(symbol "Connector_Generic:Conn_01x03"
+		(symbol "Connector_Generic:Conn_01x01"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -11,7 +11,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "J"
-				(at 0 5.08 0)
+				(at 0 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -20,8 +20,8 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x03"
-				(at 0 -5.08 0)
+			(property "Value" "Conn_01x01"
+				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -52,7 +52,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -85,27 +85,16 @@
 					)
 				)
 			)
-			(symbol "Conn_01x03_1_1"
+			(symbol "Conn_01x01_1_1"
 				(rectangle
-					(start -1.27 3.81)
-					(end 1.27 -3.81)
+					(start -1.27 1.27)
+					(end 1.27 -1.27)
 					(stroke
 						(width 0.254)
 						(type default)
 					)
 					(fill
 						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 2.667)
-					(end 0 2.413)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
 					)
 				)
 				(rectangle
@@ -119,19 +108,8 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
 				(pin passive line
-					(at -5.08 2.54 0)
+					(at -5.08 0 0)
 					(length 3.81)
 					(name "Pin_1"
 						(effects
@@ -141,42 +119,6 @@
 						)
 					)
 					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at -5.08 -2.54 0)
-					(length 3.81)
-					(name "Pin_3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5528,182 +5470,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Audio:AudioJack2"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 8.89 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "AudioJack2"
-				(at 0 6.35 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Audio Jack, 2 Poles (Mono / TS)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "audio jack receptacle mono phone headphone TS connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Jack*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "AudioJack2_0_1"
-				(rectangle
-					(start -3.81 0)
-					(end -2.54 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(rectangle
-					(start -2.54 3.81)
-					(end 2.54 -2.54)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0)
-						(xy 0.635 -0.635)
-						(xy 1.27 0)
-						(xy 2.54 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 2.54 2.54)
-						(xy -0.635 2.54)
-						(xy -0.635 0)
-						(xy -1.27 -0.635)
-						(xy -1.905 0)
-					)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "AudioJack2_1_1"
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "S"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 0 180)
-					(length 2.54)
-					(name ""
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "T"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Device:R_Photo"
 			(pin_numbers
 				(hide yes)
@@ -5915,6 +5681,193 @@
 						)
 					)
 					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -8390,135 +8343,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x01"
-			(pin_names
-				(offset 1.016)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "J"
-				(at 0 2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "Conn_01x01"
-				(at 0 -2.54 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "Generic connector, single row, 01x01, script generated (kicad-library-utils/schlib/autogen/connector/)"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "connector"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Conn_01x01_1_1"
-				(rectangle
-					(start -1.27 1.27)
-					(end 1.27 -1.27)
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin passive line
-					(at -5.08 0 0)
-					(length 3.81)
-					(name "Pin_1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Connector_Generic:Conn_01x02"
 			(pin_names
 				(offset 1.016)
@@ -9229,71 +9053,71 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Alimentation : barrette 5 V protégée, prise détrompée, 3,3 V, cavalier NIVEAU" (exclude_from_sim no) (at 20.32 30.48 0) (effects (font (size 2.54 2.54) bold) (justify left bottom)) (uuid "99ea4cb2-9e0c-5acc-8ad7-704db7621f95"))
-	(symbol (lib_id "Connector_Generic:Conn_01x03") (at 46.99 52.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e6b46c79-d74a-5eef-ac5d-ad6feb0cc689") (property "Reference" "J12" (at 46.99 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "Prise alimentation détrompée (5V, vide, GND)" (at 46.99 57.15 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical" (at 46.99 52.07 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 46.99 52.07 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 46.99 52.07 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fb7b32b8-f136-581a-9214-62c7a4991375")) (pin "2" (uuid "6db4ea34-f9ef-55bb-8637-56fd2056b527")) (pin "3" (uuid "b68da119-5fa9-5ddf-a191-805d5e2eadcf")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J12") (unit 1)))))
+	(text "Alimentation : barrette 5 V protégée, broches + et −, 3,3 V, cavalier NIVEAU" (exclude_from_sim no) (at 20.32 30.48 0) (effects (font (size 2.54 2.54) bold) (justify left bottom)) (uuid "99ea4cb2-9e0c-5acc-8ad7-704db7621f95"))
+	(symbol (lib_id "Connector_Generic:Conn_01x01") (at 46.99 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e6b46c79-d74a-5eef-ac5d-ad6feb0cc689") (property "Reference" "J12" (at 46.99 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "Alimentation + (5V)" (at 46.99 52.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x01_P2.54mm_Vertical" (at 46.99 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 46.99 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 46.99 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fb7b32b8-f136-581a-9214-62c7a4991375")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J12") (unit 1)))))
 	(wire (pts (xy 41.91 49.53) (xy 39.37 49.53)) (stroke (width 0) (type default)) (uuid "66ed89cd-14a9-5012-bc7a-26592cba28bc"))
 	(global_label "ALIM_5V" (shape passive) (at 39.37 49.53 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3811398b-c240-5051-b22b-95996e38d118"))
-	(no_connect (at 41.91 52.07) (uuid "117a1d72-dc7d-5d45-a387-27cf8bdd6c4b"))
-	(wire (pts (xy 41.91 54.61) (xy 39.37 54.61)) (stroke (width 0) (type default)) (uuid "ba762928-778d-5509-8b68-ad6ba3640b08"))
-	(global_label "GND" (shape passive) (at 39.37 54.61 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0e4055e8-b82d-510c-804c-660cd38bd10c"))
-	(symbol (lib_id "Transistor_FET:AO3401A") (at 73.66 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "096bcfc9-823c-5981-a057-1b19789de718") (property "Reference" "Q4" (at 73.66 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 73.66 62.23 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 73.66 54.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 73.66 54.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 73.66 54.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "24e24973-497e-5214-bc8a-24abaea1eac5")) (pin "2" (uuid "7e6a8bdd-518f-5797-8025-09cd7e45721b")) (pin "3" (uuid "14a92976-983a-57be-a75d-2bd7ecef3902")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "Q4") (unit 1)))))
-	(wire (pts (xy 68.58 54.61) (xy 66.04 54.61)) (stroke (width 0) (type default)) (uuid "d9c1189d-f71c-5de8-a92a-9e5f18d84bc1"))
-	(global_label "N_GQ4" (shape passive) (at 66.04 54.61 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "14a8354a-3ba6-594d-89cd-6ba667e159cc"))
-	(wire (pts (xy 76.2 59.69) (xy 76.2 62.23)) (stroke (width 0) (type default)) (uuid "e767d3c9-2184-5ed6-b6b6-2eb81f1e498c"))
-	(global_label "5V_D" (shape passive) (at 76.2 62.23 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "502921dc-3ab9-5d2f-abc7-7f898789189f"))
-	(wire (pts (xy 76.2 49.53) (xy 76.2 46.99)) (stroke (width 0) (type default)) (uuid "1f18f784-4ec9-5247-9395-da998b6c4882"))
-	(global_label "ALIM_5V" (shape passive) (at 76.2 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cc6ab76a-0a66-5f2f-81af-3baa2ca52590"))
-	(symbol (lib_id "Device:R") (at 101.6 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d2fbbc05-28ef-5cc0-9a0a-e0c26bd0aa14") (property "Reference" "R36" (at 101.6 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "10 kΩ" (at 101.6 59.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 101.6 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 101.6 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 101.6 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2dd5776a-4b56-57b5-a370-552757018e43")) (pin "2" (uuid "2ac67116-5867-5ded-be99-c0b5991c6a60")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R36") (unit 1)))))
-	(wire (pts (xy 101.6 49.53) (xy 101.6 46.99)) (stroke (width 0) (type default)) (uuid "2eab2d04-fe5f-5e97-b07a-e894b10c1091"))
-	(global_label "N_GQ4" (shape passive) (at 101.6 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8c8b7aed-286a-54a3-8fe9-b8df95390d01"))
-	(wire (pts (xy 101.6 57.15) (xy 101.6 59.69)) (stroke (width 0) (type default)) (uuid "07f0e9ab-35e6-5517-87bf-8cc2dc88238d"))
-	(global_label "GND" (shape passive) (at 101.6 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d1a949ef-f311-59ca-be89-addbd06879db"))
-	(symbol (lib_id "Device:D_Zener") (at 130.81 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7ae7360-b482-5b90-85bf-6f7151e09d98") (property "Reference" "D24" (at 130.81 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "BZT52C5V1" (at 130.81 52.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SOD-123" (at 130.81 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 130.81 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 130.81 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "38a52892-42ac-53dc-ad1b-a67572740355")) (pin "2" (uuid "d0880143-85f5-55a4-b0a1-138304d48800")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D24") (unit 1)))))
-	(wire (pts (xy 127.0 49.53) (xy 124.46 49.53)) (stroke (width 0) (type default)) (uuid "82e61a8b-6cce-5ed0-a046-096f19784906"))
-	(global_label "5V_D" (shape passive) (at 124.46 49.53 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e2f00dc9-e9a5-50e7-9cd8-12c7f7ce348a"))
-	(wire (pts (xy 134.62 49.53) (xy 137.16 49.53)) (stroke (width 0) (type default)) (uuid "8ec277f4-eef8-5a65-8ee9-d4d0b70d300d"))
-	(global_label "N_GQ4" (shape passive) (at 137.16 49.53 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "36a1330d-4d53-5d3c-9691-a0f840e50a9f"))
-	(symbol (lib_id "Diode:SMAJ15A") (at 165.1 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f6f1c423-9095-5d26-a97d-6348b7fc19d5") (property "Reference" "D23" (at 165.1 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "SMAJ15A" (at 165.1 52.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SMA" (at 165.1 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 165.1 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 165.1 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dd5d2dad-db9b-5ad4-98e6-5a1a09583dfc")) (pin "2" (uuid "6c629f67-b74a-5af4-81b3-92e7e307fa26")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D23") (unit 1)))))
-	(wire (pts (xy 161.29 49.53) (xy 158.75 49.53)) (stroke (width 0) (type default)) (uuid "c434fe16-678a-5ed2-a8f6-ed1061575532"))
-	(global_label "5V_D" (shape passive) (at 158.75 49.53 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d31a461e-62ba-51c6-9d3c-d8ec3b1cea27"))
-	(wire (pts (xy 168.91 49.53) (xy 171.45 49.53)) (stroke (width 0) (type default)) (uuid "ea11f3ab-9f1d-5f73-8e4a-d568af8ec4ed"))
-	(global_label "GND" (shape passive) (at 171.45 49.53 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "64cb0a65-0630-5673-9ffc-1d905236a3fa"))
-	(symbol (lib_id "Device:C") (at 194.31 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c5b45f20-fad1-5654-96a0-ae3285b95126") (property "Reference" "C9" (at 194.31 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 µF 50 V" (at 194.31 59.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 194.31 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 194.31 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 194.31 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1b619520-c882-53ef-afc7-8310794bf179")) (pin "2" (uuid "32769337-373b-56a1-9701-d0532df070a6")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "C9") (unit 1)))))
-	(wire (pts (xy 194.31 49.53) (xy 194.31 46.99)) (stroke (width 0) (type default)) (uuid "fa191346-ae2c-5d25-8cff-a4fd620bc915"))
-	(global_label "5V_D" (shape passive) (at 194.31 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bd1c23df-44db-5106-895f-50578c07b863"))
-	(wire (pts (xy 194.31 57.15) (xy 194.31 59.69)) (stroke (width 0) (type default)) (uuid "9bcd07da-7a1e-594e-98f0-e6acced1b1b0"))
-	(global_label "GND" (shape passive) (at 194.31 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4d2255b6-a74e-5807-8684-19114aeeb4f9"))
-	(symbol (lib_id "Power_Protection:NCP361SN") (at 52.07 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ded7c2c3-8d65-5884-b1c3-685dbb181f75") (property "Reference" "U4" (at 52.07 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCP361SNT1G" (at 52.07 88.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:TSOP-5_1.65x3.05mm_P0.95mm" (at 52.07 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 52.07 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 52.07 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a689fc59-4593-57f3-b59c-2f21f9b5d28c")) (pin "2" (uuid "85499128-7d54-56f0-b93b-3ed6e4c17402")) (pin "3" (uuid "6100cde0-d988-591c-8cfa-69cb8b5560e6")) (pin "4" (uuid "9dd844db-f7cc-5ef6-8ecf-af84efad4a95")) (pin "5" (uuid "955855bb-dd5a-598c-97cc-da7fa75ce488")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "U4") (unit 1)))))
-	(wire (pts (xy 41.91 76.2) (xy 39.37 76.2)) (stroke (width 0) (type default)) (uuid "9882aa8e-2702-593e-8f91-53efeddb3ffd"))
-	(global_label "5V_D" (shape passive) (at 39.37 76.2 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3cf95020-3dcd-5dbf-be1e-a2b0199790d1"))
-	(wire (pts (xy 52.07 86.36) (xy 52.07 88.9)) (stroke (width 0) (type default)) (uuid "69072487-ac97-5f8a-8357-dddf6dfef587"))
-	(global_label "GND" (shape passive) (at 52.07 88.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "84e9dc77-1ae6-50e8-8eeb-388f2a2e4902"))
-	(wire (pts (xy 41.91 81.28) (xy 39.37 81.28)) (stroke (width 0) (type default)) (uuid "5580f7d9-afc4-5217-a0d9-63547bb0cdcc"))
-	(global_label "GND" (shape passive) (at 39.37 81.28 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6c3ca22f-b335-56a0-ab95-4a9498ead893"))
-	(wire (pts (xy 62.23 81.28) (xy 64.77 81.28)) (stroke (width 0) (type default)) (uuid "420a6d2a-900b-5394-98c3-e27447e91a8a"))
-	(global_label "N_FLAG" (shape passive) (at 64.77 81.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c54ee32d-1146-5407-a709-55c868d8388a"))
-	(wire (pts (xy 62.23 76.2) (xy 64.77 76.2)) (stroke (width 0) (type default)) (uuid "525ada24-3cc4-5f8d-af38-97169101d561"))
-	(global_label "+5V" (shape passive) (at 64.77 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "591ee745-7fd6-5430-9b95-ede7b87b8b04"))
-	(symbol (lib_id "Device:C") (at 88.9 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5a553744-dea9-5a77-ac3f-36a9652c9ff2") (property "Reference" "C1" (at 88.9 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "22 µF 10 V" (at 88.9 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 88.9 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 88.9 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 88.9 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3db1537f-ce8d-5365-b131-ae4c077729be")) (pin "2" (uuid "59fbb8cf-6b85-54ae-89ce-c31ec569cfe5")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "C1") (unit 1)))))
-	(wire (pts (xy 88.9 76.2) (xy 88.9 73.66)) (stroke (width 0) (type default)) (uuid "a7b6f7d6-4789-5e69-9035-f937196e7af1"))
-	(global_label "+5V" (shape passive) (at 88.9 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9a9157e7-4eb9-52e0-8b07-fa4b09b75247"))
-	(wire (pts (xy 88.9 83.82) (xy 88.9 86.36)) (stroke (width 0) (type default)) (uuid "10cb9e4a-8c7b-5b8b-8b91-fcef528fc59f"))
-	(global_label "GND" (shape passive) (at 88.9 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "32704d3d-c371-5ce2-b68b-4bef2c57d648"))
-	(symbol (lib_id "Diode:SMAJ5.0CA") (at 118.11 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20a8fe25-be19-54ad-a890-a821ec6f1182") (property "Reference" "D2" (at 118.11 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "SMAJ5.0CA" (at 118.11 78.74 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SMA" (at 118.11 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 118.11 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 118.11 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a3fb4682-e73a-5d49-8b22-2d304f040537")) (pin "2" (uuid "369c1309-e514-5dc7-83a4-f4408069226b")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D2") (unit 1)))))
-	(wire (pts (xy 114.3 76.2) (xy 111.76 76.2)) (stroke (width 0) (type default)) (uuid "3afb709b-ed73-571e-aed4-95a6159ff611"))
-	(global_label "+5V" (shape passive) (at 111.76 76.2 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b45eafc-d87b-5c9e-a79e-e2357a9cc3d9"))
-	(wire (pts (xy 121.92 76.2) (xy 124.46 76.2)) (stroke (width 0) (type default)) (uuid "c70fa88c-3f6f-5a1f-9fff-3844d62e9512"))
-	(global_label "GND" (shape passive) (at 124.46 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "04cbe7a4-cd3c-504f-8f2a-d37546876d4b"))
-	(symbol (lib_id "Device:Polyfuse") (at 147.32 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c7b92e39-bd05-5bb0-a188-0d871533f3ef") (property "Reference" "F1" (at 147.32 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "PTC 1812 0,5 A" (at 147.32 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Fuse:Fuse_1812_4532Metric" (at 147.32 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 147.32 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 147.32 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "49620e9b-b27d-59a4-b4d1-47a0ed100c0e")) (pin "2" (uuid "a8a17fb9-41bd-5613-91bc-ddd3ed0bf4b6")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "F1") (unit 1)))))
-	(wire (pts (xy 147.32 76.2) (xy 147.32 73.66)) (stroke (width 0) (type default)) (uuid "bd5de782-707f-5cd0-9438-03155bdc7d9d"))
-	(global_label "GND2" (shape passive) (at 147.32 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c7f35644-246e-5a2e-9af5-86a33b794046"))
-	(wire (pts (xy 147.32 83.82) (xy 147.32 86.36)) (stroke (width 0) (type default)) (uuid "1aeabc07-f1e6-511a-8327-12b33584ec9c"))
-	(global_label "GND" (shape passive) (at 147.32 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fcda7eec-81fd-58ae-b280-30d823d1ea5f"))
-	(symbol (lib_id "Device:R") (at 173.99 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "566577b2-b69a-5bdd-ac18-b8fbed0233f9") (property "Reference" "R1" (at 173.99 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 kΩ" (at 173.99 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 173.99 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 173.99 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 173.99 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fa1e562e-ed29-57f0-95b3-38a5efd0e222")) (pin "2" (uuid "939db9e1-0ae1-5546-a19e-4f045e7a8a30")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R1") (unit 1)))))
-	(wire (pts (xy 173.99 76.2) (xy 173.99 73.66)) (stroke (width 0) (type default)) (uuid "1c3f3391-8d0a-545d-95ab-5c2800cf9376"))
-	(global_label "+5V" (shape passive) (at 173.99 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "607d92b2-c0b7-51ac-bb2d-0eac86402a45"))
-	(wire (pts (xy 173.99 83.82) (xy 173.99 86.36)) (stroke (width 0) (type default)) (uuid "571d0635-8ea6-56aa-aab9-a276cfc29481"))
-	(global_label "N_ON" (shape passive) (at 173.99 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d92e2b14-b9c3-5483-9776-129dcff524fa"))
+	(symbol (lib_id "Connector_Generic:Conn_01x01") (at 73.66 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ac04d1aa-9d55-53ce-9c31-92334c3ad545") (property "Reference" "J13" (at 73.66 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "Alimentation − (GND)" (at 73.66 52.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x01_P2.54mm_Vertical" (at 73.66 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 73.66 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 73.66 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f085eb52-369a-5aac-bf76-9f5b7986c4e0")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J13") (unit 1)))))
+	(wire (pts (xy 68.58 49.53) (xy 66.04 49.53)) (stroke (width 0) (type default)) (uuid "a6b2c2ef-29be-5980-8ac5-2e2a0a110612"))
+	(global_label "GND" (shape passive) (at 66.04 49.53 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "b5650ca8-f00c-59cc-b373-ec6e6d9e18c9"))
+	(symbol (lib_id "Transistor_FET:AO3401A") (at 99.06 54.61 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "096bcfc9-823c-5981-a057-1b19789de718") (property "Reference" "Q4" (at 99.06 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "AO3401A" (at 99.06 62.23 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 99.06 54.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 99.06 54.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 99.06 54.61 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "24e24973-497e-5214-bc8a-24abaea1eac5")) (pin "2" (uuid "7e6a8bdd-518f-5797-8025-09cd7e45721b")) (pin "3" (uuid "14a92976-983a-57be-a75d-2bd7ecef3902")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "Q4") (unit 1)))))
+	(wire (pts (xy 93.98 54.61) (xy 91.44 54.61)) (stroke (width 0) (type default)) (uuid "d9c1189d-f71c-5de8-a92a-9e5f18d84bc1"))
+	(global_label "N_GQ4" (shape passive) (at 91.44 54.61 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "14a8354a-3ba6-594d-89cd-6ba667e159cc"))
+	(wire (pts (xy 101.6 59.69) (xy 101.6 62.23)) (stroke (width 0) (type default)) (uuid "e767d3c9-2184-5ed6-b6b6-2eb81f1e498c"))
+	(global_label "5V_D" (shape passive) (at 101.6 62.23 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "502921dc-3ab9-5d2f-abc7-7f898789189f"))
+	(wire (pts (xy 101.6 49.53) (xy 101.6 46.99)) (stroke (width 0) (type default)) (uuid "1f18f784-4ec9-5247-9395-da998b6c4882"))
+	(global_label "ALIM_5V" (shape passive) (at 101.6 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "cc6ab76a-0a66-5f2f-81af-3baa2ca52590"))
+	(symbol (lib_id "Device:R") (at 127.0 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d2fbbc05-28ef-5cc0-9a0a-e0c26bd0aa14") (property "Reference" "R36" (at 127.0 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "10 kΩ" (at 127.0 59.69 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 127.0 53.34 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "2dd5776a-4b56-57b5-a370-552757018e43")) (pin "2" (uuid "2ac67116-5867-5ded-be99-c0b5991c6a60")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R36") (unit 1)))))
+	(wire (pts (xy 127.0 49.53) (xy 127.0 46.99)) (stroke (width 0) (type default)) (uuid "2eab2d04-fe5f-5e97-b07a-e894b10c1091"))
+	(global_label "N_GQ4" (shape passive) (at 127.0 46.99 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "8c8b7aed-286a-54a3-8fe9-b8df95390d01"))
+	(wire (pts (xy 127.0 57.15) (xy 127.0 59.69)) (stroke (width 0) (type default)) (uuid "07f0e9ab-35e6-5517-87bf-8cc2dc88238d"))
+	(global_label "GND" (shape passive) (at 127.0 59.69 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d1a949ef-f311-59ca-be89-addbd06879db"))
+	(symbol (lib_id "Device:D_Zener") (at 157.48 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e7ae7360-b482-5b90-85bf-6f7151e09d98") (property "Reference" "D24" (at 157.48 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "BZT52C5V1" (at 157.48 52.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SOD-123" (at 157.48 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 157.48 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 157.48 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "38a52892-42ac-53dc-ad1b-a67572740355")) (pin "2" (uuid "d0880143-85f5-55a4-b0a1-138304d48800")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D24") (unit 1)))))
+	(wire (pts (xy 153.67 49.53) (xy 151.13 49.53)) (stroke (width 0) (type default)) (uuid "82e61a8b-6cce-5ed0-a046-096f19784906"))
+	(global_label "5V_D" (shape passive) (at 151.13 49.53 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e2f00dc9-e9a5-50e7-9cd8-12c7f7ce348a"))
+	(wire (pts (xy 161.29 49.53) (xy 163.83 49.53)) (stroke (width 0) (type default)) (uuid "8ec277f4-eef8-5a65-8ee9-d4d0b70d300d"))
+	(global_label "N_GQ4" (shape passive) (at 163.83 49.53 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "36a1330d-4d53-5d3c-9691-a0f840e50a9f"))
+	(symbol (lib_id "Diode:SMAJ15A") (at 190.5 49.53 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f6f1c423-9095-5d26-a97d-6348b7fc19d5") (property "Reference" "D23" (at 190.5 46.99 0) (effects (font (size 1.27 1.27)))) (property "Value" "SMAJ15A" (at 190.5 52.07 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SMA" (at 190.5 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 190.5 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 190.5 49.53 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "dd5d2dad-db9b-5ad4-98e6-5a1a09583dfc")) (pin "2" (uuid "6c629f67-b74a-5af4-81b3-92e7e307fa26")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D23") (unit 1)))))
+	(wire (pts (xy 186.69 49.53) (xy 184.15 49.53)) (stroke (width 0) (type default)) (uuid "c434fe16-678a-5ed2-a8f6-ed1061575532"))
+	(global_label "5V_D" (shape passive) (at 184.15 49.53 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d31a461e-62ba-51c6-9d3c-d8ec3b1cea27"))
+	(wire (pts (xy 194.31 49.53) (xy 196.85 49.53)) (stroke (width 0) (type default)) (uuid "ea11f3ab-9f1d-5f73-8e4a-d568af8ec4ed"))
+	(global_label "GND" (shape passive) (at 196.85 49.53 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "64cb0a65-0630-5673-9ffc-1d905236a3fa"))
+	(symbol (lib_id "Device:C") (at 41.91 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c5b45f20-fad1-5654-96a0-ae3285b95126") (property "Reference" "C9" (at 41.91 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 µF 50 V" (at 41.91 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_0805_2012Metric" (at 41.91 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 41.91 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 41.91 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "1b619520-c882-53ef-afc7-8310794bf179")) (pin "2" (uuid "32769337-373b-56a1-9701-d0532df070a6")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "C9") (unit 1)))))
+	(wire (pts (xy 41.91 76.2) (xy 41.91 73.66)) (stroke (width 0) (type default)) (uuid "fa191346-ae2c-5d25-8cff-a4fd620bc915"))
+	(global_label "5V_D" (shape passive) (at 41.91 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bd1c23df-44db-5106-895f-50578c07b863"))
+	(wire (pts (xy 41.91 83.82) (xy 41.91 86.36)) (stroke (width 0) (type default)) (uuid "9bcd07da-7a1e-594e-98f0-e6acced1b1b0"))
+	(global_label "GND" (shape passive) (at 41.91 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "4d2255b6-a74e-5807-8684-19114aeeb4f9"))
+	(symbol (lib_id "Power_Protection:NCP361SN") (at 78.74 78.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "ded7c2c3-8d65-5884-b1c3-685dbb181f75") (property "Reference" "U4" (at 78.74 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "NCP361SNT1G" (at 78.74 88.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Package_SO:TSOP-5_1.65x3.05mm_P0.95mm" (at 78.74 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 78.74 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 78.74 78.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a689fc59-4593-57f3-b59c-2f21f9b5d28c")) (pin "2" (uuid "85499128-7d54-56f0-b93b-3ed6e4c17402")) (pin "3" (uuid "6100cde0-d988-591c-8cfa-69cb8b5560e6")) (pin "4" (uuid "9dd844db-f7cc-5ef6-8ecf-af84efad4a95")) (pin "5" (uuid "955855bb-dd5a-598c-97cc-da7fa75ce488")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "U4") (unit 1)))))
+	(wire (pts (xy 68.58 76.2) (xy 66.04 76.2)) (stroke (width 0) (type default)) (uuid "9882aa8e-2702-593e-8f91-53efeddb3ffd"))
+	(global_label "5V_D" (shape passive) (at 66.04 76.2 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "3cf95020-3dcd-5dbf-be1e-a2b0199790d1"))
+	(wire (pts (xy 78.74 86.36) (xy 78.74 88.9)) (stroke (width 0) (type default)) (uuid "69072487-ac97-5f8a-8357-dddf6dfef587"))
+	(global_label "GND" (shape passive) (at 78.74 88.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "84e9dc77-1ae6-50e8-8eeb-388f2a2e4902"))
+	(wire (pts (xy 68.58 81.28) (xy 66.04 81.28)) (stroke (width 0) (type default)) (uuid "5580f7d9-afc4-5217-a0d9-63547bb0cdcc"))
+	(global_label "GND" (shape passive) (at 66.04 81.28 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "6c3ca22f-b335-56a0-ab95-4a9498ead893"))
+	(wire (pts (xy 88.9 81.28) (xy 91.44 81.28)) (stroke (width 0) (type default)) (uuid "420a6d2a-900b-5394-98c3-e27447e91a8a"))
+	(global_label "N_FLAG" (shape passive) (at 91.44 81.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c54ee32d-1146-5407-a709-55c868d8388a"))
+	(wire (pts (xy 88.9 76.2) (xy 91.44 76.2)) (stroke (width 0) (type default)) (uuid "525ada24-3cc4-5f8d-af38-97169101d561"))
+	(global_label "+5V" (shape passive) (at 91.44 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "591ee745-7fd6-5430-9b95-ede7b87b8b04"))
+	(symbol (lib_id "Device:C") (at 114.3 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "5a553744-dea9-5a77-ac3f-36a9652c9ff2") (property "Reference" "C1" (at 114.3 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "22 µF 10 V" (at 114.3 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Capacitor_SMD:C_1206_3216Metric" (at 114.3 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 114.3 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 114.3 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "3db1537f-ce8d-5365-b131-ae4c077729be")) (pin "2" (uuid "59fbb8cf-6b85-54ae-89ce-c31ec569cfe5")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "C1") (unit 1)))))
+	(wire (pts (xy 114.3 76.2) (xy 114.3 73.66)) (stroke (width 0) (type default)) (uuid "a7b6f7d6-4789-5e69-9035-f937196e7af1"))
+	(global_label "+5V" (shape passive) (at 114.3 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "9a9157e7-4eb9-52e0-8b07-fa4b09b75247"))
+	(wire (pts (xy 114.3 83.82) (xy 114.3 86.36)) (stroke (width 0) (type default)) (uuid "10cb9e4a-8c7b-5b8b-8b91-fcef528fc59f"))
+	(global_label "GND" (shape passive) (at 114.3 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "32704d3d-c371-5ce2-b68b-4bef2c57d648"))
+	(symbol (lib_id "Diode:SMAJ5.0CA") (at 143.51 76.2 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "20a8fe25-be19-54ad-a890-a821ec6f1182") (property "Reference" "D2" (at 143.51 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "SMAJ5.0CA" (at 143.51 78.74 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Diode_SMD:D_SMA" (at 143.51 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 143.51 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 143.51 76.2 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "a3fb4682-e73a-5d49-8b22-2d304f040537")) (pin "2" (uuid "369c1309-e514-5dc7-83a4-f4408069226b")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D2") (unit 1)))))
+	(wire (pts (xy 139.7 76.2) (xy 137.16 76.2)) (stroke (width 0) (type default)) (uuid "3afb709b-ed73-571e-aed4-95a6159ff611"))
+	(global_label "+5V" (shape passive) (at 137.16 76.2 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5b45eafc-d87b-5c9e-a79e-e2357a9cc3d9"))
+	(wire (pts (xy 147.32 76.2) (xy 149.86 76.2)) (stroke (width 0) (type default)) (uuid "c70fa88c-3f6f-5a1f-9fff-3844d62e9512"))
+	(global_label "GND" (shape passive) (at 149.86 76.2 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "04cbe7a4-cd3c-504f-8f2a-d37546876d4b"))
+	(symbol (lib_id "Device:Polyfuse") (at 173.99 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c7b92e39-bd05-5bb0-a188-0d871533f3ef") (property "Reference" "F1" (at 173.99 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "PTC 1812 0,5 A" (at 173.99 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Fuse:Fuse_1812_4532Metric" (at 173.99 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 173.99 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 173.99 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "49620e9b-b27d-59a4-b4d1-47a0ed100c0e")) (pin "2" (uuid "a8a17fb9-41bd-5613-91bc-ddd3ed0bf4b6")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "F1") (unit 1)))))
+	(wire (pts (xy 173.99 76.2) (xy 173.99 73.66)) (stroke (width 0) (type default)) (uuid "bd5de782-707f-5cd0-9438-03155bdc7d9d"))
+	(global_label "GND2" (shape passive) (at 173.99 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c7f35644-246e-5a2e-9af5-86a33b794046"))
+	(wire (pts (xy 173.99 83.82) (xy 173.99 86.36)) (stroke (width 0) (type default)) (uuid "1aeabc07-f1e6-511a-8327-12b33584ec9c"))
+	(global_label "GND" (shape passive) (at 173.99 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fcda7eec-81fd-58ae-b280-30d823d1ea5f"))
+	(symbol (lib_id "Device:R") (at 199.39 80.01 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "566577b2-b69a-5bdd-ac18-b8fbed0233f9") (property "Reference" "R1" (at 199.39 73.66 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 kΩ" (at 199.39 86.36 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 199.39 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 199.39 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 199.39 80.01 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "fa1e562e-ed29-57f0-95b3-38a5efd0e222")) (pin "2" (uuid "939db9e1-0ae1-5546-a19e-4f045e7a8a30")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R1") (unit 1)))))
+	(wire (pts (xy 199.39 76.2) (xy 199.39 73.66)) (stroke (width 0) (type default)) (uuid "1c3f3391-8d0a-545d-95ab-5c2800cf9376"))
+	(global_label "+5V" (shape passive) (at 199.39 73.66 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "607d92b2-c0b7-51ac-bb2d-0eac86402a45"))
+	(wire (pts (xy 199.39 83.82) (xy 199.39 86.36)) (stroke (width 0) (type default)) (uuid "571d0635-8ea6-56aa-aab9-a276cfc29481"))
+	(global_label "N_ON" (shape passive) (at 199.39 86.36 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d92e2b14-b9c3-5483-9776-129dcff524fa"))
 	(symbol (lib_id "Device:LED") (at 45.72 102.87 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "71863857-ec1f-5064-80c0-7fa28be5c4ef") (property "Reference" "D3" (at 45.72 100.33 0) (effects (font (size 1.27 1.27)))) (property "Value" "LED 3 mm verte ON" (at 45.72 105.41 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "LED_THT:LED_D3.0mm" (at 45.72 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 45.72 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 45.72 102.87 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "96f766c0-967b-5540-9780-1d4ef8f2c956")) (pin "2" (uuid "ce8fcfdd-26d7-53a9-a188-9112a67e1465")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "D3") (unit 1)))))
 	(wire (pts (xy 41.91 102.87) (xy 39.37 102.87)) (stroke (width 0) (type default)) (uuid "0127b433-81ba-5f33-bbd9-48e75e633432"))
 	(global_label "GND" (shape passive) (at 39.37 102.87 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2fae6a0f-dc3e-5d06-b2ba-c41c4a2012bc"))
@@ -9656,7 +9480,7 @@
 	(global_label "N_JSW" (shape passive) (at 452.12 228.6 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "c76454ff-a29e-554c-84be-12444be064a0"))
 	(wire (pts (xy 452.12 238.76) (xy 452.12 241.3)) (stroke (width 0) (type default)) (uuid "2d3906bf-1dc8-5051-afeb-e20e33f5d2e7"))
 	(global_label "GND" (shape passive) (at 452.12 241.3 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2e96c5ce-6bfa-52dd-9c0c-5c75ba6bc5bd"))
-	(text "J · Boutons et prise pour contacteur adapté" (exclude_from_sim no) (at 635.0 185.42 0) (effects (font (size 2.54 2.54) bold) (justify left bottom)) (uuid "203547ed-432a-5bd3-906a-570fdd8f1474"))
+	(text "J · Boutons" (exclude_from_sim no) (at 635.0 185.42 0) (effects (font (size 2.54 2.54) bold) (justify left bottom)) (uuid "203547ed-432a-5bd3-906a-570fdd8f1474"))
 	(symbol (lib_id "Switch:SW_Push") (at 661.67 205.74 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fd6f1c70-065b-57de-85c3-e987090bf4aa") (property "Reference" "SW1" (at 661.67 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "Bouton rond B1 12 mm" (at 661.67 208.28 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Button_Switch_THT:SW_PUSH-12mm" (at 661.67 205.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 661.67 205.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 661.67 205.74 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "40a4eb6b-5f66-5bb5-96b2-ac14ae098545")) (pin "2" (uuid "4dfb6c20-53d8-51ba-895f-df744fd443a5")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "SW1") (unit 1)))))
 	(wire (pts (xy 656.59 205.74) (xy 654.05 205.74)) (stroke (width 0) (type default)) (uuid "79a38152-766f-52dd-89ff-ed42d92ccda1"))
 	(global_label "N_VLJ" (shape passive) (at 654.05 205.74 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fe08adca-3496-574f-af6b-d55ee44f591a"))
@@ -9667,26 +9491,21 @@
 	(global_label "N_VLJ" (shape passive) (at 690.88 205.74 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2daa137d-683c-5d54-b08f-b13b62ed1c7b"))
 	(wire (pts (xy 703.58 205.74) (xy 706.12 205.74)) (stroke (width 0) (type default)) (uuid "2d342f37-1159-57cc-84c1-933ce39a0ab5"))
 	(global_label "J_B2" (shape passive) (at 706.12 205.74 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "dc14e192-b50b-5deb-bbb2-b8b318067eea"))
-	(symbol (lib_id "Connector_Audio:AudioJack2") (at 723.9 208.28 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b0692e71-c20c-5b21-ab52-7fa7a862e48a") (property "Reference" "J5" (at 723.9 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "Jack 3,5 mm contacteur" (at 723.9 210.82 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal" (at 723.9 208.28 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 723.9 208.28 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 723.9 208.28 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "S" (uuid "fb96a77d-1dd7-5cd7-b5d0-2d3aea3aa7e4")) (pin "T" (uuid "b68def44-d8d1-5b4b-9993-35c76c2a4783")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J5") (unit 1)))))
-	(wire (pts (xy 728.98 205.74) (xy 731.52 205.74)) (stroke (width 0) (type default)) (uuid "529f7a2d-88f6-50bb-a753-e44c87b8097f"))
-	(global_label "N_VLJ" (shape passive) (at 731.52 205.74 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "f9b92094-56a9-584c-ad31-78eaa5082bf4"))
-	(wire (pts (xy 728.98 208.28) (xy 731.52 208.28)) (stroke (width 0) (type default)) (uuid "d1353867-b19b-5392-8bd5-47b50919808c"))
-	(global_label "J_B1" (shape passive) (at 731.52 208.28 0) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "bb15eee5-0219-5442-8c8c-676386ec5f28"))
-	(symbol (lib_id "Device:R") (at 755.65 209.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1195740f-0b05-55f4-81ce-f3b02621b7fe") (property "Reference" "R55" (at 755.65 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 kΩ" (at 755.65 215.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 755.65 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 755.65 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 755.65 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "421444f6-8dd4-5e4c-bc3b-743d69e0e7d5")) (pin "2" (uuid "580f7273-6d39-5bad-9554-ddad2bb52b8d")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R55") (unit 1)))))
-	(wire (pts (xy 755.65 205.74) (xy 755.65 203.2)) (stroke (width 0) (type default)) (uuid "a818c657-bc6b-5aeb-9155-fed79ce4fa01"))
-	(global_label "VL" (shape passive) (at 755.65 203.2 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1831c3f7-ceb7-5493-8717-5ebb4c76dd6d"))
-	(wire (pts (xy 755.65 213.36) (xy 755.65 215.9)) (stroke (width 0) (type default)) (uuid "eb8a1cf8-3cbe-59e9-a8d6-34d2f951abb7"))
-	(global_label "N_VLJ" (shape passive) (at 755.65 215.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "070a3596-346c-58de-b012-9c0bec9dd5c1"))
-	(symbol (lib_id "Device:R") (at 781.05 209.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b85686f4-dcb4-57cb-ada6-2f75cd304717") (property "Reference" "R25" (at 781.05 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "10 kΩ" (at 781.05 215.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 781.05 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 781.05 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 781.05 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c8109f93-a390-5e32-a245-cf7e0b083ae9")) (pin "2" (uuid "bd0c45fc-96ba-5dbf-9baf-3924754cdb1c")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R25") (unit 1)))))
-	(wire (pts (xy 781.05 205.74) (xy 781.05 203.2)) (stroke (width 0) (type default)) (uuid "64331d3a-1d9e-590a-8957-86800e63ec32"))
-	(global_label "J_B1" (shape passive) (at 781.05 203.2 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "98167796-00bc-5586-82d7-2c0c7c8f6132"))
-	(wire (pts (xy 781.05 213.36) (xy 781.05 215.9)) (stroke (width 0) (type default)) (uuid "d21f6a55-e949-5d82-bc47-2d06f213d5b8"))
-	(global_label "GND" (shape passive) (at 781.05 215.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e09d42a9-bb40-561d-b7cb-e1384fa89c6e"))
-	(symbol (lib_id "Device:R") (at 807.72 209.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4217cfd2-e76e-5052-8c30-2b983edb24ff") (property "Reference" "R26" (at 807.72 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "10 kΩ" (at 807.72 215.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 807.72 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 807.72 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 807.72 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "65a87f2a-753e-5168-92a0-cf820f01535e")) (pin "2" (uuid "77cd8ee3-f604-5181-b42a-678f5f82e945")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R26") (unit 1)))))
-	(wire (pts (xy 807.72 205.74) (xy 807.72 203.2)) (stroke (width 0) (type default)) (uuid "ec005f9e-f525-5f02-a022-b30d6fd50b9f"))
-	(global_label "J_B2" (shape passive) (at 807.72 203.2 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ae438f75-504c-5acd-a056-88c2442883d4"))
-	(wire (pts (xy 807.72 213.36) (xy 807.72 215.9)) (stroke (width 0) (type default)) (uuid "7bbba294-62fe-59f1-9400-cb2392dca10b"))
-	(global_label "GND" (shape passive) (at 807.72 215.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fb066561-2673-55e4-bad6-2f6e7ab07a8e"))
+	(symbol (lib_id "Device:R") (at 728.98 209.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "1195740f-0b05-55f4-81ce-f3b02621b7fe") (property "Reference" "R55" (at 728.98 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "1 kΩ" (at 728.98 215.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 728.98 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 728.98 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 728.98 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "421444f6-8dd4-5e4c-bc3b-743d69e0e7d5")) (pin "2" (uuid "580f7273-6d39-5bad-9554-ddad2bb52b8d")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R55") (unit 1)))))
+	(wire (pts (xy 728.98 205.74) (xy 728.98 203.2)) (stroke (width 0) (type default)) (uuid "a818c657-bc6b-5aeb-9155-fed79ce4fa01"))
+	(global_label "VL" (shape passive) (at 728.98 203.2 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "1831c3f7-ceb7-5493-8717-5ebb4c76dd6d"))
+	(wire (pts (xy 728.98 213.36) (xy 728.98 215.9)) (stroke (width 0) (type default)) (uuid "eb8a1cf8-3cbe-59e9-a8d6-34d2f951abb7"))
+	(global_label "N_VLJ" (shape passive) (at 728.98 215.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "070a3596-346c-58de-b012-9c0bec9dd5c1"))
+	(symbol (lib_id "Device:R") (at 755.65 209.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b85686f4-dcb4-57cb-ada6-2f75cd304717") (property "Reference" "R25" (at 755.65 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "10 kΩ" (at 755.65 215.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 755.65 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 755.65 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 755.65 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "c8109f93-a390-5e32-a245-cf7e0b083ae9")) (pin "2" (uuid "bd0c45fc-96ba-5dbf-9baf-3924754cdb1c")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R25") (unit 1)))))
+	(wire (pts (xy 755.65 205.74) (xy 755.65 203.2)) (stroke (width 0) (type default)) (uuid "64331d3a-1d9e-590a-8957-86800e63ec32"))
+	(global_label "J_B1" (shape passive) (at 755.65 203.2 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "98167796-00bc-5586-82d7-2c0c7c8f6132"))
+	(wire (pts (xy 755.65 213.36) (xy 755.65 215.9)) (stroke (width 0) (type default)) (uuid "d21f6a55-e949-5d82-bc47-2d06f213d5b8"))
+	(global_label "GND" (shape passive) (at 755.65 215.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "e09d42a9-bb40-561d-b7cb-e1384fa89c6e"))
+	(symbol (lib_id "Device:R") (at 781.05 209.55 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "4217cfd2-e76e-5052-8c30-2b983edb24ff") (property "Reference" "R26" (at 781.05 203.2 0) (effects (font (size 1.27 1.27)))) (property "Value" "10 kΩ" (at 781.05 215.9 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Resistor_SMD:R_0805_2012Metric" (at 781.05 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 781.05 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 781.05 209.55 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "65a87f2a-753e-5168-92a0-cf820f01535e")) (pin "2" (uuid "77cd8ee3-f604-5181-b42a-678f5f82e945")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R26") (unit 1)))))
+	(wire (pts (xy 781.05 205.74) (xy 781.05 203.2)) (stroke (width 0) (type default)) (uuid "ec005f9e-f525-5f02-a022-b30d6fd50b9f"))
+	(global_label "J_B2" (shape passive) (at 781.05 203.2 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "ae438f75-504c-5acd-a056-88c2442883d4"))
+	(wire (pts (xy 781.05 213.36) (xy 781.05 215.9)) (stroke (width 0) (type default)) (uuid "7bbba294-62fe-59f1-9400-cb2392dca10b"))
+	(global_label "GND" (shape passive) (at 781.05 215.9 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "fb066561-2673-55e4-bad6-2f6e7ab07a8e"))
 	(text "K · Lumière" (exclude_from_sim no) (at 20.32 266.7 0) (effects (font (size 2.54 2.54) bold) (justify left bottom)) (uuid "8dfc6210-dcf5-5496-ad3e-92c5862adad1"))
 	(symbol (lib_id "Device:R_Photo") (at 41.91 290.83 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "8241b243-3608-550b-9b95-2cc4193b81ea") (property "Reference" "R27" (at 41.91 284.48 0) (effects (font (size 1.27 1.27)))) (property "Value" "GL5528" (at 41.91 297.18 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "OptoDevice:R_LDR_5.1x4.3mm_P3.4mm_Vertical" (at 41.91 290.83 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 41.91 290.83 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 41.91 290.83 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "f4dd877f-95f8-50d8-a6fe-830a421391f4")) (pin "2" (uuid "657fe83f-befc-5558-a096-63f89d8fefd5")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "R27") (unit 1)))))
 	(wire (pts (xy 41.91 287.02) (xy 41.91 284.48)) (stroke (width 0) (type default)) (uuid "e1acb8e8-ea4c-5944-a970-ecdadbbf476b"))

@@ -75,8 +75,9 @@ for code, h in HDR.items():
     P('J' + code if code != 'ALIM' else 'J_ALIM', f'Connector_Generic:Conn_01x{n:02d}', f'Barrette {code}', SOCK.format(n),
       {str(i + 1): hnet(code, p) for i, p in enumerate(h['pins']) if hnet(code, p)}, (cx, h['y'], 90), 'barrette', nc=[str(i + 1) for i, p in enumerate(h['pins']) if not hnet(code, p)])
 
-# ------------------------------------------------------------------ alimentation : 5 V de la barrette ou de la prise détrompée, protégé
-P('J12', 'Connector_Generic:Conn_01x03', 'Prise alimentation détrompée (5V, vide, GND)', 'Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical', {'1': 'ALIM_5V', '3': 'GND'}, (124.4, 79, 90), 'alim', nc=['2'])
+# ------------------------------------------------------------------ alimentation : 5 V de la barrette ou des deux broches + et −, protégé
+P('J12', 'Connector_Generic:Conn_01x01', 'Alimentation + (5V)', SOCK.format(1), {'1': 'ALIM_5V'}, (124.4, 81.5, 90), 'alim')        # deux broches simples, écartées de 5 mm
+P('J13', 'Connector_Generic:Conn_01x01', 'Alimentation − (GND)', SOCK.format(1), {'1': 'GND'}, (124.4, 76.5, 90), 'alim')
 P('Q4', 'Transistor_FET:AO3401A', 'AO3401A', SOT, {'3': 'ALIM_5V', '2': '5V_D', '1': 'N_GQ4'}, (116, 76.6, 0), 'alim', side='B')   # 5V et GND inversés : il reste ouvert
 R('R36', '10 kΩ', 'N_GQ4', 'GND', (111.2, 78.5, 0), 'alim')
 P('D24', 'Device:D_Zener', 'BZT52C5V1', SOD, {'1': '5V_D', '2': 'N_GQ4'}, (111.2, 76.0, 0), 'alim', side='B')                       # protège la grille de Q4 quand on met 12 V
@@ -149,10 +150,9 @@ P('Q1', 'Transistor_FET:AO3401A', 'AO3401A', SOT, {'1': 'N_SW', '2': 'VL', '3': 
 R('R23', '10 kΩ', 'VL', 'N_SW', (143.2, 47.0, 0), 'I')
 R('R24', '10 kΩ', 'N_JSW', 'GND', (143.2, 49.4, 0), 'I')
 
-# ------------------------------------------------------------------ J · boutons et prise contacteur (bord du bas)     K · lumière     M · DHT11
+# ------------------------------------------------------------------ J · boutons     K · lumière     M · DHT11
 P('SW1', 'Switch:SW_Push', 'Bouton rond B1 12 mm', 'Button_Switch_THT:SW_PUSH-12mm', {'1': 'N_VLJ', '2': 'J_B1'}, (12.8, 100.5, 0), 'J')
 P('SW2', 'Switch:SW_Push', 'Bouton carré B2 12 mm', 'Button_Switch_THT:SW_PUSH-12mm', {'1': 'N_VLJ', '2': 'J_B2'}, (29.2, 100.5, 0), 'J')
-P('J5', 'Connector_Audio:AudioJack2', 'Jack 3,5 mm contacteur', 'Connector_Audio:Jack_3.5mm_CUI_SJ1-3523N_Horizontal', {'T': 'J_B1', 'S': 'N_VLJ'}, (21, 114.4, 0), 'J')
 R('R55', '1 kΩ', 'VL', 'N_VLJ', (21, 100.4, 0), 'J')
 R('R25', '10 kΩ', 'J_B1', 'GND', (9, 108.5, 0), 'J')
 R('R26', '10 kΩ', 'J_B2', 'GND', (33, 108.5, 0), 'J')
@@ -233,10 +233,11 @@ POWER = {'VM': 1.2, 'VM_IN': 1.2, 'VM_F': 1.2, 'M1A': 1.0, 'M1B': 1.0, 'M2A': 1.
 SIGNAL = 0.25
 
 # textes de sérigraphie, dessus : (texte, x, y, hauteur, alignement)
-LABELS = [('+', 108.19, 24.2, 1.8, 'c'), ('−', 115.81, 24.2, 1.8, 'c'), ('+', 147.19, 24.1, 1.6, 'c'), ('−', 149.73, 24.1, 1.6, 'c'), ('−', 42.69, 45.4, 1.8, 'c'), ('+', 45.23, 45.4, 1.8, 'c'), ('+', 65.96, 102.6, 1.5, 'c'), ('−', 71.04, 102.6, 1.5, 'c'),
+LABELS = [('+', 121.8, 81.5, 1.9, 'c'), ('−', 121.8, 76.5, 1.9, 'c'), ('5V', 124.4, 84.0, 0.9, 'c'), ('GND', 124.4, 74.2, 0.9, 'c'),
+          ('+', 108.19, 24.2, 1.8, 'c'), ('−', 115.81, 24.2, 1.8, 'c'), ('+', 147.19, 24.1, 1.6, 'c'), ('−', 149.73, 24.1, 1.6, 'c'), ('−', 42.69, 45.4, 1.8, 'c'), ('+', 45.23, 45.4, 1.8, 'c'), ('+', 65.96, 102.6, 1.5, 'c'), ('−', 71.04, 102.6, 1.5, 'c'),
           ('NIVEAU', 138, 40.6, 1.0, 'c'), ('5V', 135.2, 45.7, 0.9, 'c'), ('VL', 138, 45.7, 0.9, 'c'), ('3V3', 140.9, 45.7, 0.9, 'c'),
           ('VCC TRIG ECHO GND', 112, 30.6, 0.9, 'c'), ('EN VCC GND TX RX ST', 151, 30.6, 0.9, 'c'), ('GND VCC SCL SDA', 46.5, 51.6, 0.9, 'c'),
-          ('B1', 11.6, 111, 1.7, 'c'), ('B2', 30.6, 111, 1.7, 'c'), ('contacteur', 21, 108.6, 0.9, 'c'), ('°C    %', 68.5, 112.6, 1.8, 'c'), ('VCC T GND', 68.5, 108.6, 0.9, 'c'),
+          ('B1', 11.6, 111, 1.7, 'c'), ('B2', 30.6, 111, 1.7, 'c'), ('°C    %', 68.5, 112.6, 1.8, 'c'), ('VCC T GND', 68.5, 108.6, 0.9, 'c'),
           ('VOL  F  D  M', 95, 105.6, 1.0, 'c'), ('M1', 117.9, 102.9, 1.3, 'c'), ('M2', 129.1, 102.9, 1.3, 'c'), ('VM', 121.5, 96, 1.2, 'l'),
           ('1   S  +  −', 144, 94.2, 1.0, 'c'), ('2   S  +  −', 144, 103.7, 1.0, 'c'), ('SERVO 5V', 151.5, 98.4, 0.9, 'c'), ('7–12 V', 161.5, 100.7, 1.2, 'c')]
 TITRES = {'A': (8.6, 7.6), 'C': (62.0, 13.2)}        # titres de zone déplacés (sinon : en haut à gauche de la fenêtre)

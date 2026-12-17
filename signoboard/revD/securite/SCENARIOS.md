@@ -57,7 +57,7 @@ Le bip est là pour les élèves qui ne voient pas la LED.
 
 | Protection | Pièces |
 |---|---|
-| Prise d'alimentation à 3 broches qui n'entre que dans un sens | J12 (JST XH) |
+| Deux broches + (5V) et − (GND) bien séparées, marquées en grand | J12, J13 |
 | Inversion | Q4, R36, D24 |
 | Tension trop haute et court-circuit | U4 (NCP361), D23, C9 |
 | 3,3 V fabriqué sur la carte | U5 (AP2112K) |
@@ -65,8 +65,6 @@ Le bip est là pour les élèves qui ne voient pas la LED.
 | Entrées du L298P limitées à 5,3 V | D31, D32, D33 |
 | Court-circuit des moteurs | R41, R42, D29, Q7, Q8, Q9 |
 | Alarme | Q5, Q6, D25 à D28, BZ2 |
-
-**Câble de la prise J12 :** broche 1 = 5V (côté bas de la carte), broche 2 vide, broche 3 = GND. À fabriquer une fois, avec un fil rouge et un fil noir, puis à contrôler au multimètre. Si le câble est monté à l'envers, l'alarme s'allume.
 
 ## Comment c'est vérifié
 
