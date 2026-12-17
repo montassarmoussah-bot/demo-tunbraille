@@ -38,8 +38,8 @@
 1,Buzzer passif 12 mm,BZ1,Buzzer_12x9.5RM7.6
 1,Vibreur pièce 10 mm,M1,PinHeader_1x02_P2.54mm_Vertical
 1,VOL fort / doux / muet,SW3,SW_Slide_SP3T_Straight_CK_OS103012MU1QP1
-1,Moteur M1 (JST XH),J7,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
-1,Moteur M2 (JST XH),J8,JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
+1,Moteur M1 (bornier à vis),J7,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
+1,Moteur M2 (bornier à vis),J8,"TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal"
 1,LED 3 mm verte VM,D21,LED_D3.0mm
 1,Servo 1 (S + −),J9,PinHeader_1x03_P2.54mm_Vertical
 1,Servo 2 (S + −),J10,PinHeader_1x03_P2.54mm_Vertical

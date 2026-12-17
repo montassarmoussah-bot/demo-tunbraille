@@ -7389,7 +7389,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic:Conn_01x02"
+		(symbol "Connector:Screw_Terminal_01x02"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -7409,7 +7409,7 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x02"
+			(property "Value" "Screw_Terminal_01x02"
 				(at 0 -5.08 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7441,7 +7441,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic screw terminal, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7452,7 +7452,7 @@
 					)
 				)
 			)
-			(property "ki_keywords" "connector"
+			(property "ki_keywords" "screw terminal"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7463,7 +7463,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??_*"
+			(property "ki_fp_filters" "TerminalBlock*:*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7474,7 +7474,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x02_1_1"
+			(symbol "Screw_Terminal_01x02_1_1"
 				(rectangle
 					(start -1.27 1.27)
 					(end 1.27 -3.81)
@@ -7486,9 +7486,11 @@
 						(type background)
 					)
 				)
-				(rectangle
-					(start -1.27 0.127)
-					(end 0 -0.127)
+				(polyline
+					(pts
+						(xy -0.5334 0.3302)
+						(xy 0.3302 -0.508)
+					)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -7497,9 +7499,59 @@
 						(type none)
 					)
 				)
-				(rectangle
-					(start -1.27 -2.413)
-					(end 0 -2.667)
+				(polyline
+					(pts
+						(xy -0.5334 -2.2098)
+						(xy 0.3302 -3.048)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 0.508)
+						(xy 0.508 -0.3302)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.3556 -2.032)
+						(xy 0.508 -2.8702)
+					)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.635)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -2.54)
+					(radius 0.635)
 					(stroke
 						(width 0.1524)
 						(type default)
@@ -8457,6 +8509,164 @@
 						)
 					)
 					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Connector_Generic:Conn_01x02"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x02"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x02_1_1"
+				(rectangle
+					(start -1.27 1.27)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -9790,12 +10000,12 @@
 	(global_label "VM" (shape passive) (at 683.26 448.31 90) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify left)) (uuid "e6f4eea3-b36d-5c50-99ec-517a47cd0f05"))
 	(wire (pts (xy 683.26 458.47) (xy 683.26 461.01)) (stroke (width 0) (type default)) (uuid "c34694ed-dde9-5545-9553-be4d319e5503"))
 	(global_label "GND" (shape passive) (at 683.26 461.01 270) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "74ccd8ad-6f0f-5e7b-b496-c7d86289c6fd"))
-	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 713.74 450.85 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eb1125de-f713-5b4b-bc62-513371625f73") (property "Reference" "J7" (at 713.74 448.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "Moteur M1 (JST XH)" (at 713.74 455.93 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 713.74 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 713.74 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 713.74 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "38e7157d-92dd-5550-a497-f618a79f4576")) (pin "2" (uuid "5c84dac1-b625-5d47-bbb2-2362f38d8877")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J7") (unit 1)))))
+	(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 713.74 450.85 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "eb1125de-f713-5b4b-bc62-513371625f73") (property "Reference" "J7" (at 713.74 448.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "Moteur M1 (bornier à vis)" (at 713.74 455.93 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 713.74 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 713.74 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 713.74 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "38e7157d-92dd-5550-a497-f618a79f4576")) (pin "2" (uuid "5c84dac1-b625-5d47-bbb2-2362f38d8877")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J7") (unit 1)))))
 	(wire (pts (xy 708.66 450.85) (xy 706.12 450.85)) (stroke (width 0) (type default)) (uuid "824c0b9e-48aa-579d-9096-d41ebd32088d"))
 	(global_label "M1A" (shape passive) (at 706.12 450.85 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "46698c37-a6b7-5b4d-bbac-6788424cacce"))
 	(wire (pts (xy 708.66 453.39) (xy 706.12 453.39)) (stroke (width 0) (type default)) (uuid "ed0771c0-258f-5949-af6a-41b6f196fa5e"))
 	(global_label "M1B" (shape passive) (at 706.12 453.39 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0c6f84f1-2ff3-5d7f-81b5-d1c635c80808"))
-	(symbol (lib_id "Connector_Generic:Conn_01x02") (at 740.41 450.85 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bf537da0-ae97-5df3-858b-8f432534712f") (property "Reference" "J8" (at 740.41 448.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "Moteur M2 (JST XH)" (at 740.41 455.93 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical" (at 740.41 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 740.41 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 740.41 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0d9d67a0-2934-5ba8-8025-5ff745c622d9")) (pin "2" (uuid "9a231ac3-bc7a-5c3e-8796-7f8aef33dc0f")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J8") (unit 1)))))
+	(symbol (lib_id "Connector:Screw_Terminal_01x02") (at 740.41 450.85 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bf537da0-ae97-5df3-858b-8f432534712f") (property "Reference" "J8" (at 740.41 448.31 0) (effects (font (size 1.27 1.27)))) (property "Value" "Moteur M2 (bornier à vis)" (at 740.41 455.93 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal" (at 740.41 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Datasheet" "" (at 740.41 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (property "Description" "" (at 740.41 450.85 0) (hide yes) (effects (font (size 1.27 1.27)))) (pin "1" (uuid "0d9d67a0-2934-5ba8-8025-5ff745c622d9")) (pin "2" (uuid "9a231ac3-bc7a-5c3e-8796-7f8aef33dc0f")) (instances (project "signoboard_revD" (path "/518f7dfc-6a83-580a-a220-e1d5add58683" (reference "J8") (unit 1)))))
 	(wire (pts (xy 735.33 450.85) (xy 732.79 450.85)) (stroke (width 0) (type default)) (uuid "45b23913-29cf-5a09-befe-e3362ae4a936"))
 	(global_label "M2A" (shape passive) (at 732.79 450.85 180) (fields_autoplaced yes) (effects (font (size 1.27 1.27)) (justify right)) (uuid "82c5489a-58d2-5072-9232-a48218ba3d34"))
 	(wire (pts (xy 735.33 453.39) (xy 732.79 453.39)) (stroke (width 0) (type default)) (uuid "be5e755a-6546-541e-856d-0d4495d5e41a"))

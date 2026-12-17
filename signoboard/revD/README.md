@@ -17,7 +17,7 @@ La rév. D garde les 15 modules A à O, la barrette de 44 broches et les 15 acti
 | Protection du 5 V | diode (perd environ 0,4 V) | inversion, tension trop haute et court-circuit, avec LED rouge et bip |
 | 3,3 V des capteurs | pris sur l'Arduino | fabriqué sur la carte : la broche 3V3 de la barrette ne sert plus |
 | Alimentation | fils un par un | une prise à 3 broches qui n'entre que dans un sens, ou la barrette |
-| Moteurs M1 et M2 | borniers à vis | connecteurs JST XH, qui ont un sens |
+| Moteurs M1 et M2 | borniers à vis | borniers à vis, pas de 5,08 mm (KF301-2P) |
 | Boîtier fermé | 17,6 mm, plaque à 49 trous, 4 manchons | 12,7 mm, cadre à fenêtres, 4 vis |
 
 Le L298P a besoin d'au moins 4,5 V pour sa logique. Avec la diode de la rév. C, une carte alimentée par un port USB faible pouvait passer dessous. Le transistor règle ce point.
@@ -37,6 +37,17 @@ Les composants font partie des dessins : les deux LED sont le gyrophare de l'amb
 Les dessins sont originaux (`kicad/outils/pictos.py`). Il faut les tester avec des jeunes concernés avant la série : un dessin clair pour nous ne l'est pas toujours pour eux.
 
 **La barrette change un peu :** le groupe H (écran) passe de la quatrième à la deuxième rangée. Les rangées sont maintenant : lumières (A B C D), sorties (N O L H), entrées (J K I E M), liaisons et alimentation (F G, 5V 3V3 GND GND). Les broches et le câblage des 15 activités ne changent pas.
+
+## Les prises de la carte
+
+| Prise | Où | À quoi elle sert |
+|---|---|---|
+| Jack 3,5 mm « contacteur » | zone J, bord du bas | pour brancher un contacteur adapté : un gros bouton, une pédale ou un bouton au souffle, pour les personnes qui ne peuvent pas appuyer sur un petit bouton. Il agit comme le bouton B1. |
+| Prise à 3 broches, à droite du « + » | barrette | l'alimentation 5 V qui vient de l'Arduino ou de l'ESP32, par un câble qui n'entre que dans un sens. Elle fait la même chose que les broches 5V et GND de la barrette. Ce n'est pas une prise pour pile : une pile de 9 V déclenche l'alarme. |
+| Prise 7–12 V | zone O, bord droit | l'adaptateur secteur, pour les moteurs et les servos |
+| Borniers à vis M1 et M2 | zone L | les deux fils de chaque moteur, serrés au tournevis |
+
+Dans la zone du joystick, le module joystick s'enfiche dans le support vertical à 5 broches : il n'est pas soudé. Le rond noir est le buzzer de l'alarme. Le carré de petits points est fait de trous dans le cuivre, qui évacuent la chaleur de la puce des moteurs, soudée dessous.
 
 ## Mauvais branchements
 

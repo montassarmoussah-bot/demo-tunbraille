@@ -202,8 +202,9 @@ R('R45', '10 kΩ', 'N_HOLD', 'N_QB9', (96.8, 50.2, 0), 'L'); P('Q9', 'Transistor
 P('C2', 'Device:C', '100 nF', C08, {'1': 'VM', '2': 'GND'}, (147, 75.2, 0), 'L', side='B')
 P('C3', 'Device:C', '100 nF', C08, {'1': '+5V', '2': 'GND'}, (163, 59.0, 0), 'L', side='B')
 P('C4', 'Device:C_Polarized', '47 µF 35 V', 'Capacitor_SMD:CP_Elec_6.3x5.8', {'1': 'VM', '2': 'GND'}, (153, 80.2, 0), 'L', side='B')
-P('J7', 'Connector_Generic:Conn_01x02', 'Moteur M1 (JST XH)', 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical', {'1': 'M1A', '2': 'M1B'}, (118, 108.5, 0), 'L')
-P('J8', 'Connector_Generic:Conn_01x02', 'Moteur M2 (JST XH)', 'Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical', {'1': 'M2A', '2': 'M2B'}, (129, 108.5, 0), 'L')
+BORNIER = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal'     # bornier à vis 2 points, pas de 5,08 mm (KF301-2P)
+P('J7', 'Connector:Screw_Terminal_01x02', 'Moteur M1 (bornier à vis)', BORNIER, {'1': 'M1A', '2': 'M1B'}, (117.9, 109, 0), 'L')
+P('J8', 'Connector:Screw_Terminal_01x02', 'Moteur M2 (bornier à vis)', BORNIER, {'1': 'M2A', '2': 'M2B'}, (129.1, 109, 0), 'L')
 R('R35', '2,2 kΩ', 'VM', 'N_VM', (118, 101, 0), 'L', R12)
 P('D21', 'Device:LED', 'LED 3 mm verte VM', LED3, {'2': 'N_VM', '1': 'GND'}, (117.5, 96, 0), 'L')
 
@@ -236,7 +237,7 @@ LABELS = [('+', 108.19, 24.2, 1.8, 'c'), ('−', 115.81, 24.2, 1.8, 'c'), ('+', 
           ('NIVEAU', 138, 40.6, 1.0, 'c'), ('5V', 135.2, 45.7, 0.9, 'c'), ('VL', 138, 45.7, 0.9, 'c'), ('3V3', 140.9, 45.7, 0.9, 'c'),
           ('VCC TRIG ECHO GND', 112, 30.6, 0.9, 'c'), ('EN VCC GND TX RX ST', 151, 30.6, 0.9, 'c'), ('GND VCC SCL SDA', 46.5, 51.6, 0.9, 'c'),
           ('B1', 11.6, 111, 1.7, 'c'), ('B2', 30.6, 111, 1.7, 'c'), ('contacteur', 21, 108.6, 0.9, 'c'), ('°C    %', 68.5, 112.6, 1.8, 'c'), ('VCC T GND', 68.5, 108.6, 0.9, 'c'),
-          ('VOL  F  D  M', 95, 105.6, 1.0, 'c'), ('M1', 118, 103.5, 1.3, 'c'), ('M2', 129, 103.5, 1.3, 'c'), ('VM', 121.5, 96, 1.2, 'l'),
+          ('VOL  F  D  M', 95, 105.6, 1.0, 'c'), ('M1', 117.9, 102.9, 1.3, 'c'), ('M2', 129.1, 102.9, 1.3, 'c'), ('VM', 121.5, 96, 1.2, 'l'),
           ('1   S  +  −', 144, 94.2, 1.0, 'c'), ('2   S  +  −', 144, 103.7, 1.0, 'c'), ('SERVO 5V', 151.5, 98.4, 0.9, 'c'), ('7–12 V', 161.5, 100.7, 1.2, 'c')]
 TITRES = {'A': (8.6, 7.6), 'C': (62.0, 13.2)}        # titres de zone déplacés (sinon : en haut à gauche de la fenêtre)
 

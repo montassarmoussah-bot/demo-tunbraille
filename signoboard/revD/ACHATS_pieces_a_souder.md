@@ -17,7 +17,8 @@ Prix relevés le 17 décembre 2026 dans quatre boutiques tunisiennes : 2B Tradin
 | Barrette femelle 1 × 40, à couper (3 par carte) | 0,480 DT | 2B Trading |
 | Barrette mâle 1 × 40 | 0,450 à 0,480 DT | Celectronix, CoThings |
 | Cavalier | 0,100 DT | 2B Trading |
-| Prise JST XH droite 2 broches / 3 broches | 0,150 / 0,200 DT | Celectronix |
+| Prise JST XH droite 3 broches (alimentation) | 0,200 DT | Celectronix |
+| Bornier à vis 2 points KF301-2P, pas de 5,08 mm (moteurs, 2 par carte) | 0,400 DT | CoThings |
 | LED 5 mm rouge, jaune, verte, bleue | 0,100 DT | Seli, CoThings |
 | LED 5 mm RGB cathode commune | 0,500 DT | CoThings, Celectronix |
 | LED 3 mm verte et rouge | 0,080 DT | CoThings, 2B Trading |
@@ -40,7 +41,7 @@ Pièces de la carte : environ 7,5 DT par carte, soit 165 à 180 DT pour 22 carte
 | Vibreur plat 10 mm (1027) | en rupture chez Seli ; ailleurs, seulement des modèles cylindriques à 4,8 DT et plus |
 | Prise jack CUI SJ1-3523N | les modèles tunisiens (PJ-324M, PJ-392A) ont d'autres pattes |
 | Interrupteur C&K OS103012MU1QP1 | les modèles tunisiens ont d'autres pattes |
-| Câbles JST XH tout montés (3 par kit) | 1,800 DT pièce en Tunisie, environ 0,15 DT en Chine |
+| Câble JST XH 3 broches tout monté (1 par kit, alimentation) | 1,800 DT en Tunisie, environ 0,15 DT en Chine |
 
 Environ 110 ¥ (45 DT) pour 22 cartes.
 
@@ -73,7 +74,7 @@ Un kit de modules : environ 66 DT en Tunisie, au meilleur prix de chaque boutiqu
 | Barrette femelle 8 broches | 1 | 25 | 排母 2.54mm 单排 8P 直插 | hauteur 8,5 mm |
 | Barrette mâle (à couper : 4 × 3 broches + 1 × 2) | 14 broches | 10 barrettes de 40 | 排针 2.54mm 单排 1×40P 直针 | |
 | Cavalier | 2 | 50 | 跳线帽 2.54mm | |
-| Prise JST XH 2 broches, droite | 2 | 50 | XH2.54 2P 直针 插座 | écart 2,5 mm |
+| Bornier à vis 2 points (moteurs) | 2 | 50 | KF301-2P 5.08mm 接线端子 | pas de 5,08 mm |
 | Prise JST XH 3 broches, droite | 1 | 25 | XH2.54 3P 直针 插座 | écart 2,5 mm |
 | LED 5 mm rouge | 3 | 75 | 5mm LED 红发红 雾状 | |
 | LED 5 mm jaune | 1 | 25 | 5mm LED 黄发黄 雾状 | |
@@ -108,7 +109,6 @@ Leurs trous sont placés pour un modèle précis : un autre modèle risque de ne
 | Câble | Par kit | À acheter | Recherche Taobao |
 |---|---|---|---|
 | Câble d'alimentation : JST XH 3 broches d'un côté, 2 fils (rouge 5V, noir GND) de l'autre | 1 | 25 | XH2.54 3P 单头线 20cm, et 杜邦公头 pour l'autre bout |
-| Câble moteur JST XH 2 broches | 2 | 50 | XH2.54 2P 单头线 20cm |
 
 Câble d'alimentation : broche 1 = 5V, broche 2 vide, broche 3 = GND. Contrôler chaque câble au multimètre.
 
@@ -128,4 +128,4 @@ Il faut vérifier l'**ordre des broches** imprimé sur chaque module. Certains v
 | Joystick KY-023 | GND +5V VRx VRy SW |
 | Capteur DHT11 sur petite carte, 3 broches | **VCC DATA GND** |
 | Servo SG90 (2 par kit) | fil orange = signal, rouge = +, marron = − |
-| Moteur TT 3–6 V (2 par kit) | à souder sur le câble XH 2 broches |
+| Moteur TT 3–6 V (2 par kit) | ses deux fils se serrent dans le bornier à vis |

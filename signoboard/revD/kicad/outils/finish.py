@@ -63,15 +63,22 @@ def main():
             for it in v['items']:
                 if 'Pad' in it['description']:
                     bad.add((round(it['pos']['x'], 2), round(it['pos']['y'], 2)))
-    if bad:
+    morts = {it['uuid'] for v in d['violations'] if v['type'] == 'track_dangling' for it in v['items']}     # bouts de piste qui ne mènent nulle part
+    if bad or morts:
         b = pcbnew.LoadBoard(PCB)
+        for t in list(b.GetTracks()):
+            if t.m_Uuid.AsString() in morts:
+                b.Remove(t)
+        if morts:
+            print('bouts de piste enlevés :', len(morts))
         for f in b.GetFootprints():
             for p in f.Pads():
                 if (round(pcbnew.ToMM(p.GetPosition().x), 2), round(pcbnew.ToMM(p.GetPosition().y), 2)) in bad:
                     p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
         pcbnew.ZONE_FILLER(b).Fill(b.Zones())
         pcbnew.SaveBoard(PCB, b)
-        print('raccord plein pour', len(bad), 'pads de masse')
+        if bad:
+            print('raccord plein pour', len(bad), 'pads de masse')
         d = drc()
     c = collections.Counter((v['severity'], v['type']) for v in d['violations'])
     for (sev, t), n in sorted(c.items()):

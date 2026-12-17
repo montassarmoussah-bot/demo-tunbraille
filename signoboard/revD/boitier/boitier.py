@@ -180,7 +180,8 @@ def main():
     fentes = [rrect(a, y + SLOT[0], b - a, SLOT[1] - SLOT[0], 1.0) for a, b, y in rang.values()]
     fentes += [rrect(h['ic'] - 2.8, h['y'] - 7.7, 5.6, 7.0, 0.8) for h in HDR.values()]        # la fente s'ouvre sur le pictogramme imprimé de chaque groupe
     alim = union(rrect(117.5, 35.7, 9.9, 11.2, 1.0), rect(119.5, 73.2, 128.2, 85.0, 1.0))      # LED verte et LED rouge ; prise d'alimentation détrompée, qui rejoint la fente de la barrette
-    hdr = union(*fentes, alim)
+    bornes = rect(111.7, 103.2, 135.0, 115.0, 1.0)                                       # borniers à vis des moteurs
+    hdr = union(*fentes, alim, bornes)
     trous = lambda z: union(*[circle(x, y, (HOLE_D if z < Z_HAUT - 1.6 else min(TETE_D, HOLE_D + 2 * (z - (Z_HAUT - 1.6)) + 0.4)) / 2) for x, y in HOLES])
     plein = lambda z, g=0.0, gh=0.0, d=0.0: minus(ext(d), fen(g), grow(hdr, gh) if gh else hdr, prise, jack, trous(z))
     z0 = Z_HAUT - CHANF; cadre = [slab(plein(Z_TOP), Z_TOP, Z_HAUT - 1.6, 'c_bas'), slab(plein(Z_HAUT - 1.5), Z_HAUT - 1.6, Z_HAUT - 1.3, 'c_v1'), slab(plein(Z_HAUT - 1.2), Z_HAUT - 1.3, z0, 'c_v2')]
