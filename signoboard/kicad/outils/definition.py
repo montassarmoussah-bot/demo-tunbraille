@@ -55,7 +55,7 @@ for code, h in HDR.items():
 # ------------------------------------------------------------------ alimentation : barrette 5 V protégée, cavalier NIVEAU
 P('D1', 'Diode:1N5819', '1N5819', DO41, {'2': 'ALIM_5V', '1': '5V_D'}, (133.0, 48.0, 0), 'alim')
 P('F1', 'Device:Polyfuse', 'MF-RHT050 (0,5 A)', 'Fuse:Fuse_Bourns_MF-RHT050', {'1': '5V_D', '2': '+5V'}, (146.0, 48.0, 0), 'alim')
-P('D2', 'Device:D_TVS', 'P6KE6.8CA', 'Diode_THT:D_DO-15_P10.16mm_Horizontal', {'1': '+5V', '2': 'GND'}, (133.0, 53.5, 0), 'alim')
+P('D2', 'Device:D_TVS', 'P4KE6.8CA', DO41, {'1': '+5V', '2': 'GND'}, (133.0, 53.5, 0), 'alim')   # boîtier bas : reste sous la plaque tactile
 P('C1', 'Device:C_Polarized', '100 µF 10 V', 'Capacitor_THT:CP_Radial_D6.3mm_P2.50mm', {'1': '+5V', '2': 'GND'}, (153.5, 48.0, 0), 'alim')
 P('R1', 'Device:R', '1 kΩ', R7, {'1': '+5V', '2': 'N_ON'}, (147.0, 53.5, 0), 'alim')
 P('D3', 'Device:LED', 'LED verte ON', 'LED_THT:LED_D3.0mm', {'2': 'N_ON', '1': 'GND'}, (159.0, 54.0, 0), 'alim')

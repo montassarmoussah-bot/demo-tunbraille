@@ -109,6 +109,19 @@ class Grid:
 MOVES = [(1, 0, 1.0), (-1, 0, 1.0), (0, 1, 1.0), (0, -1, 1.0), (1, 1, 1.4142), (1, -1, 1.4142), (-1, 1, 1.4142), (-1, -1, 1.4142)]
 
 
+def recent_via(prev, s, k=8):
+    """une via vient d'être posée quelques cases plus tôt : on n'en pose pas une deuxième juste à côté (perçages trop proches)"""
+    t = s
+    for _ in range(k):
+        p = prev.get(t)
+        if p is None:
+            return False
+        if p[0] != t[0]:
+            return True
+        t = p
+    return False
+
+
 def astar(srcs, tgt_cells, tgt_xy, blk, vblk, hist, soft=None, vsoft=None):
     tx, ty = tgt_xy; tg = set(tgt_cells)
     h = lambda j, i: max(abs(i - tx), abs(j - ty)) + 0.4142 * min(abs(i - tx), abs(j - ty))
@@ -141,7 +154,7 @@ def astar(srcs, tgt_cells, tgt_xy, blk, vblk, hist, soft=None, vsoft=None):
             t = (L, jj, ii)
             if ng < dist.get(t, 1e18):
                 dist[t] = ng; prev[t] = s; heapq.heappush(pq, (ng + h(jj, ii), ng, t))
-        if not vblk[j, i] and not blk[1 - L, j, i]:
+        if not vblk[j, i] and not blk[1 - L, j, i] and not recent_via(prev, s):
             t = (1 - L, j, i); ng = g + VIA_COST + (PEN if vsoft is not None and vsoft[j, i] else 0)
             if ng < dist.get(t, 1e18):
                 dist[t] = ng; prev[t] = s; heapq.heappush(pq, (ng + h(j, i), ng, t))

@@ -17,7 +17,7 @@ Barrette G,JG,PinSocket_1x08_P2.54mm_Vertical,1
 Barrette ALIM,J_ALIM,PinSocket_1x04_P2.54mm_Vertical,1
 1N5819,"D1,D13,D14,D15,D16,D17,D18,D19,D20",D_DO-41_SOD81_P10.16mm_Horizontal,9
 "MF-RHT050 (0,5 A)",F1,Fuse_Bourns_MF-RHT050,1
-P6KE6.8CA,D2,D_DO-15_P10.16mm_Horizontal,1
+P4KE6.8CA,D2,D_DO-41_SOD81_P10.16mm_Horizontal,1
 100 µF 10 V,C1,CP_Radial_D6.3mm_P2.50mm,1
 1 kΩ,"R1,R11,R13,R31,R32",R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,5
 LED verte ON,D3,LED_D3.0mm,1

@@ -42,6 +42,8 @@ def main():
     run('pcb', 'export', 'step', '--subst-models', '-o', os.path.join(FAB, 'SignoBoard_revC.step'), PCB)
     for side in ('top', 'bottom'):
         run('pcb', 'render', '--side', side, '--width', '2200', '--height', '1560', '--quality', 'high', '-o', os.path.join(FAB, f'SignoBoard_revC_{side}.png'), PCB)
+    run('sch', 'erc', '--severity-all', '--format', 'report', '-o', os.path.join(FAB, 'SignoBoard_revC_ERC.rpt'), SCH)
+    run('pcb', 'drc', '--severity-all', '--schematic-parity', '--format', 'report', '-o', os.path.join(FAB, 'SignoBoard_revC_DRC.rpt'), PCB)
     for p in sorted(os.listdir(FAB)):
         print(' ', p)
 

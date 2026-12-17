@@ -21,13 +21,14 @@ Ce dossier contient le schéma, le circuit imprimé et les fichiers de fabricati
 | `fabrication/SignoBoard_revC.step` | modèle 3D, pour le boîtier et la plaque tactile (FreeCAD, Fusion…) |
 | `fabrication/SignoBoard_revC_top.png`, `_bottom.png` | vues 3D |
 | `outils/` | les scripts qui produisent tout le reste |
+| `../boitier/` | boîtier imprimé en 3D : base, plaque tactile en braille français, entretoises (STL) |
 
 ## Vérifications faites
 
 - ERC du schéma : 0 erreur, 1 avertissement (la broche « Vss » du L298N est son 5 V logique, pas une masse).
 - Le netlist du schéma et le circuit imprimé ont les mêmes 271 liaisons (parité schéma : 0 écart).
 - DRC : 0 erreur, 0 pastille non reliée. Restent 216 avertissements : textes de sérigraphie qui se chevauchent ou touchent une pastille (le fabricant coupe la sérigraphie sur les pastilles), et 5 empreintes modifiées exprès (trous de fixation de 3,4 mm, jack sans repère de façade).
-- Perçage : 459 trous métallisés (281 pastilles et 178 vias) et 9 non métallisés, comme sur la carte.
+- Perçage : 433 trous métallisés (281 pastilles et 152 vias) et 9 non métallisés, comme sur la carte.
 - Rapports complets : `fabrication/SignoBoard_revC_ERC.rpt` et `fabrication/SignoBoard_revC_DRC.rpt`.
 
 Les vues 3D montrent un vernis vert, la couleur par défaut de KiCad : le noir mat se choisit à la commande.
@@ -44,7 +45,7 @@ Tous les composants sont traversants, pour être soudés à la main dans un club
 ## Ce qui suit le dossier de la carte (page `signoboard/`)
 
 - 15 modules de A à O aux mêmes places que le dessin, barrette de 44 broches en 4 rangées, groupes et lettres au même endroit.
-- Barrette : diode anti-inversion, fusible réarmable 0,5 A, diode TVS, LED ON. Cavalier NIVEAU : 5 V ou 3,3 V pour les capteurs, le joystick, les boutons, le DHT11 et l’écran.
+- Barrette : diode anti-inversion, fusible réarmable 0,5 A, diode TVS (P4KE6.8CA, boîtier DO-41 assez bas pour rester sous la plaque tactile), LED ON. Cavalier NIVEAU : 5 V ou 3,3 V pour les capteurs, le joystick, les boutons, le DHT11 et l’écran.
 - ECHO du HC-SR04 et RX du HC-05 passent par un pont diviseur (1 kΩ / 2,2 kΩ) : rien au-dessus de 3,4 V vers une ESP32.
 - Chaque LED a sa résistance (220 Ω). Le buzzer et le vibreur passent par un transistor BC337, avec une diode. Sélecteur VOL : fort, doux (100 Ω en série), muet.
 - L298N avec 8 diodes de roue libre (1N5819), ENA et ENB tenus à l’arrêt par 10 kΩ, borniers M1 et M2, LED VM.
