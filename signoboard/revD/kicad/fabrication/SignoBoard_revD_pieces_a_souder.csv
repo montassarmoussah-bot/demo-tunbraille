@@ -20,7 +20,7 @@
 1,LED 3 mm verte ON,D3,LED_D3.0mm
 1,"NIVEAU 5 V / 3,3 V",JP1,PinHeader_1x03_P2.54mm_Vertical
 1,LED 3 mm rouge défaut,D27,LED_D3.0mm
-1,Buzzer ACTIF 12 mm 3–5 V,BZ2,Buzzer_12x9.5RM7.6
+1,Buzzer ACTIF 9 mm 3–5 V,BZ2,MagneticBuzzer_PUI_AT-0927-TT-6-R
 3,LED 5 mm rouge,"D4, D5, D7",LED_D5.0mm
 1,LED 5 mm bleue,D6,LED_D5.0mm
 1,LED 5 mm jaune,D8,LED_D5.0mm
@@ -30,7 +30,7 @@
 1,HC-05 (EN VCC GND TXD RXD STATE),J2,PinSocket_1x06_P2.54mm_Vertical
 1,LTS-6980HR (cathode commune),U1,7SegmentLED_LTS6760_LTS6780
 1,"OLED 0,96"" (GND VCC SCL SDA)",J3,PinSocket_1x04_P2.54mm_Vertical
-1,Joystick (GND +5V VRx VRy SW),J4,PinSocket_1x05_P2.54mm_Vertical
+1,Joystick PS2 10 kΩ à souder,JS1,Joystick_PS2_THT
 1,Bouton rond B1 12 mm,SW1,SW_PUSH-12mm
 1,Bouton carré B2 12 mm,SW2,SW_PUSH-12mm
 1,GL5528,R27,R_LDR_5.1x4.3mm_P3.4mm_Vertical

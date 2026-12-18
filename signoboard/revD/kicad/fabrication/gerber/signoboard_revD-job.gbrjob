@@ -5,7 +5,7 @@
       "Application": "Pcbnew",
       "Version": "10.0.9-rc1"
     },
-    "CreationDate": "2026-12-17T22:33:02+01:00"
+    "CreationDate": "2026-12-18T22:28:22+01:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
@@ -19,7 +19,7 @@
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
-    "Finish": "None"
+    "Finish": "HAL lead-free"
   },
   "DesignRules": [
     {
@@ -77,6 +77,7 @@
   "MaterialStackup": [
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Top Silk Screen"
     },
     {
@@ -85,6 +86,7 @@
     },
     {
       "Type": "SolderMask",
+      "Color": "R27G79B168",
       "Thickness": 0.01,
       "Name": "Top Solder Mask"
     },
@@ -95,6 +97,7 @@
     },
     {
       "Type": "Dielectric",
+      "Color": "R109G116B75",
       "Thickness": 1.51,
       "Material": "FR4",
       "Name": "F.Cu/B.Cu",
@@ -107,6 +110,7 @@
     },
     {
       "Type": "SolderMask",
+      "Color": "R27G79B168",
       "Thickness": 0.01,
       "Name": "Bottom Solder Mask"
     },
@@ -116,6 +120,7 @@
     },
     {
       "Type": "Legend",
+      "Color": "White",
       "Name": "Bottom Silk Screen"
     }
   ]

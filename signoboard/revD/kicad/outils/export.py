@@ -56,7 +56,7 @@ def main():
     run('pcb', 'export', 'pdf', '--layers', 'Edge.Cuts,F.Cu,B.Cu', '--mode-single', '-o', os.path.join(FAB, 'SignoBoard_revD_cuivre.pdf'), PCB)
     run('pcb', 'export', 'step', '--subst-models', '-o', os.path.join(FAB, 'SignoBoard_revD.step'), PCB)
     for side in ('top', 'bottom'):
-        run('pcb', 'render', '--side', side, '--width', '2000', '--height', '1480', '--zoom', '1.25', '--quality', 'high', '--background', 'opaque', '-o', os.path.join(FAB, f'SignoBoard_revD_{side}.png'), PCB)
+        run('pcb', 'render', '--side', side, '--width', '2000', '--height', '1480', '--zoom', '1.25', '--quality', 'high', '--background', 'opaque', '--use-board-stackup-colors', '-o', os.path.join(FAB, f'SignoBoard_revD_{side}.png'), PCB)
     run('sch', 'erc', '--severity-all', '--format', 'report', '-o', os.path.join(FAB, 'SignoBoard_revD_ERC.rpt'), SCH)
     run('pcb', 'drc', '--severity-all', '--schematic-parity', '--format', 'report', '-o', os.path.join(FAB, 'SignoBoard_revD_DRC.rpt'), PCB)
     for p in sorted(os.listdir(FAB)):

@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "SignoBoard") (type "KiCad") (uri "${KIPRJMOD}/SignoBoard.pretty") (options "") (descr "Empreintes du projet SignoBoard"))
+)

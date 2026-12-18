@@ -112,15 +112,19 @@ def modules(s):
                     if pt == '#':
                         X = tx + (i * 6 + c) * 2 * px; Y = ty + r * 2 * px
                         s.boite(X, Y, z0 + 2.9, X + 2 * px * 0.92, Y + 2 * px * 0.92, z0 + 2.95, (0.55, 0.85, 1.0), lum=(0.45, 0.75, 0.95))
-    # joystick à plat (version à broches droites), manette au centre
-    x, y = pos('J4'); z0 = SOCLE
-    s.boite(x - 1.25, y - 6.4, 8.5, x + 1.25, y + 6.4, z0, NOIR); broches(s, x, x, y - 5.08, 8.5, z0 + 1)
-    s.boite(x - 1.5, y - 13, z0, x + 32.5, y + 13, z0 + 1.6, BLEU)
-    cx = x + 17
-    s.boite(cx - 8, y - 8, z0 + 1.6, cx + 8, y + 8, z0 + 9, NOIR)
-    s.cylindre((cx, y), 'z', 3.2, z0 + 9, z0 + 15, (0.15, 0.15, 0.16))
-    s.cylindre((cx, y), 'z', 11.0, z0 + 15, z0 + 20, (0.1, 0.1, 0.11), n=48, brillant=0.4)
-    s.cylindre((cx, y), 'z', 8.0, z0 + 20, z0 + 20.6, (0.16, 0.16, 0.17), n=48)
+    # joystick PS2 soudé sur la carte : potentiomètre X (vert) à gauche, Y (rouge) en haut, bouton à droite
+    x, y = pos('JS1'); cx, cy = x - 1.016, y + 3.048
+    s.boite(cx - 8.3, cy - 8.3, 0, cx + 8.3, cy + 8.3, 1.2, ARGENT, brillant=0.7)
+    s.boite(cx - 7.5, cy - 7.5, 1.2, cx + 7.5, cy + 7.5, 10, (0.93, 0.93, 0.9))
+    s.boite(cx - 11.6, cy - 4.2, 1.0, cx - 8.3, cy + 4.2, 9, (0.15, 0.6, 0.25))
+    s.boite(cx - 4.2, cy - 11.6, 1.0, cx + 4.2, cy - 8.3, 9, (0.8, 0.12, 0.1))
+    s.boite(cx + 8.3, cy - 5.2, 0, cx + 14.2, cy + 5.2, 4, NOIR)
+    s.boite(cx - 2.6, cy - 6.2, 10, cx + 2.6, cy + 6.2, 10.3, NOIR)
+    s.cylindre((cx, cy), 'z', 2.2, 10, 17, (0.2, 0.2, 0.21))
+    s.cylindre((cx, cy), 'z', 10.0, 16.5, 23, (0.07, 0.07, 0.08), n=48, brillant=0.35)
+    s.cylindre((cx, cy), 'z', 7.5, 23, 23.6, (0.13, 0.13, 0.14), n=48)
+    # buzzer d'alarme de 9 mm (zone J) : KiCad n'a pas son modèle 3D
+    x, y = pos('BZ2'); s.cylindre((x, y), 'z', 4.5, 0, 5.5, (0.06, 0.06, 0.07), n=40); s.cylindre((x, y), 'z', 1.0, 5.5, 5.6, (0.3, 0.3, 0.3))
     # DHT11 debout, grille tournée vers le thermomètre
     x, y = pos('J6'); z0 = SOCLE
     s.boite(x - 3.8, y - 1.25, 8.5, x + 3.8, y + 1.25, z0, NOIR); broches(s, x - 2.54, x + 2.54, y, 8.5, z0 + 1)
@@ -173,7 +177,7 @@ def carte(dossier, wrls):
 
 
 def rendu(pcb, sortie, *opts):
-    r = subprocess.run([CLI, 'pcb', 'render', '--quality', 'high', '--floor', '--background', 'opaque', '-w', '2400', '-h', '1700', *opts, '-o', sortie, pcb], capture_output=True, text=True)
+    r = subprocess.run([CLI, 'pcb', 'render', '--quality', 'high', '--floor', '--use-board-stackup-colors', '--background', 'opaque', '-w', '2400', '-h', '1700', *opts, '-o', sortie, pcb], capture_output=True, text=True)
     if r.returncode or not os.path.exists(sortie):
         raise SystemExit('rendu impossible : ' + r.stdout + r.stderr)
     print('image :', os.path.basename(sortie))

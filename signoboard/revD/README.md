@@ -46,13 +46,13 @@ Les dessins sont originaux (`kicad/outils/pictos.py`). Il faut les tester avec d
 | Prise 7–12 V | zone O, bord droit | l'adaptateur secteur, pour les moteurs et les servos |
 | Borniers à vis M1 et M2 | zone L | les deux fils de chaque moteur, serrés au tournevis |
 
-Dans la zone du joystick, le module joystick s'enfiche dans le support vertical à 5 broches : il n'est pas soudé. Le rond noir est le buzzer de l'alarme. Le carré de petits points est fait de trous dans le cuivre, qui évacuent la chaleur de la puce des moteurs, soudée dessous.
+Dans la zone I, le joystick est soudé directement sur la carte : c'est le joystick « PS2 » du module KY-023, avec ses deux potentiomètres et son bouton. Le cavalier NIVEAU est en bas à gauche de la zone. Le carré de petits points est fait de trous dans le cuivre, qui évacuent la chaleur de la puce des moteurs, soudée dessous.
 
 ## Mauvais branchements
 
 La carte supporte les erreurs courantes de câblage. LED verte ✓ : c'est bon. LED rouge ✗ et bip : il faut débrancher le dernier fil. La liste des erreurs, les chiffres et les cas **non** protégés sont dans [`securite/SCENARIOS.md`](securite/SCENARIOS.md).
 
-Le cavalier NIVEAU est maintenant dans la zone du joystick. Il y a deux buzzers qui se ressemblent : BZ1 (zone N) est **passif**, BZ2 (zone I, près du ✗) est **actif**. Il ne faut pas les échanger en soudant.
+Il y a deux buzzers : BZ1 (zone N, 12 mm) est **passif**, pour les activités ; BZ2 (zone J, 9 mm, entre B1 et B2) est **actif**, pour l'alarme.
 
 ## Dossiers
 
@@ -65,7 +65,7 @@ Le cavalier NIVEAU est maintenant dans la zone du joystick. Il y a deux buzzers 
 
 ## Commander chez JLCPCB
 
-1. Envoyer `SignoBoard_revD_gerber_JLCPCB.zip`. Choisir 2 couches, 1,6 mm, vernis noir mat, sérigraphie blanche : les dessins ont besoin de ce contraste.
+1. Envoyer `SignoBoard_revD_gerber_JLCPCB.zip`. Choisir 2 couches, 1,6 mm, vernis bleu, sérigraphie blanche : les dessins ont besoin de ce contraste.
 2. Cocher l'assemblage (PCB Assembly), **face du dessous** (Bottom Side).
 3. Envoyer `SignoBoard_revD_BOM_JLCPCB.csv` et `SignoBoard_revD_CPL_JLCPCB.csv`.
 4. Choisir chaque référence dans leur stock. La colonne « JLCPCB Part # » est vide exprès : le stock change, et les numéros n'ont pas été vérifiés.
@@ -86,7 +86,8 @@ Les pièces du dessus se soudent à la main. Elles sont dans `SignoBoard_revD_pi
 - Les protections, dans l'ordre donné à la fin de `securite/SCENARIOS.md`.
 - Le courant des servos : 2 A au total par la prise 7–12 V. Par la barrette, la carte coupe vers 0,75 A (entre 0,55 et 0,95 A) : un petit servo au plus.
 - L'afficheur 7 segments est un modèle de 0,56″, comme en rév. C.
-- La prise 7–12 V et la place des modules enfichés (OLED, HC-05, joystick, HC-SR04) avec les pièces réellement achetées.
+- La prise 7–12 V et la place des modules enfichés (OLED, HC-05, HC-SR04, DHT11) avec les pièces réellement achetées.
+- Le joystick : son empreinte vient de la bibliothèque SparkFun (`kicad/SignoBoard.pretty`). Imprimer le plan à l'échelle 1 et poser le joystick acheté dessus avant de commander.
 - La lecture du braille, avec un lecteur ou un transcripteur.
 
 La page `signoboard/index.html` et la carte 3D du Hub montrent encore la rév. C.
@@ -98,7 +99,8 @@ Avec le Python de KiCad (`C:\Program Files\KiCad\10.0\bin\python.exe`) :
 ```
 cd kicad
 python outils/gen_sch.py      # schéma
-python outils/gen_pcb.py      # circuit, placement
+python outils/empreintes.py   # empreinte du joystick (bibliothèque SignoBoard.pretty)
+python outils/gen_pcb.py      # circuit, placement, vernis bleu
 python outils/router.py       # routage (2 à 3 minutes)
 python outils/finish.py       # plans de masse, vias thermiques, contrôle DRC
 python outils/export.py       # fichiers de fabrication

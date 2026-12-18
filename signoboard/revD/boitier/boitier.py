@@ -162,7 +162,7 @@ def main():
 
     # --- base : fond avec ouïes sous le L298P et le régulateur, 4 entretoises, mur jusqu'au dessus de la carte
     pilots = union(*[circle(x, y, PILOT_D / 2) for x, y in HOLES]); feet = union(*[circle(x, y, 5.2) for x, y in [(13, 13), (W - 13, 13), (13, H - 13), (W - 13, H - 13)]])
-    ouies = union(*[rrect(139 + 4.0 * k, 52, 2.0, 24, 1.0) for k in range(7)], *[rrect(139 + 4.0 * k, 84, 2.0, 12, 1.0) for k in range(7)])
+    ouies = union(*[rrect(139 + 4.0 * k, 54, 2.0, 24, 1.0) for k in range(7)], *[rrect(139 + 4.0 * k, 84, 2.0, 12, 1.0) for k in range(7)])
     base = []
     for k in range(n):                                                                     # arête du bas chanfreinée, logements de patins de 0,6 mm
         z = PAS * k; s = ext(CHANF - z); base.append(slab(minus(s, ouies, *([feet] if z < 0.59 else []), *([pilots] if z > 0.79 else [])), z, z + PAS, f'b{k}'))

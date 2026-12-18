@@ -61,6 +61,19 @@ def place(f, x, y, rot, row, bottom=False):
     f.SetPosition(V(x - cx, y - cy))
 
 
+def couleurs(chemin):
+    """vernis bleu et sérigraphie blanche, écrits dans l'empilage de la carte (KiCad et les images d'aperçu les utilisent)"""
+    c = lambda nom, typ, plus='': f'(layer "{nom}" (type "{typ}"){plus})'
+    pile = ('(stackup ' + ' '.join([c('F.SilkS', 'Top Silk Screen', ' (color "White")'), c('F.Paste', 'Top Solder Paste'), c('F.Mask', 'Top Solder Mask', ' (color "#1B4FA8E6") (thickness 0.01)'),
+                                    c('F.Cu', 'copper', ' (thickness 0.035)'), c('dielectric 1', 'core', ' (color "FR4 natural") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)'),
+                                    c('B.Cu', 'copper', ' (thickness 0.035)'), c('B.Mask', 'Bottom Solder Mask', ' (color "#1B4FA8E6") (thickness 0.01)'), c('B.Paste', 'Bottom Solder Paste'),
+                                    c('B.SilkS', 'Bottom Silk Screen', ' (color "White")')]) + ' (copper_finish "HAL lead-free") (dielectric_constraints no))')
+    t = open(chemin, encoding='utf-8').read()
+    if '(stackup' not in t:
+        t = t.replace('(setup', '(setup\n\t\t' + pile, 1)
+        open(chemin, 'w', encoding='utf-8', newline='\n').write(t)
+
+
 def main():
     b = pcbnew.BOARD()
     b.SetCopperLayerCount(2)
@@ -74,7 +87,7 @@ def main():
         return nets[n]
     for p in PARTS:
         lib, name = p['fp'].split(':')
-        f = pcbnew.FootprintLoad(os.path.join(K.FPDIR, lib + '.pretty'), name)
+        f = pcbnew.FootprintLoad(os.path.join(HERE, lib + '.pretty') if lib == 'SignoBoard' else os.path.join(K.FPDIR, lib + '.pretty'), name)
         f.SetReference(p['ref']); f.SetValue(p['value']); f.SetFPIDAsString(p['fp'])
         f.Reference().SetLayer(pcbnew.F_Fab); f.Value().SetLayer(pcbnew.F_Fab); f.Value().SetVisible(False)
         for g in list(f.GraphicalItems()):
@@ -123,6 +136,7 @@ def main():
     B = pcbnew.B_SilkS
     t = text(b, 'SignoBoard rév. D · by TunBraille · Project STEM4ALL', 60, 30, 1.6, layer=B); t.SetMirrored(True)
     pcbnew.SaveBoard(OUT, b)
+    couleurs(OUT)
     # projet : classes de nets (pistes larges pour les moteurs et l'alimentation)
     classes = [{'name': 'Default', 'clearance': 0.2, 'track_width': SIGNAL, 'via_diameter': 0.6, 'via_drill': 0.3, 'microvia_diameter': 0.3, 'microvia_drill': 0.1,
                 'diff_pair_width': 0.2, 'diff_pair_gap': 0.25, 'diff_pair_via_gap': 0.25, 'wire_width': 6, 'bus_width': 12, 'line_style': 0, 'schematic_color': 'rgba(0, 0, 0, 0.000)', 'pcb_color': 'rgba(0, 0, 0, 0.000)', 'priority': 2147483647}]

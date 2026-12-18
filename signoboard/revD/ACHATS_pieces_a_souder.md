@@ -24,7 +24,6 @@ Prix relevés le 17 décembre 2026 dans quatre boutiques tunisiennes : 2B Tradin
 | Bouton 12 × 12 × 7,3 mm | 0,500 DT | CoThings |
 | Capuchon rond pour bouton 12 × 12 | 0,150 DT | CoThings |
 | Photorésistance GL5528 | 0,450 DT | CoThings |
-| Buzzer actif 5 V (vérifier l'écart de 7,6 mm) | 1,349 à 1,400 DT | Celectronix, CoThings |
 | Prise d'alimentation DC-005 (vérifier qu'elle entre) | 0,800 DT | CoThings |
 | Capteur DHT11 | 3,000 DT | 2B Trading, Seli |
 
@@ -37,6 +36,8 @@ Pièces de la carte : environ 7,5 DT par carte, soit 165 à 180 DT pour 22 carte
 | Afficheur 0,56″, 1 chiffre, cathode commune | en rupture chez Seli (1,500 DT), absent ailleurs |
 | Capuchon carré pour bouton 12 × 12 (B2) | introuvable |
 | Buzzer passif 12 × 9,5 mm, écart 7,6 mm | CoThings en a un à 1,000 DT, taille non précisée : à vérifier, sinon Chine |
+| Buzzer actif 9 mm (alarme), écart 4 mm | format 9055, pas trouvé en Tunisie |
+| Joystick PS2 à souder, 10 kΩ, avec capuchon | le composant du KY-023, vendu seul en Chine (environ 2 ¥) |
 | Vibreur plat 10 mm (1027) | en rupture chez Seli ; ailleurs, seulement des modèles cylindriques à 4,8 DT et plus |
 | Interrupteur C&K OS103012MU1QP1 | les modèles tunisiens ont d'autres pattes |
 
@@ -52,11 +53,10 @@ La carte de programmation (Arduino Uno, Nano, Mega, ESP32…) ne fait pas partie
 | Écran OLED 0,96″ I2C | 16,500 DT (2B Trading) | 4 DT | Chine |
 | Servo SG90 (2 par kit) | 6,500 DT (Seli, Celectronix) | 2,5 DT | Chine |
 | Moteur TT jaune (2 par kit) | 4,200 DT (2B Trading) | 1,2 DT | Chine |
-| Joystick KY-023 | 5,500 DT (Celectronix) | 1 DT | Chine |
 | HC-SR04 | 4,600 DT (Celectronix) | 1,5 DT | Chine, ou Tunisie (petit écart) |
 | DHT11 | 3,000 DT (2B Trading, Seli) | 2 DT | Tunisie |
 
-Un kit de modules : environ 66 DT en Tunisie, au meilleur prix de chaque boutique, contre environ 24 DT si tout vient de Chine sauf le DHT11. Pour 22 kits : environ 1 460 DT contre 520 DT.
+Un kit de modules : environ 60 DT en Tunisie, au meilleur prix de chaque boutique, contre environ 23 DT si tout vient de Chine sauf le DHT11. Pour 22 kits : environ 1 340 DT contre 500 DT. Le joystick n'est plus un module : il est soudé sur la carte.
 
 ## Pièces standard (Taobao)
 
@@ -85,10 +85,11 @@ Un kit de modules : environ 66 DT en Tunisie, au meilleur prix de chaque boutiqu
 | Capuchon carré pour bouton 12 × 12 (B2) | 1 | 25 | 12x12 按键帽 方形 | |
 | Photorésistance GL5528 | 1 | 25 | 光敏电阻 5528 5mm | |
 | Buzzer **PASSIF** 12 × 9,5 mm, 5 V (zone N) | 1 | 25 | 无源蜂鸣器 12095 5V | pattes écartées de 7,6 mm |
-| Buzzer **ACTIF** 12 × 9,5 mm, 3 à 5 V (zone I, alarme) | 1 | 25 | 有源蜂鸣器 12095 3V 5V | pattes écartées de 7,6 mm |
+| Buzzer **ACTIF** 9 × 5,5 mm, 3 à 5 V (zone J, alarme) | 1 | 25 | 有源蜂鸣器 9055 5V | pattes écartées de 4 mm |
+| Joystick PS2 2 axes, 10 kΩ, avec bouton et capuchon | 1 | 25 | PS2 摇杆 电位器 10K 带帽 | les mêmes pattes que le composant du KY-023 |
 | Vibreur plat 10 mm, 3 V, avec fils | 1 | 25 | 1027 扁平振动马达 3V 带线 | |
 
-Les deux buzzers se ressemblent. L'actif a souvent une étiquette sur le dessus et une patte + plus longue. Le passif laisse voir son petit circuit vert par-dessous. Il faut les garder dans deux sachets séparés.
+Les deux buzzers n'ont pas la même taille : 12 mm pour le passif (zone N), 9 mm pour l'actif (zone J). On ne peut donc pas les échanger en soudant.
 
 ## Pièces à prendre avec la référence exacte (立创商城 ou distributeur)
 
@@ -112,7 +113,6 @@ Il faut vérifier l'**ordre des broches** imprimé sur chaque module. Certains v
 | Capteur de distance HC-SR04 | VCC TRIG ECHO GND |
 | Bluetooth HC-05 (carte ZS-040, 6 broches) | EN VCC GND TXD RXD STATE |
 | Écran OLED 0,96″ I2C, 4 broches | **GND VCC SCL SDA** (il existe une version VCC GND : ne pas la prendre) |
-| Joystick KY-023 | GND +5V VRx VRy SW |
 | Capteur DHT11 sur petite carte, 3 broches | **VCC DATA GND** |
 | Servo SG90 (2 par kit) | fil orange = signal, rouge = +, marron = − |
 | Moteur TT 3–6 V (2 par kit) | ses deux fils se serrent dans le bornier à vis |

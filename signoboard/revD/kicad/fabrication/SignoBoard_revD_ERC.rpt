@@ -1,10 +1,10 @@
-ERC report (2026-12-17T22:33:39, Encoding UTF8)
+ERC report (2026-12-18T22:29:13, Encoding UTF8)
 Report includes: Errors, Warnings, Exclusions
 
 ***** Sheet /
 [ground_pin_not_ground]: Pin Vss not connectée à un net de "GND"
     ; warning
-    @(671.83 mm, 287.02 mm): Symbol U2 Pin 12 [Vss, Power input, Line]
+    @(671.83 mm, 292.10 mm): Symbol U2 Pin 12 [Vss, Power input, Line]
 
  ** ERC messages: 1  Errors 0  Warnings 1
 

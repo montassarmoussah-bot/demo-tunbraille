@@ -1,32 +1,48 @@
 ** Drc report for signoboard_revD.kicad_pcb **
-** Created on 2026-12-17T22:33:42 **
+** Created on 2026-12-18T22:29:16 **
 ** Report includes: Errors, Warnings, Exclusions **
 
-** Found 12 DRC violations **
+** Found 24 DRC violations **
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(23.0900 mm, 91.8900 mm): Segment of SW2 on F.Silkscreen
+    @(34.9000 mm, 91.1000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(35.3100 mm, 91.8900 mm): Segment of SW2 on F.Silkscreen
+    @(34.9000 mm, 91.1000 mm): Circle on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(34.9000 mm, 91.2000 mm): PCB text 'J' on F.Silkscreen
+    @(23.0900 mm, 91.8900 mm): Segment of SW2 on F.Silkscreen
+[silk_overlap]: Silkscreen clearance
+    Rule: configuration des contraintes de la sérigraphie; warning
+    @(34.9000 mm, 91.2000 mm): PCB text 'J' on F.Silkscreen
+    @(35.3100 mm, 91.8900 mm): Segment of SW2 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
     @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
     @(78.3765 mm, 20.4992 mm): Segment of D10 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
-    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
     @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
     @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
     @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
-    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
     @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
-    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
     @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
+    @(81.8017 mm, 11.1381 mm): Polygon on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
-    @(165.5000 mm, 89.0000 mm): Segment on F.Silkscreen
     @(161.0000 mm, 104.4667 mm): Segment of J11 on F.Silkscreen
+    @(165.5000 mm, 89.0000 mm): Segment on F.Silkscreen
 [silk_overlap]: Silkscreen clearance
     Rule: configuration des contraintes de la sérigraphie; warning
     @(169.8000 mm, 113.6667 mm): Segment of J11 on F.Silkscreen
@@ -51,6 +67,38 @@
     Local override; warning
     @(80.9365 mm, 20.2000 mm): Arc of D10 on F.Silkscreen
     @(83.3495 mm, 20.9620 mm): PTH pad 4 [N_D_B] of D10
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.8000 mm, 38.9000 mm): Rectangle of JS1 on F.Silkscreen
+    @(149.1675 mm, 54.8200 mm): PTH pad [<no net>] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.8000 mm, 38.9000 mm): Rectangle of JS1 on F.Silkscreen
+    @(135.8325 mm, 54.8200 mm): PTH pad [<no net>] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.8000 mm, 38.9000 mm): Rectangle of JS1 on F.Silkscreen
+    @(150.1200 mm, 44.0250 mm): PTH pad 7 [N_SW] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.8000 mm, 38.9000 mm): Rectangle of JS1 on F.Silkscreen
+    @(150.1200 mm, 50.3750 mm): PTH pad 9 [unconnected-(JS1-Pin_9-Pad9)] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(156.7000 mm, 42.0000 mm): Rectangle of JS1 on F.Silkscreen
+    @(150.1200 mm, 44.0250 mm): PTH pad 7 [N_SW] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(156.7000 mm, 42.0000 mm): Rectangle of JS1 on F.Silkscreen
+    @(150.1200 mm, 50.3750 mm): PTH pad 9 [unconnected-(JS1-Pin_9-Pad9)] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.8000 mm, 38.9000 mm): Rectangle of JS1 on F.Silkscreen
+    @(135.8325 mm, 39.5800 mm): PTH pad [<no net>] of JS1
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(150.8000 mm, 38.9000 mm): Rectangle of JS1 on F.Silkscreen
+    @(149.1675 mm, 39.5800 mm): PTH pad [<no net>] of JS1
 
 ** Found 0 unconnected pads **
 

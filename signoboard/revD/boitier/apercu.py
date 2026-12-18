@@ -54,7 +54,7 @@ if __name__ == '__main__':
     pcb = carte[:, :, 2].max(1) < 9.75; B, C, V, G = (52, 60, 72), (245, 196, 48), (28, 92, 66), (172, 178, 186)
     render([cadre[~rel], cadre[rel]], os.path.join(HERE, 'apercu_cadre.png'), view=(0.0, -0.12, 1.0), size=(1900, 1420), colors=[C, N], title='Cadre : une fenêtre par zone, lettre en relief et braille français')
     render([base], os.path.join(HERE, 'apercu_base.png'), view=(0.3, -0.8, 0.9), colors=[B], title='Base : 4 entretoises, ouïes sous le L298P')
-    seri = serigraphie(); W_ = (240, 240, 236); V = (30, 34, 38)                     # vernis noir mat, sérigraphie blanche
+    seri = serigraphie(); W_ = (240, 240, 236); V = (27, 79, 168)                    # vernis bleu, sérigraphie blanche
     render([base, carte[pcb], seri, carte[~pcb], cadre[~rel], cadre[rel]], os.path.join(HERE, 'apercu_monte.png'), view=(0.12, -0.55, 1.0), size=(1900, 1420), colors=[B, V, W_, G, C, N], title='Monté : 12,7 mm d\u2019épaisseur, 4 vis')
     haut = cadre + np.array([0, 0, 45.0]); mil = carte + np.array([0, 0, 18.0])
     render([base, mil[pcb], seri + np.array([0, 0, 18.0]), mil[~pcb], haut[~rel], haut[rel]], os.path.join(HERE, 'apercu_eclate.png'), view=(0.35, -1.0, 0.55), size=(1900, 1420), colors=[B, V, W_, G, C, N], title='Base, carte, cadre')

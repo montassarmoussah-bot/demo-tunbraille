@@ -40,7 +40,7 @@ Le bip est là pour les élèves qui ne voient pas la LED.
 | 5V ou GND sur une sortie de capteur | jusqu'à 1 A dans le module | 18 mA au plus | non |
 | Broche programmée en sortie par erreur, bouton ou joystick appuyé | 191 mA, la broche grille | 9 mA au plus | non |
 | HC-SR04 ou DHT11 à l'envers | toute la carte s'arrête, le module chauffe | coupure répétée, le module chauffe peu | oui |
-| Joystick à l'envers | sans danger | sans danger | non |
+| Joystick | module enfiché, sans danger à l'envers | soudé sur la carte : impossible à mettre à l'envers | non |
 | Écran OLED à l'envers | 113 mA dans l'Arduino | Arduino protégé ; environ 22 mA dans l'écran | non |
 | Servo à l'envers | 59 mA dans la broche | 9 mA | non |
 | Deux servos alimentés par la barrette | le 5 V baisse | coupure : mettre le cavalier sur « prise » | oui |

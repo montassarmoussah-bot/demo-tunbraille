@@ -146,6 +146,10 @@ class Carte:
                 L += [f'R{r}q {N["12"]} {G} 200', f'D{r}s {G} {N["12"]} DSUB', f'R{r}m {N["6"]} {G} 1k']
                 for k in ('7', '8', '9', '13', '14', '15'):
                     L += [f'V{r}{k} {N[k]} {r}{k}_a 0', f'R{r}{k} {r}{k}_a {G} 150k', f'D{r}{k} {G} {r}{k}_a DESD']; self.inj.append((f'L298P {p["pins"][k]}', f'v{r}{k}', N[k], 'l298'))
+            elif val.startswith('Joystick PS2'):                        # deux potentiomètres de 10 kΩ et le bouton, soudés sur la carte
+                for (a, w, g), f in [(('1', '2', '3'), e['joy'][0]), (('4', '5', '6'), e['joy'][1])]:
+                    L.extend([f'R{r}{w}h {N[a]} {N[w]} {10e3 * (1 - f) + 20}', f'R{r}{w}b {N[w]} {N[g]} {10e3 * f + 20}'])
+                L.append(f'R{r}s {N["7"]} {N["8"]} {.5 if e["joy_sw"] else 1e9}')
             elif ref in ('J1', 'J2', 'J3', 'J4', 'J6') and e['modules']:
                 self.module(L, ref, p, e, clamp)
             elif ref in ('J9', 'J10') and e['servo']:

@@ -89,10 +89,10 @@ P('D2', 'Diode:SMAJ5.0CA', 'SMAJ5.0CA', SMA, {'1': '+5V', '2': 'GND'}, (80.8, 77
 P('F1', 'Device:Polyfuse', 'PTC 1812 0,5 A', F18, {'1': 'GND2', '2': 'GND'}, (113.5, 86.3, 0), 'alim', side='B')                  # VIN et GND reliés par la carte
 R('R1', '1 kΩ', '+5V', 'N_ON', (118.2, 48.0, 0), 'alim')
 P('D3', 'Device:LED', 'LED 3 mm verte ON', LED3, {'2': 'N_ON', '1': 'GND'}, (120, 43.2, 90), 'alim')
-P('U5', 'Regulator_Linear:AP2112K-3.3', 'AP2112K-3.3', 'Package_TO_SOT_SMD:SOT-23-5', {'1': '+5V', '2': 'GND', '3': '+5V', '5': '+3V3'}, (131.6, 43, 0), 'alim', side='B', nc=['4'])
-P('C10', 'Device:C', '1 µF 50 V', C08, {'1': '+5V', '2': 'GND'}, (131.6, 39.6, 0), 'alim', side='B')
-P('C11', 'Device:C', '1 µF 50 V', C08, {'1': '+3V3', '2': 'GND'}, (131.6, 46.4, 0), 'alim', side='B')
-P('JP1', 'Jumper:Jumper_3_Open', 'NIVEAU 5 V / 3,3 V', HEAD.format(3), {'1': '+5V', '2': 'VL', '3': '+3V3'}, (138, 43.2, 90), 'alim')
+P('U5', 'Regulator_Linear:AP2112K-3.3', 'AP2112K-3.3', 'Package_TO_SOT_SMD:SOT-23-5', {'1': '+5V', '2': 'GND', '3': '+5V', '5': '+3V3'}, (163.5, 52.0, 0), 'alim', side='B', nc=['4'])
+P('C10', 'Device:C', '1 µF 50 V', C08, {'1': '+5V', '2': 'GND'}, (163.5, 48.8, 0), 'alim', side='B')
+P('C11', 'Device:C', '1 µF 50 V', C08, {'1': '+3V3', '2': 'GND'}, (163.5, 55.2, 0), 'alim', side='B')
+P('JP1', 'Jumper:Jumper_3_Open', 'NIVEAU 5 V / 3,3 V', HEAD.format(3), {'1': '+5V', '2': 'VL', '3': '+3V3'}, (132.6, 63.5, 0), 'alim')
 
 # ------------------------------------------------------------------ alarme : LED rouge et bip quand un fil est mal mis (inversion, tension trop haute, court-circuit)
 P('Q5', 'Transistor_BJT:BC807', 'BC807', SOT, {'1': 'N_QB5', '2': '5V_D', '3': 'N_ALC'}, (106.8, 52.4, 0), 'alarme', side='B')
@@ -105,7 +105,7 @@ P('D27', 'Device:LED', 'LED 3 mm rouge défaut', LED3, {'2': 'N_LEDR', '1': 'N_E
 P('Q6', 'Transistor_BJT:BC817', 'BC817', SOT, {'1': 'N_QB6', '2': 'N_BZA', '3': 'N_ERRP'}, (112.4, 51.8, 0), 'alarme', side='B')
 R('R40', '1 kΩ', 'N_ERRP', 'N_QB6', (112.4, 48.6, 0), 'alarme')
 P('D28', 'Device:D_Zener', 'BZT52C5V1', SOD, {'1': 'N_QB6', '2': 'N_ERRN'}, (112.4, 54.8, 0), 'alarme', side='B')
-P('BZ2', 'Device:Buzzer', 'Buzzer ACTIF 12 mm 3–5 V', 'Buzzer_Beeper:Buzzer_12x9.5RM7.6', {'1': 'N_BZA', '2': 'N_ERRN'}, (150.5, 42, 0), 'alarme')
+P('BZ2', 'Device:Buzzer', 'Buzzer ACTIF 9 mm 3–5 V', 'Buzzer_Beeper:MagneticBuzzer_PUI_AT-0927-TT-6-R', {'1': 'N_BZA', '2': 'N_ERRN'}, (21, 110.6, 0), 'alarme')
 
 
 # ------------------------------------------------------------------ A · B · C · D : LED 5 mm, 330 Ω dessous (même reliée à VIN, la LED tient)
@@ -144,16 +144,17 @@ P('U1', 'Display_Character:LTS-6980HR', 'LTS-6980HR (cathode commune)', 'Display
 # ------------------------------------------------------------------ H · OLED     I · joystick (appui inversé : HIGH quand on appuie)
 P('J3', 'Connector_Generic:Conn_01x04', 'OLED 0,96" (GND VCC SCL SDA)', SOCK.format(4), {'1': 'GND', '2': 'VL', '3': 'N_SCL', '4': 'N_SDA'}, (46.5, 48, 90), 'H')
 serie('R50', '560 Ω', 'H', 'SDA', 'N_SDA', 'H', R12); serie('R51', '560 Ω', 'H', 'SCL', 'N_SCL', 'H', R12)
-P('J4', 'Connector_Generic:Conn_01x05', 'Joystick (GND +5V VRx VRy SW)', SOCK.format(5), {'1': 'GND', '2': 'VL', '3': 'N_VRX', '4': 'N_VRY', '5': 'N_SW'}, (134, 60, 0), 'I')
+JX, JY = 142.5, 47.2                                # axe de la manette ; place() vise le centre des broches numérotées, décalé de (1,016 ; −3,048) une fois tourné
+P('JS1', 'Connector_Generic:Conn_01x10', 'Joystick PS2 10 kΩ à souder', 'SignoBoard:Joystick_PS2_THT', {'1': 'VL', '2': 'N_VRX', '3': 'GND', '4': 'VL', '5': 'N_VRY', '6': 'GND', '7': 'N_SW', '8': 'GND'}, (JX + 1.016, JY - 3.048, 270), 'I', nc=['9', '10'])
 serie('R52', '1 kΩ', 'I', 'X', 'N_VRX', 'I'); serie('R53', '1 kΩ', 'I', 'Y', 'N_VRY', 'I'); serie('R54', '1 kΩ', 'I', 'SW', 'N_JSW', 'I')
 P('Q1', 'Transistor_FET:AO3401A', 'AO3401A', SOT, {'1': 'N_SW', '2': 'VL', '3': 'N_JSW'}, (138.6, 48.2, 0), 'I', side='B')
 R('R23', '10 kΩ', 'VL', 'N_SW', (143.2, 47.0, 0), 'I')
 R('R24', '10 kΩ', 'N_JSW', 'GND', (143.2, 49.4, 0), 'I')
 
 # ------------------------------------------------------------------ J · boutons     K · lumière     M · DHT11
-P('SW1', 'Switch:SW_Push', 'Bouton rond B1 12 mm', 'Button_Switch_THT:SW_PUSH-12mm', {'1': 'N_VLJ', '2': 'J_B1'}, (12.8, 100.5, 0), 'J')
-P('SW2', 'Switch:SW_Push', 'Bouton carré B2 12 mm', 'Button_Switch_THT:SW_PUSH-12mm', {'1': 'N_VLJ', '2': 'J_B2'}, (29.2, 100.5, 0), 'J')
-R('R55', '1 kΩ', 'VL', 'N_VLJ', (21, 100.4, 0), 'J')
+P('SW1', 'Switch:SW_Push', 'Bouton rond B1 12 mm', 'Button_Switch_THT:SW_PUSH-12mm', {'1': 'N_VLJ', '2': 'J_B1'}, (12.8, 98.0, 0), 'J')
+P('SW2', 'Switch:SW_Push', 'Bouton carré B2 12 mm', 'Button_Switch_THT:SW_PUSH-12mm', {'1': 'N_VLJ', '2': 'J_B2'}, (29.2, 98.0, 0), 'J')
+R('R55', '1 kΩ', 'VL', 'N_VLJ', (14.5, 106.6, 0), 'J')
 R('R25', '10 kΩ', 'J_B1', 'GND', (9, 108.5, 0), 'J')
 R('R26', '10 kΩ', 'J_B2', 'GND', (33, 108.5, 0), 'J')
 P('R27', 'Device:R_Photo', 'GL5528', 'OptoDevice:R_LDR_5.1x4.3mm_P3.4mm_Vertical', {'1': 'VL', '2': 'K_L'}, (49, 103.5, 0), 'K')
@@ -177,31 +178,31 @@ P('D12', 'Diode:1N4148W', '1N4148W', SOD, {'1': '+5V', '2': 'N_VBC'}, (104.5, 10
 # ------------------------------------------------------------------ L · L298P (CMS, semelle soudée au plan de masse) sous la zone du joystick ; 8 diodes SS34
 P('U2', 'Driver_Motor:L298P', 'L298P', 'Package_SO:HSOP-20-1EP_11.0x15.9mm_P1.27mm_SlugDown',
   {'1': 'GND', '2': 'N_SA', '4': 'M1A', '5': 'M1B', '6': 'VM', '7': 'N_IN1', '8': 'N_ENA', '9': 'N_IN2', '10': 'GND', '11': 'GND', '12': '+5V', '13': 'N_IN3', '14': 'N_ENB', '15': 'N_IN4',
-   '16': 'M2A', '17': 'M2B', '19': 'N_SB', '20': 'GND', '21': 'GND'}, (151, 64, 0), 'L', side='B', nc=['3', '18'])
+   '16': 'M2A', '17': 'M2B', '19': 'N_SB', '20': 'GND', '21': 'GND'}, (151, 66, 0), 'L', side='B', nc=['3', '18'])
 # chaque sortie a ses deux diodes côté puce : M1 à gauche, M2 à droite ; VM et masse vers l'extérieur
-for i, (out, dx, yy) in enumerate([('M1B', 138.6, 64.0), ('M1A', 138.6, 71.4), ('M2A', 163.4, 64.0), ('M2B', 163.4, 71.4)]):
+for i, (out, dx, yy) in enumerate([('M1B', 138.6, 66.0), ('M1A', 138.6, 73.4), ('M2A', 163.4, 66.0), ('M2B', 163.4, 73.4)]):
     g = dx < 151
     P(f'D{13 + 2 * i}', 'Diode:SS34', 'SS34', SMA, {'2': out, '1': 'VM'}, (dx, yy, 0 if g else 180), 'L', side='B')
     P(f'D{14 + 2 * i}', 'Diode:SS34', 'SS34', SMA, {'2': 'GND', '1': out}, (dx, yy + 3.7, 180 if g else 0), 'L', side='B')
-R('R33', '10 kΩ', 'N_ENA', 'GND', (148, 51, 0), 'L')
-R('R34', '10 kΩ', 'N_ENB', 'GND', (154, 51, 0), 'L')
+R('R33', '10 kΩ', 'N_ENA', 'GND', (146.2, 51.6, 0), 'L')
+R('R34', '10 kΩ', 'N_ENB', 'GND', (158.4, 53.6, 0), 'L')
 for i, (a, n) in enumerate([('ENA', 'N_ENA'), ('IN1', 'N_IN1'), ('IN2', 'N_IN2'), ('IN3', 'N_IN3'), ('IN4', 'N_IN4'), ('ENB', 'N_ENB')]):
     serie(f'R{57 + i}', '1 kΩ', 'L', a, n, 'L')
 for i, (a, c) in enumerate([('N_ENA', 'N_IN1'), ('N_IN2', 'N_IN3'), ('N_IN4', 'N_ENB')]):                    # entrées bloquées à 5,3 V : le L298P n'en supporte que 7
     P(f'D{31 + i}', 'Diode:BAT54C', 'BAT54C', SOT, {'1': a, '2': c, '3': '+5V'}, (97.5 + 5.1 * i, 64.6, 0), 'L', side='B')
 # court-circuit d'un moteur : au-dessus d'environ 1,7 A, ENA et ENB passent à 0 pendant quelques millisecondes, et l'alarme s'allume
-R('R41', '0,5 Ω 1 W', 'N_SA', 'GND', (140.2, 80.6, 0), 'L', R25W)
-R('R42', '0,5 Ω 1 W', 'N_SB', 'GND', (162.4, 80.6, 180), 'L', R25W)
-P('D29', 'Diode:BAT54C', 'BAT54C', SOT, {'1': 'N_SA', '2': 'N_SB', '3': 'N_PIC'}, (146.3, 80.2, 90), 'L', side='B')
-R('R46', '10 Ω', 'N_PIC', 'N_HOLD', (145.4, 84.6, 0), 'L')
-P('C12', 'Device:C', '1 µF 50 V', C08, {'1': 'N_HOLD', '2': 'GND'}, (141.4, 84.6, 180), 'L', side='B')
-R('R47', '2,2 kΩ', 'N_HOLD', 'GND', (137.4, 84.6, 180), 'L')
-R('R43', '10 kΩ', 'N_HOLD', 'N_QB7', (150.5, 43.8, 0), 'L'); P('Q7', 'Transistor_BJT:BC817', 'BC817', SOT, {'1': 'N_QB7', '2': 'GND', '3': 'N_ENA'}, (149.6, 47.2, 0), 'L', side='B')
+R('R41', '0,5 Ω 1 W', 'N_SA', 'GND', (140.2, 82.6, 0), 'L', R25W)
+R('R42', '0,5 Ω 1 W', 'N_SB', 'GND', (162.4, 82.6, 180), 'L', R25W)
+P('D29', 'Diode:BAT54C', 'BAT54C', SOT, {'1': 'N_SA', '2': 'N_SB', '3': 'N_PIC'}, (146.3, 82.2, 90), 'L', side='B')
+R('R46', '10 Ω', 'N_PIC', 'N_HOLD', (145.4, 86.3, 0), 'L')
+P('C12', 'Device:C', '1 µF 50 V', C08, {'1': 'N_HOLD', '2': 'GND'}, (141.4, 86.6, 180), 'L', side='B')
+R('R47', '2,2 kΩ', 'N_HOLD', 'GND', (137.4, 86.6, 180), 'L')
+R('R43', '10 kΩ', 'N_HOLD', 'N_QB7', (146.0, 42.2, 0), 'L'); P('Q7', 'Transistor_BJT:BC817', 'BC817', SOT, {'1': 'N_QB7', '2': 'GND', '3': 'N_ENA'}, (149.6, 47.2, 0), 'L', side='B')
 R('R44', '10 kΩ', 'N_HOLD', 'N_QB8', (160.6, 46.2, 0), 'L'); P('Q8', 'Transistor_BJT:BC817', 'BC817', SOT, {'1': 'N_QB8', '2': 'GND', '3': 'N_ENB'}, (156, 47.2, 0), 'L', side='B')
 R('R45', '10 kΩ', 'N_HOLD', 'N_QB9', (96.8, 50.2, 0), 'L'); P('Q9', 'Transistor_BJT:BC817', 'BC817', SOT, {'1': 'N_QB9', '2': 'GND', '3': 'N_FLAG'}, (99.6, 53.4, 0), 'L', side='B')
-P('C2', 'Device:C', '100 nF', C08, {'1': 'VM', '2': 'GND'}, (147, 75.2, 0), 'L', side='B')
-P('C3', 'Device:C', '100 nF', C08, {'1': '+5V', '2': 'GND'}, (163, 59.0, 0), 'L', side='B')
-P('C4', 'Device:C_Polarized', '47 µF 35 V', 'Capacitor_SMD:CP_Elec_6.3x5.8', {'1': 'VM', '2': 'GND'}, (153, 80.2, 0), 'L', side='B')
+P('C2', 'Device:C', '100 nF', C08, {'1': 'VM', '2': 'GND'}, (147, 77.2, 0), 'L', side='B')
+P('C3', 'Device:C', '100 nF', C08, {'1': '+5V', '2': 'GND'}, (163, 61.0, 0), 'L', side='B')
+P('C4', 'Device:C_Polarized', '47 µF 35 V', 'Capacitor_SMD:CP_Elec_6.3x5.8', {'1': 'VM', '2': 'GND'}, (153, 82.2, 0), 'L', side='B')
 BORNIER = 'TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal'     # bornier à vis 2 points, pas de 5,08 mm (KF301-2P)
 P('J7', 'Connector:Screw_Terminal_01x02', 'Moteur M1 (bornier à vis)', BORNIER, {'1': 'M1A', '2': 'M1B'}, (117.9, 109, 0), 'L')
 P('J8', 'Connector:Screw_Terminal_01x02', 'Moteur M2 (bornier à vis)', BORNIER, {'1': 'M2A', '2': 'M2B'}, (129.1, 109, 0), 'L')
@@ -235,20 +236,20 @@ SIGNAL = 0.25
 # textes de sérigraphie, dessus : (texte, x, y, hauteur, alignement)
 LABELS = [('+', 121.8, 81.5, 1.9, 'c'), ('−', 121.8, 76.5, 1.9, 'c'), ('5V', 124.4, 84.0, 0.9, 'c'), ('GND', 124.4, 74.2, 0.9, 'c'),
           ('+', 108.19, 24.2, 1.8, 'c'), ('−', 115.81, 24.2, 1.8, 'c'), ('+', 147.19, 24.1, 1.6, 'c'), ('−', 149.73, 24.1, 1.6, 'c'), ('−', 42.69, 45.4, 1.8, 'c'), ('+', 45.23, 45.4, 1.8, 'c'), ('+', 65.96, 102.6, 1.5, 'c'), ('−', 71.04, 102.6, 1.5, 'c'),
-          ('NIVEAU', 138, 40.6, 1.0, 'c'), ('5V', 135.2, 45.7, 0.9, 'c'), ('VL', 138, 45.7, 0.9, 'c'), ('3V3', 140.9, 45.7, 0.9, 'c'),
+          ('NIVEAU', 133.3, 58.9, 0.9, 'c'), ('5V', 134.4, 60.96, 0.9, 'l'), ('VL', 134.4, 63.5, 0.9, 'l'), ('3V3', 134.4, 66.04, 0.9, 'l'),
           ('VCC TRIG ECHO GND', 112, 30.6, 0.9, 'c'), ('EN VCC GND TX RX ST', 151, 30.6, 0.9, 'c'), ('GND VCC SCL SDA', 46.5, 51.6, 0.9, 'c'),
           ('B1', 11.6, 111, 1.7, 'c'), ('B2', 30.6, 111, 1.7, 'c'), ('°C    %', 68.5, 112.6, 1.8, 'c'), ('VCC T GND', 68.5, 108.6, 0.9, 'c'),
           ('VOL  F  D  M', 95, 105.6, 1.0, 'c'), ('M1', 117.9, 102.9, 1.3, 'c'), ('M2', 129.1, 102.9, 1.3, 'c'), ('VM', 121.5, 96, 1.2, 'l'),
           ('1   S  +  −', 144, 94.2, 1.0, 'c'), ('2   S  +  −', 144, 103.7, 1.0, 'c'), ('SERVO 5V', 151.5, 98.4, 0.9, 'c'), ('7–12 V', 161.5, 100.7, 1.2, 'c')]
-TITRES = {'A': (8.6, 7.6), 'C': (62.0, 13.2)}        # titres de zone déplacés (sinon : en haut à gauche de la fenêtre)
+TITRES = {'A': (8.6, 7.6), 'C': (62.0, 13.2), 'I': (131.6, 83.0)}        # titres de zone déplacés (sinon : en haut à gauche de la fenêtre)
 
 # dessins imprimés sur la carte (pictos.py) : nom, x, y, taille en mm ; sans taille, le dessin entoure un vrai composant, à l'échelle 1
 DESSINS = [('scene_ampoule', 13.5, 18.6, None), ('scene_ambulance', 37.0, 15.4, None), ('scene_feu', 56.6, 18.5, None), ('pieton', 65.6, 22.5, 12), ('scene_couleurs', 81, 20.2, None),
            ('scene_distance', 112, 25.5, None), ('main', 112, 9.6, 9), ('chauve_souris', 99.2, 18.4, 11), ('scene_mesure', 126.5, 20.5, None),
            ('telephone', 145.4, 16.6, 11), ('robot', 159.6, 18, 10.5), ('chiffres', 14, 43.8, 17), ('scene_segments', 16, 77.3, None), ('ecran', 48, 67.5, 22),
-           ('croix_fleches', 142, 79.2, 9.6), ('joystick', 154.5, 79.2, 10), ('bouton', 22.4, 91.1, 6.4), ('scene_soleil', 49, 103.5, None), ('lune', 53.2, 112.4, 4.6),
+           ('croix_fleches', 143.5, 71.5, 9.6), ('joystick', 155.5, 71.5, 10), ('bouton', 21, 90.0, 4.6), ('scene_soleil', 49, 103.5, None), ('lune', 53.2, 112.4, 4.6),
            ('thermometre', 65.5, 96.4, 9), ('goutte', 73, 97, 7.4), ('note', 97.6, 91.8, 5.8), ('vibreur', 105, 100, 8.4), ('haut_parleur', 83.3, 110.6, 4.4),
-           ('roue', 128.6, 97.9, 7.4), ('bras', 153.4, 92.4, 6.6), ('pile', 161.5, 97, 5.6), ('coche', 120, 38.1, 4.0), ('stop', 124.9, 38.1, 4.0), ('stop', 161.2, 45.2, 6.0), ('rond', 7.8, 111, 3.2), ('carre', 34.6, 111, 3.2)]
+           ('roue', 128.6, 97.9, 7.4), ('bras', 153.4, 92.4, 6.6), ('pile', 161.5, 97, 5.6), ('coche', 120, 38.1, 4.0), ('stop', 124.9, 38.1, 4.0), ('rond', 7.8, 111, 3.2), ('carre', 34.6, 111, 3.2)]
 DESSINS += [(c, h['ic'], h['y'] - 4.85, 4.9) for c, h in HDR.items()]                 # le même pictogramme au-dessus de son groupe de broches
 
 
