@@ -11,7 +11,7 @@ const cache = {};
 const mat = (c, r = 0.62, m = 0, x) => { if (x) return new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m, ...x }); const k = c + r + '_' + m; return cache[k] || (cache[k] = new T.MeshStandardMaterial({ color: c, roughness: r, metalness: m })); };
 const METAL = () => mat('#C3CCD8', 0.38, 0.12), BRASS = () => mat('#E3BC66', 0.4, 0.1), DARK = () => mat('#2C363E', 0.5);
 const canvas = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); draw(g, w, h); const t = new T.CanvasTexture(c); t.anisotropy = 8; t.cv = c; t.g = g; return t; };
-const FONT = '"Chakra Petch", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif', SILK = '#F1F1EA', PCB = '#171E23';
+const FONT = '"Alexandria", "IBM Plex Sans Arabic", "Segoe UI", Arial, sans-serif', SILK = '#F1F1EA', PCB = '#171E23';
 let glowT; const glowTex = () => glowT || (glowT = canvas(128, 128, g => { const r = g.createRadialGradient(64, 64, 4, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.55)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); }));
 function rounded(w, d, r, h) {
   const s = new T.Shape(), x = w / 2, y = d / 2; s.moveTo(-x + r, -y); s.lineTo(x - r, -y); s.quadraticCurveTo(x, -y, x, -y + r); s.lineTo(x, y - r); s.quadraticCurveTo(x, y, x - r, y); s.lineTo(-x + r, y); s.quadraticCurveTo(-x, y, -x, y - r); s.lineTo(-x, -y + r); s.quadraticCurveTo(-x, -y, -x + r, -y);
