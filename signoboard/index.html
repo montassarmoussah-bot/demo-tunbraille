@@ -7,23 +7,23 @@
 <meta name="description" content="SignoBoard rév. D : la carte de modules du kit SignoBot, sans microcontrôleur. 15 modules de A à O, barrette de 44 broches, dessins, lettres et braille pour câbler sans lire et sans voir, protection contre les mauvais branchements.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@700&display=swap">
 <style>
 /* Layout: engineering sheet — board viewer with a zone panel on top, then the spec in plain sections */
 :root {
-  --bg: #E6ECEE;
-  --surface: #FBFCFC;
-  --sunk: #EEF2F3;
-  --ink: #132029;
-  --muted: #566873;
-  --line: #CAD5DA;
-  --accent: #A65A22;
-  --accent-soft: rgba(166, 90, 34, 0.12);
-  --code-bg: #0F1A21;
+  --bg: #F4F6F8;
+  --surface: #FFFFFF;
+  --sunk: #EAF0F6;
+  --ink: #0E1A2B;
+  --muted: #4B596E;
+  --line: #D5DDE6;
+  --accent: #1456A6;
+  --accent-soft: #E2EBF7;
+  --code-bg: #0E1A2B;
   --code-ink: #D7E2E8;
   --code-muted: #6F8796;
-  --sel: #FF6B1A;
-  --f-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --sel: #F2B600;
+  --f-display: "Alexandria", "Segoe UI", system-ui, sans-serif;
   --f-body: "IBM Plex Sans", "IBM Plex Sans Arabic", "Segoe UI", system-ui, sans-serif;
   --f-ar: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
   --f-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
@@ -32,14 +32,14 @@
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0C1318; --surface: #141F27; --sunk: #101920; --ink: #E3EBEE; --muted: #8EA1AB; --line: #24333C;
-    --accent: #E08A45; --accent-soft: rgba(224, 138, 69, 0.14);
+    --bg: #0B121D; --surface: #131D2D; --sunk: #0F1828; --ink: #E8EEF6; --muted: #A2B2C7; --line: #24334A;
+    --accent: #7FB2F0; --accent-soft: #16294A;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0C1318; --surface: #141F27; --sunk: #101920; --ink: #E3EBEE; --muted: #8EA1AB; --line: #24333C;
-  --accent: #E08A45; --accent-soft: rgba(224, 138, 69, 0.14);
+  --bg: #0B121D; --surface: #131D2D; --sunk: #0F1828; --ink: #E8EEF6; --muted: #A2B2C7; --line: #24334A;
+  --accent: #7FB2F0; --accent-soft: #16294A;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }

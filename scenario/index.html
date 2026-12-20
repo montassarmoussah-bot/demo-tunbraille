@@ -7,19 +7,19 @@
 <meta name="description" content="Scénario complet du Hub STEM4ALL et des kits SignoBot : utilisateurs, parcours, maquettes UX/UI, cahier des charges et recette, pour les prestataires.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@700&display=swap">
 <style>
 /* VOICE: a project specification handed to developers: calm, exact, every decision written down.
    IDEA: the dossier behaves like a clickable prototype bound to its own cahier des charges.
    PICTURE: the app itself, ten screens in Arabic and French with numbered notes.
-   COLOUR and TYPE: the Hub's own identity (slate ground, copper accent, SignoBoard group colours); Chakra Petch titles, IBM Plex Sans and Plex Arabic text.
+   COLOUR and TYPE: the Hub's own identity (light grey ground, blue accent, SignoBoard group colours); Alexandria titles, IBM Plex Sans and Plex Arabic text.
    LAYOUT: title and journey strip, prototype viewer, then personas, scenarios, requirements, architecture, UI kit, delivery and acceptance. */
 :root{color-scheme:light dark;
-  --bg:light-dark(#E6ECEE,#0C1318);--surface:light-dark(#FBFCFC,#141F27);--sunk:light-dark(#EEF2F3,#101920);
-  --ink:light-dark(#132029,#E3EBEE);--muted:light-dark(#566873,#8EA1AB);--line:light-dark(#CAD5DA,#24333C);
-  --accent:light-dark(#A65A22,#E08A45);--soft:light-dark(rgba(166,90,34,.12),rgba(224,138,69,.14));
-  --ok:light-dark(#2E7D4F,#5CC48A);--warn:light-dark(#9A6A00,#E0B341);--sel:#FF6B1A;
-  --f-d:"Chakra Petch","Segoe UI",system-ui,sans-serif;--f-b:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
+  --bg:light-dark(#F4F6F8,#0B121D);--surface:light-dark(#FFFFFF,#131D2D);--sunk:light-dark(#EAF0F6,#0F1828);
+  --ink:light-dark(#0E1A2B,#E8EEF6);--muted:light-dark(#4B596E,#A2B2C7);--line:light-dark(#D5DDE6,#24334A);
+  --accent:light-dark(#1456A6,#7FB2F0);--soft:light-dark(rgba(20,86,166,.12),rgba(127,178,240,.16));
+  --ok:light-dark(#2E7D4F,#5CC48A);--warn:light-dark(#9A6A00,#E0B341);--sel:#F2B600;
+  --f-d:"Alexandria","Segoe UI",system-ui,sans-serif;--f-b:"IBM Plex Sans","IBM Plex Sans Arabic","Segoe UI",system-ui,sans-serif;
   --f-a:"IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-m:"JetBrains Mono",ui-monospace,Consolas,monospace;--r:14px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -125,51 +125,51 @@ ul.list li::marker{color:var(--accent)}
 @media (max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:8.4em}.stack td::before{content:attr(data-l);float:inline-start;width:7.4em;margin-inline-start:-7.4em;color:var(--muted);font-size:12px}.stack tr.grp{padding:0}.stack tr.grp td{padding:8px 14px}.stack tr.grp td::before{content:none}}
 
 /* ---------- the mock app (always the app's light theme, 960 × 600 canvas) ---------- */
-.m{position:absolute;inset:0 auto auto 0;width:960px;height:600px;transform-origin:0 0;background:#E6ECEE;color:#132029;font:14px/1.45 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
+.m{position:absolute;inset:0 auto auto 0;width:960px;height:600px;transform-origin:0 0;background:#F4F6F8;color:#0E1A2B;font:14px/1.45 "IBM Plex Sans","IBM Plex Sans Arabic",sans-serif;display:flex;flex-direction:column;overflow:hidden}
 .m[dir=rtl]{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",sans-serif}
 .m [data-p]{position:relative}
 .m .pn{position:absolute;top:-9px;inset-inline-end:-9px;z-index:3;width:22px;height:22px;border-radius:50%;background:#FF6B1A;color:#fff;font:700 12px "JetBrains Mono",monospace;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
-.m .ab{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:#FBFCFC;border-bottom:1px solid #CAD5DA}
-.m .lg{display:flex;align-items:center;gap:7px;font:700 16px "Chakra Petch",sans-serif;white-space:nowrap}
-.m .lg svg{width:10px;height:15px;fill:#132029}
-.m .nav{display:flex;gap:2px}.m .nav span{padding:6px 11px;border-radius:999px;color:#566873;font-weight:600;font-size:13px;white-space:nowrap}.m .nav .on{background:#132029;color:#fff}
+.m .ab{height:52px;flex:none;display:flex;align-items:center;gap:12px;padding:0 16px;background:#FFFFFF;border-bottom:1px solid #D5DDE6}
+.m .lg{display:flex;align-items:center;gap:7px;font:700 16px "Alexandria",sans-serif;white-space:nowrap}
+.m .lg svg{width:10px;height:15px;fill:#0E1A2B}
+.m .nav{display:flex;gap:2px}.m .nav span{padding:6px 11px;border-radius:999px;color:#4B596E;font-weight:600;font-size:13px;white-space:nowrap}.m .nav .on{background:#0E1A2B;color:#fff}
 .m .sp{flex:1}
-.m .ic{width:34px;height:34px;border-radius:10px;border:1px solid #CAD5DA;background:#FBFCFC;display:grid;place-items:center}
-.m .ic svg{width:18px;height:18px;stroke:#132029;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.m .av{width:34px;height:34px;border-radius:50%;background:#A65A22;color:#fff;display:grid;place-items:center;font-weight:700}
-.m .lang{display:flex;border:1px solid #CAD5DA;border-radius:999px;padding:2px;font-size:12px;font-weight:700}.m .lang span{padding:4px 10px;border-radius:999px;color:#566873}.m .lang .on{background:#132029;color:#fff}
+.m .ic{width:34px;height:34px;border-radius:10px;border:1px solid #D5DDE6;background:#FFFFFF;display:grid;place-items:center}
+.m .ic svg{width:18px;height:18px;stroke:#0E1A2B;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.m .av{width:34px;height:34px;border-radius:50%;background:#1456A6;color:#fff;display:grid;place-items:center;font-weight:700}
+.m .lang{display:flex;border:1px solid #D5DDE6;border-radius:999px;padding:2px;font-size:12px;font-weight:700}.m .lang span{padding:4px 10px;border-radius:999px;color:#4B596E}.m .lang .on{background:#0E1A2B;color:#fff}
 .m .bd{flex:1;min-height:0;padding:16px;display:grid;gap:12px}
-.m .cd{background:#FBFCFC;border:1px solid #CAD5DA;border-radius:14px;padding:14px}
-.m .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;background:#132029;color:#fff;font-weight:700;white-space:nowrap}
-.m .bt.gh{background:#FBFCFC;color:#132029;border:1px solid #CAD5DA}
-.m .bt.ac{background:#A65A22}
+.m .cd{background:#FFFFFF;border:1px solid #D5DDE6;border-radius:14px;padding:14px}
+.m .bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 18px;border-radius:12px;background:#0E1A2B;color:#fff;font-weight:700;white-space:nowrap}
+.m .bt.gh{background:#FFFFFF;color:#0E1A2B;border:1px solid #D5DDE6}
+.m .bt.ac{background:#1456A6}
 .m .bt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-.m h4{margin:0;font:700 22px/1.2 "Chakra Petch","IBM Plex Sans Arabic",sans-serif}
-.m h5{margin:0;font:700 16px/1.25 "Chakra Petch","IBM Plex Sans Arabic",sans-serif}
+.m h4{margin:0;font:700 22px/1.2 "Alexandria","IBM Plex Sans Arabic",sans-serif}
+.m h5{margin:0;font:700 16px/1.25 "Alexandria","IBM Plex Sans Arabic",sans-serif}
 .m[dir=rtl] h4,.m[dir=rtl] h5{font-family:"IBM Plex Sans Arabic",sans-serif}
-.m .mu{color:#566873}
+.m .mu{color:#4B596E}
 .m .sm{font-size:12px}
 .m .row{display:flex;align-items:center;gap:10px}
-.m .ch{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#EEF2F3;border:1px solid #CAD5DA;white-space:nowrap}
+.m .ch{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#EAF0F6;border:1px solid #D5DDE6;white-space:nowrap}
 .m .ch.ok{background:#E3F3EA;border-color:#9ED2B2;color:#1F6B42}
 .m .ch.wa{background:#FFF3D6;border-color:#E9C46A;color:#7A5300}
 .m .ch.er{background:#FDE7E5;border-color:#F0A39C;color:#9B2C22}
-.m .k{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#132029;color:#fff;font:700 13px "Chakra Petch","IBM Plex Sans Arabic",sans-serif}
+.m .k{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border-radius:6px;background:#0E1A2B;color:#fff;font:700 13px "Alexandria","IBM Plex Sans Arabic",sans-serif}
 .m .stp{display:flex;gap:6px}
-.m .stp span{flex:1;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:#FBFCFC;border:1px solid #CAD5DA;font-size:12px;font-weight:600;color:#566873;white-space:nowrap}
-.m .stp span i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#EEF2F3;font:700 11px "JetBrains Mono",monospace}
+.m .stp span{flex:1;display:flex;align-items:center;gap:6px;padding:7px 10px;border-radius:10px;background:#FFFFFF;border:1px solid #D5DDE6;font-size:12px;font-weight:600;color:#4B596E;white-space:nowrap}
+.m .stp span i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#EAF0F6;font:700 11px "JetBrains Mono",monospace}
 .m .stp .dn{color:#1F6B42}.m .stp .dn i{background:#2E9E57;color:#fff}
-.m .stp .on{border-color:#132029;color:#132029;box-shadow:inset 0 0 0 1px #132029}.m .stp .on i{background:#132029;color:#fff}
-.m .bar3{height:8px;border-radius:4px;background:#CAD5DA;overflow:hidden}.m .bar3 i{display:block;height:100%;background:#2E9E57}
+.m .stp .on{border-color:#0E1A2B;color:#0E1A2B;box-shadow:inset 0 0 0 1px #0E1A2B}.m .stp .on i{background:#0E1A2B;color:#fff}
+.m .bar3{height:8px;border-radius:4px;background:#D5DDE6;overflow:hidden}.m .bar3 i{display:block;height:100%;background:#2E9E57}
 .m .brd{background:#0F1A21;border-radius:12px;display:grid;place-items:center;overflow:hidden}
 .m .brd svg{width:100%;height:100%}
 .m .blk{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:8px;color:#fff;font-weight:700;font-size:13px;white-space:nowrap}
 .m .code{font:12px/1.55 "JetBrains Mono",monospace;background:#0F1A21;color:#D7E2E8;border-radius:10px;padding:10px 12px;direction:ltr;text-align:left;white-space:pre}
 .m table{border-collapse:collapse;width:100%;font-size:12.5px}
 .m th,.m td{padding:6px 8px;border-bottom:1px solid #E1E8EB;text-align:start}
-.m th{color:#566873;font-weight:600;background:#EEF2F3}
+.m th{color:#4B596E;font-weight:600;background:#EAF0F6}
 .m .dot{display:inline-block;width:9px;height:9px;border-radius:50%}
-.m .in{height:40px;border:1px solid #CAD5DA;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600}
+.m .in{height:40px;border:1px solid #D5DDE6;border-radius:10px;background:#fff;display:flex;align-items:center;padding:0 12px;font-weight:600}
 .m .ltr{direction:ltr;unicode-bidi:isolate}
 </style>
 </head>
@@ -339,7 +339,7 @@ function board(wire) {
   ZB.forEach(([x, y, w, h, c, a]) => {
     const on = c === 'C';
     s += `<rect x="${x + 6}" y="${y + 6}" width="${w - 12}" height="${h - 12}" rx="18" fill="${on ? '#3A2A10' : '#161B1F'}" stroke="${on ? '#FF6B1A' : '#5D6870'}" stroke-width="${on ? 14 : 4}"/>`;
-    if (c) s += `<text x="${x + w - 44}" y="${y + 66}" font-size="56" font-weight="700" fill="${on ? '#FFB27A' : '#8A969E'}" text-anchor="middle" font-family="Chakra Petch, IBM Plex Sans Arabic">${L === 'ar' ? a : c}</text>`;
+    if (c) s += `<text x="${x + w - 44}" y="${y + 66}" font-size="56" font-weight="700" fill="${on ? '#7FB2F0' : '#8A969E'}" text-anchor="middle" font-family="Alexandria, IBM Plex Sans Arabic">${L === 'ar' ? a : c}</text>`;
   });
   ['#E5483E', '#F2C230', '#34B36A'].forEach((c, i) => { s += `<circle cx="780" cy="${245 + i * 65}" r="27" fill="${c}"/>`; });
   [638, 760, 882, 1004].forEach((y, r) => { const n = [4, 3, 5, 4][r]; for (let k = 0; k < n; k++) s += `<rect x="${950 + k * 102}" y="${y - 12}" width="${[60, 60, 140, 80][r]}" height="24" rx="4" fill="#3A4046"/>`; });
@@ -348,7 +348,7 @@ function board(wire) {
   return s + '</svg>';
 }
 const shapes = ['<circle cx="12" cy="12" r="6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>', '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.5 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/>', '<path d="M20 14a8 8 0 11-10-10 6 6 0 0010 10z"/>', '<path d="M12 21c-5-4-8-7-8-11a4 4 0 018-1 4 4 0 018 1c0 4-3 7-8 11z"/>', '<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/>', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', '<path d="M5 20c0-8 5-14 14-16-1 9-6 15-14 16zM5 20l7-8"/>', '<path d="M3 12h4l3-8 4 16 3-8h4"/>', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>'];
-const pic = (i, on) => `<span style="width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:${on ? '#132029' : '#FBFCFC'};border:1px solid #CAD5DA"><svg viewBox="0 0 24 24" style="width:30px;height:30px;fill:none;stroke:${on ? '#fff' : '#132029'};stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${shapes[i]}</svg></span>`;
+const pic = (i, on) => `<span style="width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:${on ? '#0E1A2B' : '#FFFFFF'};border:1px solid #D5DDE6"><svg viewBox="0 0 24 24" style="width:30px;height:30px;fill:none;stroke:${on ? '#fff' : '#0E1A2B'};stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${shapes[i]}</svg></span>`;
 
 /* ---------- the ten screens ---------- */
 const S = [
@@ -359,7 +359,7 @@ const S = [
       <div class="row" data-p>${P(1)}<span class="bt" style="flex:1;height:54px;font-size:18px">عربي</span><span class="bt gh" style="flex:1;height:54px;font-size:18px">Français</span></div>
       <div data-p style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${P(2)}
         ${[[t('رؤية', 'Vision'), t('نص كبير وتباين قوي', 'Texte grand, fort contraste'), 1], [t('قراءة', 'Lecture'), t('خط واضح وقراءة صوتية', 'Police lisible, voix'), 0], [t('هدوء', 'Calme'), t('بلا حركة ولا أصوات مفاجئة', 'Sans animation ni son soudain'), 0], [t('السمع', 'Audition'), t('ترجمة مكتوبة ووميض على الشاشة بدل الصوت', 'Sous-titres, signal visuel à la place du son'), 0], [t('مفتاح خارجي', 'Contacteur'), t('زر واحد يكفي', 'Un seul bouton suffit'), 0]]
-          .map(([a, b, on]) => `<div class="cd" style="padding:12px;${on ? 'border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}"><h5>${a}</h5><p class="mu sm">${b}</p><p class="sm" style="margin-top:6px;font-weight:700;color:${on ? '#1F6B42' : '#566873'}">${on ? t('مفعّل', 'Activé') : t('غير مفعّل', 'Désactivé')}</p></div>`).join('')}
+          .map(([a, b, on]) => `<div class="cd" style="padding:12px;${on ? 'border-color:#0E1A2B;box-shadow:inset 0 0 0 2px #0E1A2B' : ''}"><h5>${a}</h5><p class="mu sm">${b}</p><p class="sm" style="margin-top:6px;font-weight:700;color:${on ? '#1F6B42' : '#4B596E'}">${on ? t('مفعّل', 'Activé') : t('غير مفعّل', 'Désactivé')}</p></div>`).join('')}
       </div>
       <div class="row"><span class="bt ac" data-p style="height:50px;padding:0 30px">${P(4)}${t('متابعة', 'Continuer')}</span><span class="bt gh" data-p>${P(3)}${IC.speak}${t('اقرأ الشاشة', 'Lire l’écran')}</span><span class="sp"></span><span class="mu sm">${t('يمكنك تغيير هذا في أي وقت.', 'Modifiable à tout moment.')}</span></div>
     </div>
@@ -373,7 +373,7 @@ const S = [
       <div class="in ltr" style="font:700 24px 'JetBrains Mono';letter-spacing:.2em;justify-content:center;height:56px">K7P · 24</div>
       <span class="bt gh">${IC.qr}${t('امسح رمز QR', 'Scanner le QR')}</span><p class="mu sm">${t('يعطيك المؤطر الرمز أو يعرضه على الشاشة.', 'L’éducateur donne le code ou l’affiche au tableau.')}</p></div>
     <div class="cd" data-p style="display:grid;gap:8px;align-content:start">${P(2)}<h5>${t('2. اختر اسمك', '2. Choisis ton prénom')}</h5>
-      ${[[t('أمين', 'Amine'), 0], [t('ياسمين', 'Yasmine'), 1], [t('ريان', 'Rayen'), 0], [t('نور', 'Nour'), 0], [t('يوسف', 'Youssef'), 0]].map(([n, on], i) => `<div class="row cd" style="padding:8px 10px;${on ? 'border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}">${pic(i + 2, false).replace('58px;height:58px', '34px;height:34px').replace('30px;height:30px', '18px;height:18px')}<b>${n}</b></div>`).join('')}</div>
+      ${[[t('أمين', 'Amine'), 0], [t('ياسمين', 'Yasmine'), 1], [t('ريان', 'Rayen'), 0], [t('نور', 'Nour'), 0], [t('يوسف', 'Youssef'), 0]].map(([n, on], i) => `<div class="row cd" style="padding:8px 10px;${on ? 'border-color:#0E1A2B;box-shadow:inset 0 0 0 2px #0E1A2B' : ''}">${pic(i + 2, false).replace('58px;height:58px', '34px;height:34px').replace('30px;height:30px', '18px;height:18px')}<b>${n}</b></div>`).join('')}</div>
     <div class="cd" data-p style="display:grid;gap:10px;align-content:start">${P(3)}<h5>${t('3. صورك السرية', '3. Tes 3 images secrètes')}</h5>
       <div style="display:grid;grid-template-columns:repeat(3,58px);gap:10px;justify-content:center">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => pic(i, [1, 4, 6].includes(i))).join('')}</div>
       <p class="mu sm">${t('اخترت 3 صور من 3. كل صورة لها اسم يُقرأ بصوت عالٍ.', 'Trois images choisies sur trois. Chaque image a un nom lu à voix haute.')}</p><span class="bt ac">${t('دخول', 'Entrer')}</span></div>
@@ -390,7 +390,7 @@ const S = [
     </div>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;align-content:start" data-p>${P(3)}
       ${[['A', 'ا', 'مصباح يومض', 'LED qui clignote', 2], ['B', 'ب', 'ضوء الشرطة', 'Gyrophare', 2], ['C', 'ت', 'إشارة المرور', 'Feu tricolore', 1], ['D', 'ث', 'مزج الألوان', 'Mélanger les couleurs', 0], ['J', 'ر', 'زر ومصباح', 'Bouton et LED', 0], ['N', 'ص', 'لحن', 'Mélodie', 0], ['G', 'خ', 'العد من 0 إلى 9', 'Compter de 0 à 9', 3], ['K', 'ز', 'مصباح آلي', 'Lampe automatique', 3]]
-        .map(([c, a, ar, fr, st], i) => `<div class="cd" style="display:grid;gap:8px;${st === 3 ? 'opacity:.6' : ''}${st === 1 ? ';border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}"><div class="row"><span class="mu sm" style="font-family:JetBrains Mono">${i + 1}</span><span class="sp"></span><span class="k">${L === 'ar' ? a : c}</span></div><h5>${t(ar, fr)}</h5>
+        .map(([c, a, ar, fr, st], i) => `<div class="cd" style="display:grid;gap:8px;${st === 3 ? 'opacity:.6' : ''}${st === 1 ? ';border-color:#0E1A2B;box-shadow:inset 0 0 0 2px #0E1A2B' : ''}"><div class="row"><span class="mu sm" style="font-family:JetBrains Mono">${i + 1}</span><span class="sp"></span><span class="k">${L === 'ar' ? a : c}</span></div><h5>${t(ar, fr)}</h5>
           <span class="ch ${['', 'wa', 'ok', ''][st]}" ${i === 6 ? 'data-p' : ''}>${i === 6 ? P(4) : ''}${[t('جديد', 'Nouveau'), t('بصدد الإنجاز', 'En cours'), '✓ ' + t('أُنجز', 'Fait'), t('مغلق من المؤطر', 'Fermé par l’éducateur')][st]}</span></div>`).join('')}
     </div>
   </div>`,
@@ -423,7 +423,7 @@ const S = [
         <div class="row"><h5 style="flex:1">${t('5 أسلاك', '5 fils à brancher')}</h5><span class="ch" data-p>${P(1)}${t('اللوحة: Arduino Uno', 'Carte : Arduino Uno')} ▾</span></div>
         <table data-p>${P(4)}<tbody>${[[1, 'R', 'D2', 2], [2, 'J', 'D3', 1], [3, 'V', 'D4', 0]].map(([n, p, d, st]) => `<tr style="${st === 1 ? 'background:#FFF3D6' : ''}"><td>${t('السلك', 'Fil')} ${n}</td><td><span class="k">${L === 'ar' ? 'ت' : 'C'}</span> <b class="ltr">${p}</b></td><td>→ <b class="ltr">${d}</b></td><td><span class="ch ${st === 2 ? 'ok' : st === 1 ? 'wa' : ''}">${st === 2 ? '✓ ' + t('موصول', 'Branché') : st === 1 ? t('الآن', 'Maintenant') : t('بعد', 'Ensuite')}</span></td></tr>`).join('')}
           <tr><td>${t('السلك', 'Fil')} 4</td><td><b>ALIM 5V</b></td><td>→ <b>5V</b></td><td><span class="ch">${t('بعد', 'Ensuite')}</span></td></tr><tr><td>${t('السلك', 'Fil')} 5</td><td><b>ALIM GND</b></td><td>→ <b>GND</b></td><td><span class="ch">${t('بعد', 'Ensuite')}</span></td></tr></tbody></table>
-        <div class="cd" data-p style="background:#EEF2F3;display:grid;gap:4px">${P(3)}<b>${t('ابحث عن الحرف ت على لوحة التوصيل', 'Cherche la lettre C sur la barrette')}</b><span style="font-size:26px;letter-spacing:.15em">${L === 'ar' ? '⠞' : '⠉'}</span><span class="mu sm">${t('ثم البرغي الثاني في الإطار: J', 'puis la 2e broche du cadre : J')}</span></div>
+        <div class="cd" data-p style="background:#EAF0F6;display:grid;gap:4px">${P(3)}<b>${t('ابحث عن الحرف ت على لوحة التوصيل', 'Cherche la lettre C sur la barrette')}</b><span style="font-size:26px;letter-spacing:.15em">${L === 'ar' ? '⠞' : '⠉'}</span><span class="mu sm">${t('ثم البرغي الثاني في الإطار: J', 'puis la 2e broche du cadre : J')}</span></div>
         <div class="row"><span class="bt gh">${IC.speak}${t('اقرأ الأسلاك', 'Lire les fils')}</span><span class="bt">${IC.check}${t('وصّلت السلك 2', 'J’ai branché le fil 2')}</span></div>
       </div>
     </div>
@@ -436,7 +436,7 @@ const S = [
     <div class="row"><div class="lang" style="font-size:13px" data-p>${P(3)}<span class="on">${t('كتل', 'Blocs')}</span><span>${t('كود', 'Code')}</span></div><span class="sp"></span><span class="bt gh" data-p>${P(5)}${IC.plus}${t('أضف كتلة', 'Ajouter un bloc')}</span><span class="bt gh">${IC.play}${t('محاكاة', 'Simuler')}</span><span class="bt ac">${IC.usb}${t('تحقّق وأرسل', 'Vérifier et envoyer')}</span></div>
     <div style="display:grid;grid-template-columns:150px 1fr 230px;gap:12px;min-height:0">
       <div class="cd" data-p style="display:grid;gap:6px;align-content:start;padding:10px">${P(1)}${[[t('أضواء', 'Lumières'), '#C99A12'], [t('الوقت', 'Temps'), '#3B7BE0'], [t('منطق', 'Logique'), '#2E9E57'], [t('حلقات', 'Boucles'), '#8E5BD6'], [t('صوت', 'Son'), '#9B6FDE'], [t('محركات', 'Moteurs'), '#EE7F2F'], [t('حساسات', 'Capteurs'), '#3E86E0']].map(([n, c]) => `<div class="row sm" style="font-weight:600"><span class="dot" style="background:${c};width:12px;height:12px;border-radius:3px"></span>${n}</div>`).join('')}</div>
-      <div class="cd" data-p style="background:repeating-linear-gradient(0deg,#F3F6F7 0 23px,#E6ECEE 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#E6ECEE 23px 24px);display:grid;gap:6px;align-content:start">${P(2)}
+      <div class="cd" data-p style="background:repeating-linear-gradient(0deg,#F3F6F7 0 23px,#F4F6F8 23px 24px),repeating-linear-gradient(90deg,transparent 0 23px,#F4F6F8 23px 24px);display:grid;gap:6px;align-content:start">${P(2)}
         <span class="blk" style="background:#B07D0E;justify-self:start">${t('عند تشغيل اللوحة', 'Quand la carte démarre')}</span>
         <span class="blk" style="background:#8E5BD6;justify-self:start">${t('كرّر دائما', 'Répéter toujours')}</span>
         ${[[t('أشعل', 'Allumer'), 'V', 'D4', '#C99A12'], [t('انتظر 3 ث', 'Attendre 3 s'), '', '', '#3B7BE0'], [t('أطفئ', 'Éteindre'), 'V', 'D4', '#C99A12'], [t('أشعل', 'Allumer'), 'J', 'D3', '#C99A12'], [t('انتظر 1 ث', 'Attendre 1 s'), '', '', '#3B7BE0'], [t('أطفئ', 'Éteindre'), 'J', 'D3', '#C99A12'], [t('أشعل', 'Allumer'), 'R', 'D2', '#C99A12']].map(([a, p, d, c]) => `<span class="blk" style="background:${c};justify-self:start;margin-inline-start:26px">${a}${p ? ` <span class="k" style="background:rgba(0,0,0,.25)">${L === 'ar' ? 'ت' : 'C'}·${p}</span> <span class="ltr" style="opacity:.85">${d}</span>` : ''}</span>`).join('')}
@@ -456,7 +456,7 @@ digitalWrite(4, LOW);</div>
   <div class="bd" style="background:rgba(19,32,41,.45);place-items:center">
     <div class="cd" style="width:600px;padding:22px;display:grid;gap:12px">
       <div class="row"><h4 style="flex:1">${t('إرسال إلى اللوحة', 'Envoyer à la carte')}</h4><span class="ch" data-p>${P(1)}<span class="ltr">USB · COM3 · Arduino Uno</span></span></div>
-      ${[[t('التحقق من البرنامج', 'Vérifier le programme'), 2], [t('الترجمة لـ Arduino Uno', 'Compiler pour Arduino Uno'), 2], [t('إيجاد اللوحة', 'Trouver la carte'), 2], [t('رفع البرنامج', 'Téléverser'), 1], [t('تشغيل البرنامج', 'Lancer le programme'), 0]].map(([s, st], i) => `<div class="row" style="padding:8px 10px;border-radius:10px;${st === 1 ? 'background:#FFF3D6' : ''}" ${i === 3 ? 'data-p' : ''}>${i === 3 ? P(2) : ''}<span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:${st === 2 ? '#2E9E57' : st === 1 ? '#E9C46A' : '#EEF2F3'};color:${st ? '#fff' : '#566873'}">${st === 2 ? '✓' : i + 1}</span><b style="flex:1">${s}</b>${st === 1 ? '<div class="bar3" style="width:160px"><i style="width:72%;background:#E9A23B"></i></div><b class="sm ltr">72 %</b>' : st === 2 ? `<span class="sm mu">${t('تم', 'OK')}</span>` : ''}</div>`).join('')}
+      ${[[t('التحقق من البرنامج', 'Vérifier le programme'), 2], [t('الترجمة لـ Arduino Uno', 'Compiler pour Arduino Uno'), 2], [t('إيجاد اللوحة', 'Trouver la carte'), 2], [t('رفع البرنامج', 'Téléverser'), 1], [t('تشغيل البرنامج', 'Lancer le programme'), 0]].map(([s, st], i) => `<div class="row" style="padding:8px 10px;border-radius:10px;${st === 1 ? 'background:#FFF3D6' : ''}" ${i === 3 ? 'data-p' : ''}>${i === 3 ? P(2) : ''}<span style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;background:${st === 2 ? '#2E9E57' : st === 1 ? '#E9C46A' : '#EAF0F6'};color:${st ? '#fff' : '#4B596E'}">${st === 2 ? '✓' : i + 1}</span><b style="flex:1">${s}</b>${st === 1 ? '<div class="bar3" style="width:160px"><i style="width:72%;background:#E9A23B"></i></div><b class="sm ltr">72 %</b>' : st === 2 ? `<span class="sm mu">${t('تم', 'OK')}</span>` : ''}</div>`).join('')}
       <div class="cd" data-p style="background:#FDE7E5;border-color:#F0A39C;display:grid;gap:4px">${P(3)}<b style="color:#9B2C22">${t('مثال على خطأ: لم نجد اللوحة', 'Exemple d’erreur : carte introuvable')}</b><span>${t('تحقّق من أن كابل USB موصول جيدا، ثم اضغط «أعد المحاولة».', 'Vérifie que le câble USB est bien branché, puis appuie sur « Réessayer ».')}</span><span class="row" style="margin-top:4px"><span class="bt" style="height:36px">${t('أعد المحاولة', 'Réessayer')}</span><span class="bt gh" style="height:36px">${t('شاهد كيف', 'Voir comment')}</span></span></div>
       <p class="mu sm" data-p>${P(4)}${t('على الويب: الترجمة عبر الإنترنت ثم Web Serial. في تطبيق الحاسوب: كل شيء دون إنترنت.', 'Sur le web : compilation en ligne puis Web Serial. Dans l’application PC : tout se fait sans internet.')}</p>
     </div>
@@ -473,7 +473,7 @@ digitalWrite(4, LOW);</div>
       <div class="cd" data-p style="background:#E3F3EA;border-color:#9ED2B2">${P(2)}<b>${t('صحيح!', 'Bravo !')}</b> ${t('الأحمر دائما في الأعلى، حتى لمن لا يميز الألوان.', 'Le rouge est toujours en haut, même pour qui ne distingue pas les couleurs.')}</div>
     </div>
     <div class="cd" style="display:grid;gap:12px;place-items:center;text-align:center;align-content:center" data-p>${P(4)}
-      <svg viewBox="0 0 120 120" style="width:130px;height:130px"><circle cx="60" cy="60" r="54" fill="#A65A22"/><circle cx="60" cy="60" r="42" fill="#FBFCFC"/>${['#E5483E', '#F2C230', '#34B36A'].map((c, i) => `<circle cx="60" cy="${36 + i * 24}" r="9" fill="${c}"/>`).join('')}</svg>
+      <svg viewBox="0 0 120 120" style="width:130px;height:130px"><circle cx="60" cy="60" r="54" fill="#1456A6"/><circle cx="60" cy="60" r="42" fill="#FFFFFF"/>${['#E5483E', '#F2C230', '#34B36A'].map((c, i) => `<circle cx="60" cy="${36 + i * 24}" r="9" fill="${c}"/>`).join('')}</svg>
       <h4>${t('شارة: إشارة المرور', 'Badge : Feu tricolore')}</h4><p class="mu" data-p>${P(3)}${t('النتيجة 3 من 3 · المحاولة الأولى', 'Score 3 sur 3 · premier essai')}</p><span class="bt ac">${t('النشاط التالي', 'Activité suivante')}</span></div>
   </div>`,
   notes: [['Grosses réponses, lues à voix haute, au clavier ou au contacteur. Jamais la couleur seule.', 'F1 · I1'], ['La correction explique tout de suite, en une phrase.', 'F1'], ['Score enregistré ; deux essais au moins.', 'F2'], ['Badge et progression visibles dans « Mon parcours ».', 'B5']] },
@@ -494,7 +494,7 @@ digitalWrite(4, LOW);</div>
  { id: 'e10', fr: 'Administration · Contenus et kits', html: () => `
   ${appbar('م', [t('المحتوى', 'Contenus'), t('المستعملون', 'Utilisateurs'), t('النوادي', 'Clubs'), t('العدد', 'Kits'), t('إحصائيات', 'Statistiques')], 0)}
   <div class="bd" style="grid-template-columns:230px 1fr 220px">
-    <div class="cd" style="padding:8px;display:grid;gap:4px;align-content:start">${[[t('إشارة المرور', 'Feu tricolore'), 1, 1], [t('مزج الألوان', 'Mélanger les couleurs'), 1, 0], [t('روبوت يسير', 'Robot qui roule'), 1, 0], [t('ميزان حرارة', 'Thermomètre'), 0, 0], [t('نشاط 16 جديد', 'Activité 16 (nouvelle)'), 0, 0]].map(([n, pub, on]) => `<div class="row" style="padding:7px 8px;border-radius:8px;${on ? 'background:#EEF2F3;font-weight:700' : ''}"><span style="flex:1" class="sm">${n}</span><span class="ch ${pub ? 'ok' : ''}" style="font-size:11px">${pub ? t('منشور', 'Publié') : t('مسودة', 'Brouillon')}</span></div>`).join('')}</div>
+    <div class="cd" style="padding:8px;display:grid;gap:4px;align-content:start">${[[t('إشارة المرور', 'Feu tricolore'), 1, 1], [t('مزج الألوان', 'Mélanger les couleurs'), 1, 0], [t('روبوت يسير', 'Robot qui roule'), 1, 0], [t('ميزان حرارة', 'Thermomètre'), 0, 0], [t('نشاط 16 جديد', 'Activité 16 (nouvelle)'), 0, 0]].map(([n, pub, on]) => `<div class="row" style="padding:7px 8px;border-radius:8px;${on ? 'background:#EAF0F6;font-weight:700' : ''}"><span style="flex:1" class="sm">${n}</span><span class="ch ${pub ? 'ok' : ''}" style="font-size:11px">${pub ? t('منشور', 'Publié') : t('مسودة', 'Brouillon')}</span></div>`).join('')}</div>
     <div class="cd" data-p style="display:grid;gap:10px;align-content:start">${P(1)}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" data-p>${P(3)}<div><p class="sm mu">${t('العنوان بالعربية', 'Titre en arabe')}</p><div class="in" dir="rtl">إشارة المرور</div></div><div><p class="sm mu">${t('العنوان بالفرنسية', 'Titre en français')}</p><div class="in" dir="ltr">Feu tricolore</div></div></div>
       <div data-p>${P(2)}<p class="sm mu">${t('التوصيل', 'Câblage')}</p><table><thead><tr><th>${t('الحرف', 'Lettre')}</th><th>Arduino Uno</th><th>ESP32</th></tr></thead><tbody>${[['R', 'D2', 'GPIO 25'], ['J', 'D3', 'GPIO 26'], ['V', 'D4', 'GPIO 27']].map(([p, u, e]) => `<tr><td><span class="k">${L === 'ar' ? 'ت' : 'C'}</span> ${p}</td><td class="ltr">${u}</td><td class="ltr">${e}</td></tr>`).join('')}</tbody></table></div>
@@ -677,11 +677,11 @@ const ST = [
 $('#stack').innerHTML = ST.map(([a, b, c]) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`).join('');
 
 /* ---------- UI kit ---------- */
-const SWC = [['#E6ECEE', 'Fond', '#E6ECEE · nuit #0C1318'], ['#FBFCFC', 'Surface', '#FBFCFC · nuit #141F27'], ['#132029', 'Encre', '#132029 · nuit #E3EBEE'], ['#A65A22', 'Accent cuivre', 'actions principales'], ['#2E9E57', 'Réussi', 'avec ✓ et un mot'], ['#E9A23B', 'Attention', 'avec un mot'], ['#D8433A', 'Erreur', 'avec la solution'], ['#FF6B1A', 'Focus', 'contour de 3 px'], ['#E8B321', 'Voir', 'groupe SignoBoard'], ['#9B6FDE', 'Entendre et sentir', 'groupe SignoBoard'], ['#3E86E0', 'Entrées', 'groupe SignoBoard'], ['#EE7F2F', 'Mouvement', 'groupe SignoBoard'], ['#1FA898', 'Liaisons', 'groupe SignoBoard']];
+const SWC = [['#F4F6F8', 'Fond', '#F4F6F8 · nuit #0B121D'], ['#FFFFFF', 'Surface', '#FFFFFF · nuit #131D2D'], ['#0E1A2B', 'Encre', '#0E1A2B · nuit #E8EEF6'], ['#1456A6', 'Accent bleu', 'actions principales'], ['#2E9E57', 'Réussi', 'avec ✓ et un mot'], ['#E9A23B', 'Attention', 'avec un mot'], ['#D8433A', 'Erreur', 'avec la solution'], ['#F2B600', 'Signal', 'étape en cours, alerte'], ['#E8B321', 'Voir', 'groupe SignoBoard'], ['#9B6FDE', 'Entendre et sentir', 'groupe SignoBoard'], ['#3E86E0', 'Entrées', 'groupe SignoBoard'], ['#EE7F2F', 'Mouvement', 'groupe SignoBoard'], ['#1FA898', 'Liaisons', 'groupe SignoBoard']];
 $('#swatches').innerHTML = SWC.map(([c, n, d]) => `<div><i style="background:${c}"></i><p><b>${n}</b><br><code>${c}</code><br>${d}</p></div>`).join('');
 $('#rules1').innerHTML = [
-  '<b>Titres :</b> Chakra Petch (latin) et IBM Plex Sans Arabic (arabe), 22 à 32 px.',
-  '<b>Texte :</b> IBM Plex Sans et IBM Plex Sans Arabic, 16 px au moins ; Atkinson Hyperlegible dans le profil « lecture ».',
+  '<b>Titres :</b> Alexandria (latin) et IBM Plex Sans Arabic (arabe), 22 à 32 px.',
+  '<b>Texte :</b> IBM Plex Sans et IBM Plex Sans Arabic, 16 px au moins ; Verdana ou Tahoma avec « Police lisible ».',
   '<b>Code :</b> JetBrains Mono, toujours de gauche à droite, même dans l’interface arabe.',
   '<b>Boutons :</b> 48 px de haut, cibles de 44 × 44 px au moins, une icône toujours accompagnée d’un mot.',
   '<b>Rayons :</b> 14 px pour les cartes, 12 px pour les boutons, pilules pour les filtres.'
