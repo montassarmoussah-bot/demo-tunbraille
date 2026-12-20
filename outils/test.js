@@ -1,7 +1,7 @@
 /* Tests sans navigateur : node outils/test.js — chaque leçon est montée, exécutée et vérifiée. */
 globalThis.HUB = undefined;
 const path = require('path'), d = f => path.join(__dirname, '../assets', f);
-for (const m of ['m1', 'm2', 'm3', 'm4', 'm5']) require(d(`data/${m}.js`));
+for (const m of ['m1', 'm2', 'm3', 'm4', 'm5', 'sb']) require(d(`data/${m}.js`));
 const HUB = globalThis.HUB, F = Object.assign(require(d('data/fiches.js')), globalThis.HUB_FICHES), { Lab } = require(d('js/lab.js'));
 HUB.x = fr => fr;
 let ok = 0, ko = 0; const t = (id, n, c, v) => { if (c) ok++; else { ko++; console.log('ÉCHEC', id, n, v); } };
@@ -92,6 +92,28 @@ Object.assign(T, {
     const W = l.W; let k = 0, last = ''; while (!l.win && k++ < 60 * 90) { if (k % 6 === 0) { const f = W.flags.find(q => !q.ok); let e = f ? Math.atan2(f.y - W.y, f.x - W.x) - W.a : 0; e = Math.atan2(Math.sin(e), Math.cos(e)); const c = e > 0.16 ? 'L' : e < -0.16 ? 'R' : 'F'; l.bt(c); last = c; } l.tick(1 / 60); } t('M5-A13', 'quatre drapeaux', l.win, [W.flags.map(f => f.ok), k / 60, last]); },
   'M5-A14': win('M5-A14', 60),
   'M5-A15': l => { l.go(10); t('M5-A15', 'roule', l.W.len > 0.5, l.W.len); }
+});
+/* SignoBot : la carte et ses modules, puis les trois niveaux sans la carte */
+const series = (l, s, f) => { const r = []; for (let i = 0; i < s * 60; i++) { l.tick(1 / 60); r.push(f()); } return r; };
+Object.assign(T, {
+  'SB-01': l => { const v = series(l, 2.5, () => l.P.a.on); t('SB-01', 'clignote', Math.max(...v) > 0.6 && Math.min(...v) < 0.05, [Math.max(...v), Math.min(...v)]); l.S.toggleWire(0, false); l.go(0.2); t('SB-01', 'sans ALIM 5V la carte s’éteint', !l.P.sb.on, l.P.sb.on); },
+  'SB-02': l => { let a = 0, p = 0; series(l, 2, () => { const s = l.P.b.rgb[0] > l.P.b.rgb[2] ? 1 : 2; if (s !== p) { a++; p = s; } }); t('SB-02', 'rouge et bleu alternent', a >= 8, a); },
+  'SB-03': l => { l.go(1); const g = l.P.c.rgb.slice(); l.go(2.5); const y = l.P.c.rgb.slice(); l.go(1.5); const r = l.P.c.rgb.slice(); t('SB-03', 'vert, jaune, rouge', g[1] > 0.5 && g[0] < 0.05 && y[2] > 0.5 && y[1] < 0.05 && r[0] > 0.5 && r[2] < 0.05, [g, y, r]); },
+  'SB-04': l => { l.go(0.4); const a = l.P.d.rgb.slice(); l.go(2.8); const w = l.P.d.rgb.slice(); t('SB-04', 'rouge puis jaune', a[0] > 0.5 && a[1] < 0.05 && w[0] > 0.5 && w[1] > 0.5 && w[2] < 0.05, [a, w]); },
+  'SB-05': l => { l.go(0.2); const a = l.P.a.on; l.P.j1.down = 1; l.go(0.2); t('SB-05', 'le bouton allume la LED', a < 0.05 && l.P.a.on > 0.5, [a, l.P.a.on]); },
+  'SB-06': l => { const f = new Set(); series(l, 3, () => { if (l.P.nb.f) f.add(l.P.nb.f); }); t('SB-06', 'gamme de 8 notes', f.size === 8, [...f]); },
+  'SB-07': l => { l.go(0.5); const z = l.P.g.seg.map(v => v > 0.5 ? 1 : 0).join(''); l.go(1); const u = l.P.g.seg.map(v => v > 0.5 ? 1 : 0).join(''); t('SB-07', '0 puis 1', z === '11111100' && u === '01100000', [z, u]); },
+  'SB-08': l => { l.S.env.light = 0.9; l.go(0.6); const a = l.P.a.on; l.S.env.light = 0.03; l.go(0.6); t('SB-08', 'noir → LED allumée', a < 0.05 && l.P.a.on > 0.5, [a, l.P.a.on]); },
+  'SB-09': l => { l.S.env.dist = 25; let b = 0; series(l, 1.5, () => { if (l.P.nb.f) b++; }); l.S.env.dist = 6; l.go(1); const v = l.P.nv.on; l.S.env.dist = 60; l.go(1); t('SB-09', 'bips, puis vibreur près', b > 0 && v > 0.5 && l.P.nv.on < 0.05, [b, v, l.P.nv.on]); },
+  'SB-10': l => { l.P.ix.o.x = 0.05; l.go(0.5); const a = l.P.b.rgb.slice(); l.P.ix.o.x = 0.95; l.go(0.5); const c = l.P.b.rgb.slice(); l.P.ix.o.x = 0.5; l.P.isw.down = 1; l.go(0.5); const e = l.P.b.rgb.slice(); t('SB-10', 'gauche rouge, droite bleu, appui les deux', a[0] > 0.5 && a[2] < 0.05 && c[2] > 0.5 && c[0] < 0.05 && e[0] > 0.5 && e[2] > 0.5, [a, c, e]); },
+  'SB-11': l => { l.P.ix.o.x = 1; l.go(1.2); const a = l.P.o1.a; l.P.ix.o.x = 0; l.go(1.2); t('SB-11', 'le servo suit le joystick', a > 160 && l.P.o1.a < 20, [a, l.P.o1.a]); },
+  'SB-12': l => { l.go(1); const a = [l.P.m1.w, l.P.m2.w]; l.go(1.5); const b = [l.P.m1.w, l.P.m2.w]; t('SB-12', 'avance puis tourne', a[0] > 0.3 && a[1] > 0.3 && b[0] > 0.3 && b[1] < -0.3, [a, b]); },
+  'SB-13': l => { l.go(1); const px = l.P.h.src ? [...l.P.h.src.buf].some(v => v) : false; t('SB-13', 'écran et moniteur', px && /24\.00 C/.test(l.o.out), l.o.out); },
+  'SB-14': l => { l.go(0.2); l.bt('On\n'); l.go(0.5); const a = l.P.a.on; l.bt('Off\n'); l.go(0.5); t('SB-14', 'On puis Off', a > 0.5 && l.P.a.on < 0.05, [a, l.P.a.on]); },
+  'SB-15': l => { l.S.env.dist = 45; l.go(0.8); const a = [l.P.m1.w, l.P.m2.w]; l.S.env.dist = 8; l.go(0.4); const b = [l.P.m1.w, l.P.m2.w]; t('SB-15', 'avance, puis recule devant l’obstacle', a[0] > 0.3 && a[1] > 0.3 && b[0] < -0.2 && b[1] < -0.2, [a, b]); },
+  'SB-16': l => { l.go(1); const a = [l.P.l1.on, l.P.l2.on, l.P.l3.on]; l.go(2.5); const b = [l.P.l1.on, l.P.l2.on, l.P.l3.on]; t('SB-16', 'vert puis jaune', a[2] > 0.5 && a[0] < 0.05 && b[1] > 0.5 && b[2] < 0.05, [a, b]); },
+  'SB-17': l => { const s = d => { l.S.env.dist = d; l.go(0.8); return [l.P.l1.on, l.P.l2.on, l.P.l3.on].map(v => v > 0.4 ? 1 : 0).join(''); }; const r = [s(45), s(20), s(5)]; t('SB-17', 'vert, jaune, rouge', r.join() === '001,010,100', r); },
+  'SB-18': l => { l.go(0.3); const a = [l.P.l1.on, l.P.sv.a]; l.P.b.down = 1; l.go(0.3); l.P.b.down = 0; l.go(1); t('SB-18', 'la barrière se lève', a[0] > 0.5 && a[1] < 5 && l.P.sv.a > 80 && l.P.l3.on > 0.5, [a, l.P.sv.a, l.P.l3.on]); }
 });
 const t0 = Date.now(), K = require(d('js/blocs.js'));
 /* module Arduino : chaque activité une seule fois, et jamais avant ce dont elle a besoin */

@@ -177,7 +177,7 @@ ul.list li::marker{color:var(--accent)}
 <div class="wrap">
   <header class="top">
     <span class="credit">by TunBraille · Project STEM4ALL</span>
-    <small>Hub numérique et kits SignoBot · version de travail du 3 décembre 2026</small>
+    <small>Hub numérique et kits SignoBot · version de travail du 3 décembre 2026 · <a href="../index.html">Ouvrir le Hub</a></small>
   </header>
 
   <section class="hero">
@@ -299,7 +299,7 @@ ul.list li::marker{color:var(--accent)}
 
   <footer class="foot">
     <p>Scénario du Hub STEM4ALL · by TunBraille · Project STEM4ALL · document de travail · décembre 2026. Les personnages, prénoms et chiffres des maquettes sont des exemples.</p>
-    <p>Les activités et le câblage suivent la carte SignoBoard (révision C) : 15 modules, barrette de 44 broches, lettres-codes en braille.</p>
+    <p>Les activités et le câblage suivent la carte SignoBoard (révision D) : 15 modules, barrette de 44 broches, lettres-codes en braille.</p>
   </footer>
 </div>
 
@@ -358,7 +358,7 @@ const S = [
       <div><h4>${t('مرحبا بك في STEM4ALL Hub', 'Bienvenue au Hub STEM4ALL')}</h4><p class="mu">${t('اختر لغتك وطريقة الاستعمال التي تناسبك.', 'Choisis ta langue et la façon d’utiliser le Hub qui te convient.')}</p></div>
       <div class="row" data-p>${P(1)}<span class="bt" style="flex:1;height:54px;font-size:18px">عربي</span><span class="bt gh" style="flex:1;height:54px;font-size:18px">Français</span></div>
       <div data-p style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px">${P(2)}
-        ${[[t('رؤية', 'Vision'), t('نص كبير وتباين قوي', 'Texte grand, fort contraste'), 1], [t('قراءة', 'Lecture'), t('خط واضح وقراءة صوتية', 'Police lisible, voix'), 0], [t('هدوء', 'Calme'), t('بلا حركة ولا أصوات مفاجئة', 'Sans animation ni son soudain'), 0], [t('لغة الإشارة', 'Langue des signes'), t('فيديو بلغة الإشارة التونسية', 'Vidéos en LST'), 0], [t('مفتاح خارجي', 'Contacteur'), t('زر واحد يكفي', 'Un seul bouton suffit'), 0]]
+        ${[[t('رؤية', 'Vision'), t('نص كبير وتباين قوي', 'Texte grand, fort contraste'), 1], [t('قراءة', 'Lecture'), t('خط واضح وقراءة صوتية', 'Police lisible, voix'), 0], [t('هدوء', 'Calme'), t('بلا حركة ولا أصوات مفاجئة', 'Sans animation ni son soudain'), 0], [t('السمع', 'Audition'), t('ترجمة مكتوبة ووميض على الشاشة بدل الصوت', 'Sous-titres, signal visuel à la place du son'), 0], [t('مفتاح خارجي', 'Contacteur'), t('زر واحد يكفي', 'Un seul bouton suffit'), 0]]
           .map(([a, b, on]) => `<div class="cd" style="padding:12px;${on ? 'border-color:#132029;box-shadow:inset 0 0 0 2px #132029' : ''}"><h5>${a}</h5><p class="mu sm">${b}</p><p class="sm" style="margin-top:6px;font-weight:700;color:${on ? '#1F6B42' : '#566873'}">${on ? t('مفعّل', 'Activé') : t('غير مفعّل', 'Désactivé')}</p></div>`).join('')}
       </div>
       <div class="row"><span class="bt ac" data-p style="height:50px;padding:0 30px">${P(4)}${t('متابعة', 'Continuer')}</span><span class="bt gh" data-p>${P(3)}${IC.speak}${t('اقرأ الشاشة', 'Lire l’écran')}</span><span class="sp"></span><span class="mu sm">${t('يمكنك تغيير هذا في أي وقت.', 'Modifiable à tout moment.')}</span></div>
@@ -406,12 +406,12 @@ const S = [
         <h4>${t('إشارة المرور', 'Feu tricolore')}</h4>
         <p>${t('إشارة المرور تنظّم السير: الأحمر قف، الأصفر انتبه، الأخضر مُرّ. ستبرمج ثلاثة مصابيح لتشتعل بالترتيب.', 'Le feu règle la circulation : rouge on s’arrête, jaune attention, vert on passe. Tu vas programmer trois LED qui s’allument dans l’ordre.')}</p>
         <div class="row"><span class="bt gh" data-p>${P(3)}${IC.speak}${t('استمع', 'Écouter')}</span><span class="ch">${t('الوحدة', 'Module')} <span class="k">${L === 'ar' ? 'ت' : 'C'}</span></span></div>
-        <div data-p style="height:118px;border-radius:12px;background:#22303A;display:grid;place-items:center;color:#fff">${P(4)}<div class="row">${IC.play.replace('<svg', '<svg style="width:28px;height:28px;fill:#fff"')}<b>${t('فيديو بلغة الإشارة · 1:40', 'Vidéo en langue des signes · 1:40')}</b></div><span class="sm" style="opacity:.8">${t('ترجمة مكتوبة: عربي، فرنسي', 'Sous-titres : arabe, français')}</span></div>
+        <div data-p style="height:118px;border-radius:12px;background:#22303A;display:grid;place-items:center;color:#fff">${P(4)}<div class="row">${IC.play.replace('<svg', '<svg style="width:28px;height:28px;fill:#fff"')}<b>${t('فيديو قصير مع ترجمة مكتوبة · 1:40', 'Courte vidéo sous-titrée · 1:40')}</b></div><span class="sm" style="opacity:.8">${t('ترجمة مكتوبة: عربي، فرنسي', 'Sous-titres : arabe, français')}</span></div>
         <span class="bt ac">${t('التالي: أوصّل', 'Suivant : câbler')}</span>
       </div>
     </div>
   </div>`,
-  notes: [['Cinq étapes, toujours dans le même ordre. On peut revenir à une étape faite.', 'B2'], ['La SignoBoard en 3D : la zone C et son groupe de broches sont mis en avant. Rotation au clavier.', 'C2'], ['La leçon est lue à voix haute.', 'I5'], ['Une vidéo en langue des signes tunisienne et des sous-titres pour chaque leçon.', 'I6']] },
+  notes: [['Cinq étapes, toujours dans le même ordre. On peut revenir à une étape faite.', 'B2'], ['La SignoBoard en 3D : la zone C et son groupe de broches sont mis en avant. Rotation au clavier.', 'C2'], ['La leçon est lue à voix haute.', 'I5'], ['Une courte vidéo sous-titrée en arabe et en français pour chaque leçon.', 'I6']] },
 
  { id: 'e5', fr: 'Activité · Câbler', html: () => `
   ${appbar('ي', YNAV(), 0)}
@@ -485,7 +485,7 @@ digitalWrite(4, LOW);</div>
       <span class="bt gh" data-p>${P(3)}${IC.print}${t('اطبع الرموز', 'Imprimer les codes')}</span><span class="bt gh">${IC.plus}${t('أضف شابا', 'Ajouter')}</span><span class="bt" data-p>${P(5)}${IC.screen}${t('عرض على الشاشة', 'Projeter')}</span></div>
     <div class="cd row" data-p style="background:#FFF3D6;border-color:#E9C46A">${P(2)}<b style="flex:1">${t('ريان عالق في خطوة «أوصّل» منذ 12 دقيقة.', 'Rayen est bloqué à l’étape « Câbler » depuis 12 minutes.')}</b><span class="bt" style="height:34px">${t('أرى', 'Voir')}</span></div>
     <div class="cd" style="padding:6px 8px" data-p>${P(1)}<table><thead><tr><th>${t('الشاب', 'Jeune')}</th><th>${t('الملف', 'Profil')}</th>${[1, 2, 3, 4, 5, 6].map(n => `<th style="text-align:center">${n}</th>`).join('')}<th>${t('الحالة', 'État')}</th></tr></thead><tbody>
-      ${[[t('أمين', 'Amine'), '', [2, 2, 2, 1, 0, 0], 1], [t('ياسمين', 'Yasmine'), t('قراءة صوتية', 'Voix · NVDA'), [2, 2, 1, 0, 0, 0], 1], [t('ريان', 'Rayen'), t('لغة الإشارة', 'LST'), [2, 1, 0, 0, 0, 0], 2], [t('نور', 'Nour'), t('مفتاح خارجي', 'Contacteur'), [2, 2, 0, 0, 0, 0], 1], [t('يوسف', 'Youssef'), '', [2, 2, 2, 2, 1, 0], 1], [t('إيناس', 'Ines'), t('رؤية', 'Vision'), [2, 0, 0, 0, 0, 0], 0]]
+      ${[[t('أمين', 'Amine'), '', [2, 2, 2, 1, 0, 0], 1], [t('ياسمين', 'Yasmine'), t('قراءة صوتية', 'Voix · NVDA'), [2, 2, 1, 0, 0, 0], 1], [t('ريان', 'Rayen'), t('السمع', 'Audition'), [2, 1, 0, 0, 0, 0], 2], [t('نور', 'Nour'), t('مفتاح خارجي', 'Contacteur'), [2, 2, 0, 0, 0, 0], 1], [t('يوسف', 'Youssef'), '', [2, 2, 2, 2, 1, 0], 1], [t('إيناس', 'Ines'), t('رؤية', 'Vision'), [2, 0, 0, 0, 0, 0], 0]]
         .map(([n, p, a, s], i) => `<tr><td><b>${n}</b></td><td ${i === 1 ? 'data-p' : ''}>${i === 1 ? P(4) : ''}${p ? `<span class="ch">${p}</span>` : ''}</td>${a.map(v => `<td style="text-align:center;font-weight:700;color:${v === 2 ? '#1F6B42' : v === 1 ? '#7A5300' : '#9AA7AE'}">${v === 2 ? '✓' : v === 1 ? '◐' : '·'}</td>`).join('')}<td><span class="dot" style="background:${s === 1 ? '#2E9E57' : s === 2 ? '#E9A23B' : '#B5C0C6'}"></span> <span class="sm">${s === 1 ? t('متصل', 'En ligne') : s === 2 ? t('عالق', 'Bloqué') : t('غائب', 'Absent')}</span></td></tr>`).join('')}
     </tbody></table></div>
   </div>`,
@@ -498,7 +498,7 @@ digitalWrite(4, LOW);</div>
     <div class="cd" data-p style="display:grid;gap:10px;align-content:start">${P(1)}
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" data-p>${P(3)}<div><p class="sm mu">${t('العنوان بالعربية', 'Titre en arabe')}</p><div class="in" dir="rtl">إشارة المرور</div></div><div><p class="sm mu">${t('العنوان بالفرنسية', 'Titre en français')}</p><div class="in" dir="ltr">Feu tricolore</div></div></div>
       <div data-p>${P(2)}<p class="sm mu">${t('التوصيل', 'Câblage')}</p><table><thead><tr><th>${t('الحرف', 'Lettre')}</th><th>Arduino Uno</th><th>ESP32</th></tr></thead><tbody>${[['R', 'D2', 'GPIO 25'], ['J', 'D3', 'GPIO 26'], ['V', 'D4', 'GPIO 27']].map(([p, u, e]) => `<tr><td><span class="k">${L === 'ar' ? 'ت' : 'C'}</span> ${p}</td><td class="ltr">${u}</td><td class="ltr">${e}</td></tr>`).join('')}</tbody></table></div>
-      <div class="row"><span class="ch ok">✓ ${t('فيديو لغة الإشارة', 'Vidéo LST')} · 1:40</span><span class="ch ok">✓ ${t('ترجمة مكتوبة', 'Sous-titres')}</span><span class="ch">${t('3 أسئلة', '3 questions')}</span><span class="sp"></span><span class="bt gh" style="height:36px">${t('معاينة', 'Prévisualiser')}</span><span class="bt ac" style="height:36px">${t('نشر', 'Publier')}</span></div>
+      <div class="row"><span class="ch ok">✓ ${t('فيديو قصير', 'Courte vidéo')} · 1:40</span><span class="ch ok">✓ ${t('ترجمة مكتوبة', 'Sous-titres')}</span><span class="ch">${t('3 أسئلة', '3 questions')}</span><span class="sp"></span><span class="bt gh" style="height:36px">${t('معاينة', 'Prévisualiser')}</span><span class="bt ac" style="height:36px">${t('نشر', 'Publier')}</span></div>
     </div>
     <div class="cd" data-p style="display:grid;gap:8px;align-content:start">${P(4)}<h5>${t('العدد · 20', 'Kits · 20')}</h5><div class="row"><span class="ch ok">18 OK</span><span class="ch wa">2 ${t('للتثبت', 'à vérifier')}</span></div>${['SB-07', 'SB-15'].map(k => `<div class="cd" style="padding:8px"><b class="ltr">${k}</b><p class="sm mu">${t('آخر فحص: الحساس E', 'Dernier autotest : module E')}</p></div>`).join('')}</div>
   </div>`,
@@ -523,7 +523,7 @@ function show(n, scroll) {
 $('#slist').innerHTML = S.map((s, i) => `<button type="button" data-n="${i + 1}"><b>E${i + 1}</b>${s.fr}</button>`).join('');
 $('#slist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.n); history.replaceState(null, '', '#e' + b.dataset.n); } });
 $$('#mlang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; $$('#mlang button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(cur); }));
-const J = [['Se connecter', 'Code de classe, prénom, images', 2], ['Choisir', 'Mon parcours, reprise', 3], ['Comprendre', 'Leçon, voix, langue des signes', 4], ['Câbler', 'Fil par fil, par lettre', 5], ['Programmer', 'Blocs ou code', 6], ['Tester', 'Simulation', 6], ['Envoyer', 'USB vers la carte', 7], ['Valider', 'Quiz et badge', 8]];
+const J = [['Se connecter', 'Code de classe, prénom, images', 2], ['Choisir', 'Mon parcours, reprise', 3], ['Comprendre', 'Leçon, voix, sous-titres', 4], ['Câbler', 'Fil par fil, par lettre', 5], ['Programmer', 'Blocs ou code', 6], ['Tester', 'Simulation', 6], ['Envoyer', 'USB vers la carte', 7], ['Valider', 'Quiz et badge', 8]];
 $('#journey').innerHTML = J.map(([a, b, n]) => `<button type="button" data-n="${n}"><small>E${n}</small><b>${a}</b><span>${b}</span></button>`).join('');
 $('#journey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.n, true); history.replaceState(null, '', '#e' + b.dataset.n); } });
 
@@ -531,7 +531,7 @@ $('#journey').addEventListener('click', e => { const b = e.target.closest('butto
 const PER = [
   ['Amine', '13 ans · club de quartier', 'N’a jamais programmé. Utilise le PC du club : Windows 10, 4 Go de RAM.', 'Commencer vite, voir la LED s’allumer en moins de 20 minutes.', ['Débutant']],
   ['Yasmine', '15 ans · aveugle', 'Lit le braille arabe, utilise NVDA au collège, très à l’aise au clavier.', 'Tout faire seule au clavier, câbler la carte sans voir, entendre le résultat.', ['Lecteur d’écran', 'Braille']],
-  ['Rayen', '12 ans · sourd', 'Communique en langue des signes tunisienne, lit l’arabe.', 'Comprendre la leçon en langue des signes, des retours visuels et vibrants à la place du son.', ['Langue des signes']],
+  ['Rayen', '12 ans · sourd', 'Lit l’arabe ; suit mieux un texte court et des images qu’une longue explication.', 'Comprendre la leçon avec les sous-titres et le texte simple, des retours visuels et vibrants à la place du son.', ['Sous-titres']],
   ['Nour', '14 ans · mobilité réduite des mains', 'Utilise un contacteur adapté et le clavier ; le glisser-déposer lui est difficile.', 'Programmer sans glisser-déposer, de grandes cibles, du temps sans limite.', ['Contacteur']],
   ['Salma', 'éducatrice · 12 jeunes', 'Anime deux séances par semaine ; l’internet du club coupe souvent.', 'Préparer une séance en 10 minutes, voir qui bloque, travailler hors-ligne.', ['Éducatrice']],
   ['Équipe projet', 'coordination STEM4ALL', 'Gère les contenus, les 20 kits et les rapports pour le bailleur.', 'Ajouter une activité sans développeur, suivre les kits, sortir des statistiques.', ['Administration']]
@@ -556,8 +556,8 @@ const SCN = [
     ['Elle ajoute les blocs par le menu au clavier ; NVDA lit chaque bloc et sa place.', 'E6', 'D5 · D6'],
     ['Le programme écrit « rouge », « jaune », « vert » sur le moniteur série ; le Hub le lit à voix haute. Elle ajoute un bip (module ص) à chaque changement.', 'E6 · E7', 'E4 · D4'],
     ['Quiz au clavier, réponses lues : elle valide l’activité seule.', 'E8', 'F1']]],
-  ['S3 · Rayen suit la leçon en langue des signes', 'retours visuels et vibrants', [
-    ['Son profil « langue des signes » ouvre la vidéo dès l’étape « Comprendre », avec sous-titres.', 'E4', 'I6 · A4'],
+  ['S3 · Rayen suit la leçon avec les sous-titres', 'retours visuels et vibrants', [
+    ['Son profil « audition » affiche les sous-titres et le texte simple dès l’étape « Comprendre ».', 'E4', 'I6 · A4'],
     ['Les sons du Hub sont doublés par un flash du bord de l’écran.', 'E7', 'I1'],
     ['Dans l’activité 9, la distance s’affiche sur l’écran OLED (module د) et fait vibrer le vibreur (module ص).', 'E6', 'D3'],
     ['Quand il bloque, l’alerte arrive chez Salma, qui vient l’aider.', 'E9', 'G3']]],
@@ -573,7 +573,7 @@ const SCN = [
     ['Le suivi en direct attend le réseau ; la progression est gardée sur chaque PC.', 'E9', 'G2 · K3'],
     ['Le soir, le réseau revient : tout se synchronise sans perte et le tableau de la classe se met à jour.', 'E9', 'K3']]],
   ['S6 · L’équipe projet ajoute une activité', 'administration', [
-    ['Elle crée l’activité 16 : titres arabe et français, câblage Uno et ESP32, blocs de départ, quiz, vidéo en langue des signes.', 'E10', 'H1 · C3'],
+    ['Elle crée l’activité 16 : titres arabe et français, câblage Uno et ESP32, blocs de départ, quiz, vidéo sous-titrée.', 'E10', 'H1 · C3'],
     ['La publication est refusée tant qu’un texte manque dans une des deux langues.', 'E10', 'J2'],
     ['Elle suit les 20 kits : deux ont un module E à vérifier après l’autotest.', 'E10', 'H2 · E5'],
     ['Elle exporte les statistiques anonymes par club, sexe et tranche d’âge pour le rapport.', 'E10', 'H3']]]
@@ -586,7 +586,7 @@ const R = [
   ['A1', 'Trois rôles : jeune, éducateur, administrateur ; chacun ne voit que ses écrans.', 'i', 'E3 E9 E10'],
   ['A2', 'Connexion des jeunes sans mot de passe : code de classe ou QR, puis prénom et 3 images secrètes.', 'i', 'E2'],
   ['A3', 'Éducateurs et administrateurs : e-mail et mot de passe, réinitialisation par e-mail.', 'i', 'E2'],
-  ['A4', 'Profil d’accessibilité gardé pour chaque jeune et sur l’appareil : vision, lecture, calme, langue des signes, contacteur.', 'i', 'E1 E9'],
+  ['A4', 'Profil d’accessibilité gardé pour chaque jeune et sur l’appareil : vision, lecture, calme, audition, contacteur.', 'i', 'E1 E9'],
   ['A5', 'Données minimales sur les mineurs : prénom, club, tranche d’âge et sexe pour les statistiques ; ni photo, ni adresse.', 'i', 'E9'],
   ['B1', 'Les 15 activités de la SignoBoard, rangées par niveaux ; textes fournis par le projet.', 'i', 'E3'],
   ['B2', 'Chaque activité suit 5 étapes : comprendre, câbler, programmer, tester, quiz ; retour possible à une étape faite.', 'i', 'E4 E5 E6 E7 E8'],
@@ -615,7 +615,7 @@ const R = [
   ['G3', 'Alerte quand un jeune reste bloqué plus de 10 minutes sur une étape.', 's', 'E9'],
   ['G4', 'Mode projection pour montrer une étape à toute la classe.', 'm', 'E9'],
   ['G5', 'Fiches imprimables par activité, en gros caractères, et fichier braille (BRF) prêt à embosser.', 'm', 'E9'],
-  ['H1', 'Éditeur d’activités sans développeur : textes AR/FR, câblage Uno et ESP32, blocs de départ, quiz, vidéo en langue des signes.', 'i', 'E10'],
+  ['H1', 'Éditeur d’activités sans développeur : textes AR/FR, câblage Uno et ESP32, blocs de départ, quiz, vidéo sous-titrée.', 'i', 'E10'],
   ['H2', 'Gestion des utilisateurs, des clubs et des 20 kits (état, dernier autotest).', 'm', 'E10'],
   ['H3', 'Statistiques anonymes par club, activité, sexe et tranche d’âge, exportables en tableur.', 'm', 'E10'],
   ['H4', 'Sauvegarde quotidienne et export complet des données.', 'i', '—'],
@@ -624,7 +624,7 @@ const R = [
   ['I3', 'Tout se fait au clavier, focus toujours visible, cibles de 44 px au moins, pas de limite de temps.', 'i', 'tous'],
   ['I4', 'Texte jusqu’à 200 %, contraste élevé, police lisible, mode calme sans animation.', 'i', 'E1'],
   ['I5', 'Lecture à voix haute des consignes, des étapes et des résultats (synthèse vocale arabe et française).', 'm', 'E1 E4 E7'],
-  ['I6', 'Une vidéo en langue des signes tunisienne et des sous-titres pour chaque leçon.', 'm', 'E4'],
+  ['I6', 'Une courte vidéo sous-titrée en arabe et en français pour chaque leçon.', 'm', 'E4'],
   ['I7', 'Mode contacteur : le focus avance seul, un seul bouton suffit pour choisir.', 's', 'E1'],
   ['I8', 'Tests avec des jeunes en situation de handicap avant la recette, rapport d’audit WCAG.', 'i', '—'],
   ['J1', 'Arabe par défaut, de droite à gauche, et français ; changement de langue à tout moment.', 'i', 'tous'],
@@ -698,7 +698,7 @@ $('#rules2').innerHTML = [
 const RACI = [
   ['Scénario, maquettes, cahier des charges', 'Fournit (ce dossier) et valide', 'Affine et intègre', '—'],
   ['Textes des 15 activités, en arabe et en français', 'Fournit', 'Intègre', 'Vérifie le câblage'],
-  ['Vidéos en langue des signes', 'Fournit, ou confie en option', 'Intègre et sous-titre', '—'],
+  ['Vidéos courtes des leçons', 'Fournit, ou confie en option', 'Intègre et sous-titre', '—'],
   ['Hub web, application PC, espace éducateur, administration', 'Valide à chaque jalon', 'Développe complètement', '—'],
   ['Communication USB et firmware d’autotest', 'Valide', 'Hub et envoi', 'Firmware et tests carte'],
   ['Cartes SignoBoard, plaques tactiles, assemblage', 'Valide le prototype', '—', 'Conçoit et fabrique'],
@@ -726,7 +726,7 @@ $('#tests').innerHTML = T.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><
 $('#dec').innerHTML = [
   '<b>Le nom du Hub</b> visible par les jeunes, en arabe et en français.',
   '<b>La connexion des jeunes</b> par code de classe et images secrètes : à valider avec les éducateurs.',
-  '<b>Les vidéos en langue des signes :</b> tournées par le projet ou confiées en option au prestataire.',
+  '<b>Les vidéos des leçons :</b> tournées par le projet ou confiées en option au prestataire, sous-titrées en arabe et en français.',
   '<b>L’application Android :</b> dans le marché ou plus tard.',
   '<b>L’hébergement des données des mineurs :</b> en Tunisie ou dans un nuage, avec l’avis du projet sur la loi n° 2004-63.',
   '<b>La garantie et la maintenance :</b> durée et contenu.'

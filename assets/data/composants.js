@@ -38,6 +38,8 @@ const C = {
   btnmod: ['Module bouton', 'وحدة الزر', 'cmd', 'Donne HIGH quand on appuie.', 'تعطي HIGH عندما نضغط.'],
   ledmod: ['Module LED', 'وحدة LED', 'lum', 'Une LED avec sa résistance déjà montée.', 'مصباح LED مع مقاومته.'],
   rgbmod: ['Module LED RVB', 'وحدة RGB', 'lum', 'Trois couleurs, résistances incluses.', 'ثلاثة ألوان مع المقاومات.'],
+  seg7: ['Afficheur 7 segments', 'شاشة سبع قطع', 'lum', 'Sept LED en forme de barres dessinent un chiffre.', 'سبعة مصابيح على شكل قطع ترسم رقماً.'],
+  signoboard: ['SignoBoard', 'SignoBoard', 'car', 'La carte de modules du kit SignoBot : 15 modules de A à O, reliés à l’Arduino par la barrette.', 'لوحة وحدات عدّة SignoBot: ‏15 وحدة من A إلى O، موصولة بـ Arduino عبر لوحة التوصيل.'],
   keys: ['Boutons', 'أزرار', 'cmd', 'Chaque touche relie sa broche à la masse.', 'كل مفتاح يصل منفذه بالأرضي.'],
   pads: ['Touches tactiles', 'مفاتيح لمس', 'cmd', 'La carte sent le doigt sans bouton.', 'تحسّ البطاقة بالإصبع دون زر.'],
   keypad: ['Clavier 3 × 4', 'لوحة أرقام 3 × 4', 'cmd', 'Douze touches lues avec sept fils.', 'اثنا عشر مفتاحاً بسبعة أسلاك.'],
@@ -75,7 +77,7 @@ const T = {
   'l9110.ma': ['Motor A +', 'Motor A +'], 'l9110.mb': ['Motor A −', 'Motor A −'], 'axis.end': ['fin de course', 'قاطع نهاية الشوط']
 };
 /* lettre et couleur du module équivalent sur la SignoBoard */
-const SB = { led: 'A', ledmod: 'A', rgb: 'D', rgbmod: 'D', sonar: 'E', bt: 'F', oled: 'H', button: 'J', btnmod: 'J', keys: 'J', ldr: 'K', ldrmod: 'K', l298: 'L', l9110: 'L', l9110d: 'L', motor: 'L', dht: 'M', buzzer: 'N', servo: 'O' }, SBC = { L: '#EE7F2F', O: '#EE7F2F', N: '#9B6FDE', F: '#1FA898' };
+const SB = { led: 'A', ledmod: 'A', rgb: 'D', rgbmod: 'D', sonar: 'E', bt: 'F', oled: 'H', button: 'J', btnmod: 'J', keys: 'J', ldr: 'K', ldrmod: 'K', seg7: 'G', l298: 'L', l9110: 'L', l9110d: 'L', motor: 'L', dht: 'M', buzzer: 'N', servo: 'O' }, SBC = { L: '#EE7F2F', O: '#EE7F2F', N: '#9B6FDE', F: '#1FA898' };
 const side = [['a', 'b'], [['côté 1', 'الطرف 1'], ['côté 2', 'الطرف 2']]];
 const term = (type, t) => T[type + '.' + t] || (side[0].includes(t) && !/mod|gate|latch/.test(type) ? side[1][side[0].indexOf(t)] : [/^GND\d$/.test(t) ? 'GND' : t === '-' ? '−' : /^(k|c|r)\d$/.test(t) ? (t[0] === 'k' ? String(+t[1] + 1) : t.toUpperCase()) : /^[a-z]|^\d+v$/.test(t) ? t.toUpperCase() : t, null]);
 const api = { C, FAM, badge: t => [SB[t] || '', SBC[SB[t]] || (t === 'uln' || t === 'a4988' || t === 'axis' ? '#EE7F2F' : FAM[C[t][2]][2])], term: (type, t, ar) => { const x = term(type, t); return ar && x[1] ? x[1] : x[0]; } };
