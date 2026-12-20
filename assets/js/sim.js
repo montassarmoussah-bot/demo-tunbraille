@@ -162,6 +162,11 @@ function ldrR(x) { return Math.pow(10, 6 - 3 * clamp(x, 0, 1)); }
 def('potmod', { t: ['vcc', 'gnd', 'out'], el: p => [R('vcc', 'out', 20 + 1e4 * (1 - p.o.x)), R('out', 'gnd', 20 + 1e4 * p.o.x)] });
 def('btnmod', { t: ['vcc', 'gnd', 'out'], el: p => [R('vcc', 'out', p.down ? 1 : OFF), R('out', 'gnd', 1e4)], press: 1 });
 def('ledmod', { t: ['sig', 'gnd'], init: p => { p.o.c = p.o.c || 'red'; }, el: p => [{ ...D_LED('sig', 'gnd', p.o.c, 'i'), rs: 220 }], tick(p) { p.on = clamp(Math.sqrt(Math.max(0, p.i.i || 0) / 0.009), 0, 1.25); } });
+/* afficheur 7 segments à cathode commune : une LED (et sa résistance) par segment */
+const SEG = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'dp'];
+def('seg7', { t: [...SEG, 'com'], el: () => SEG.map(s => ({ ...D_LED(s, 'com', 'red', s), rs: 330 })), tick(p) { p.seg = SEG.map(s => clamp(Math.sqrt(Math.max(0, p.i[s] || 0) / 0.006), 0, 1)); } });
+/* SignoBoard : la carte ne porte pas de microcontrôleur ; ALIM 5V et GND alimentent ses modules (LED ON) */
+def('signoboard', { t: ['5v', 'gnd'], el: () => [load('5v', 'gnd', 2500)], tick(p, S) { p.on = pw(p, S, '5v', 'gnd', 4); } });
 def('rgbmod', { t: ['r', 'g', 'b', 'gnd'], el: () => ['r', 'g', 'b'].map((c, k) => ({ ...D_LED(c, 'gnd', ['red', 'green', 'blue'][k], c), rs: 150 })), tick(p) { p.rgb = ['r', 'g', 'b'].map(c => clamp(Math.sqrt(Math.max(0, p.i[c] || 0) / 0.004), 0, 1)); } });
 def('keys', { t: ['gnd', 'k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7'], init: p => { p.keys = {}; }, el: p => [...Array(p.o.n || 8)].map((_, i) => R('k' + i, 'gnd', p.keys[i] ? 1 : OFF)), press: 8 });
 def('pads', { t: ['k0', 'k1', 'k2', 'k3', 'k4', 'k5', 'k6', 'k7'], init: p => { p.keys = {}; }, el: () => [], press: 8 });

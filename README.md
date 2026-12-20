@@ -10,12 +10,12 @@ Le Hub est une plateforme web, accompagnée d’une application PC qui marche sa
 
 | Quoi | Lien |
 |---|---|
-| Le Hub : Fondamentaux et SignoBot | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
-| Atelier SignoBot (SignoBoard en 3D) | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
+| Le Hub : Fondamentaux, SignoBot, atelier libre | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| SignoBot dans le Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/#signobot |
 | Scénario : profils, maquettes UX/UI, cahier des charges, recette | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Documentation PDF | [docs/Hub-STEM4ALL-Documentation.pdf](docs/Hub-STEM4ALL-Documentation.pdf) |
 
-Le Hub (`index.html`) a trois parties, et un espace pour l’éducateur.
+Le Hub tient dans une seule page (`index.html`) et un seul code (`assets/`). Il a trois parties et un espace pour l’éducateur, avec le même atelier 3D, les mêmes onglets et le même design partout.
 
 **1. Fondamentaux : 80 activités en 5 modules**, d’après les livrables du projet (L2 pour les quatre premiers, L3 pour le rover).
 
@@ -27,7 +27,7 @@ Le Hub (`index.html`) a trois parties, et un espace pour l’éducateur.
 | Laboratoire robotique | 11 | huit cartes, liaisons entre cartes, robot à deux roues |
 | Rover NOQTA | 15 | 6 activités pour construire le rover, 9 missions pour le conduire |
 
-Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câbler, Calculer ou Programmer, Quiz.
+Chaque activité se fait dans l’atelier 3D, en quatre onglets : Comprendre, Câbler, Calculer ou Programmer, Quiz.
 
 - Le circuit est **calculé à partir des fils branchés** : un clic sur un fil le débranche, et le montage réagit.
 - L’atelier montre d’abord le résultat attendu, puis le jeune écrit **son propre programme**, qui s’exécute pour de vrai dans la page. Les erreurs sont expliquées en arabe et en français.
@@ -37,7 +37,7 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 - Le **rover NOQTA**, piloté par un Arduino Uno, se monte pièce par pièce, se câble broche par broche, puis roule dans une arène : ses moteurs, son capteur et ses chocs sont simulés, et un fil débranché change vraiment sa conduite.
 - Une page Composants montre chaque pièce en 3D, son rôle et les activités qui l’utilisent.
 
-**2. SignoBot : 15 activités sur la SignoBoard** (`signobot/index.html`), avec ses modules A à O, sa barrette de 44 broches, la programmation par blocs et les 3 niveaux sur breadboard. Les anciens liens (`#sb-3`, `#feu`…) y renvoient.
+**2. SignoBot : 18 activités** (`#signobot`). Les 15 premières se font sur la SignoBoard, une par module de A à O. Chaque fil va d’une broche Arduino à une lettre de la barrette de 44 broches, par exemple D2 → C · R. Les 3 dernières (feu, radar, barrière) se câblent avec des composants séparés. Les activités SignoBot ont les mêmes onglets, les mêmes blocs et le même simulateur que les Fondamentaux. L’ancienne adresse `signobot/` et les anciens liens (`#sb-3`, `#feu`…) mènent à la bonne activité du Hub.
 
 **3. Atelier libre** (`#atelier`) : le jeune invente ses projets. Il choisit parmi 12 composants, qui se câblent tout seuls sur l’Arduino Uno, ou reprend le montage d’une activité, puis il programme et teste.
 
@@ -55,7 +55,7 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 
 **Le parcours du jeune.** Chaque activité suit cinq étapes :
 
-1. **Comprendre** : la leçon, lue à voix haute, avec une vidéo en langue des signes et la carte en 3D.
+1. **Comprendre** : la leçon, lue à voix haute, avec une courte vidéo sous-titrée et la carte en 3D.
 2. **Câbler** : les fils un par un, par lettre-code, lus à voix haute.
 3. **Programmer** : par blocs, en arabe ou en français, ou directement en code Arduino.
 4. **Tester** : une simulation montre les LED, le son, les moteurs et les capteurs, avec la ligne de code en cours.
@@ -69,7 +69,7 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 
 - Objectif WCAG 2.1 niveau AA, en arabe comme en français.
 - Lecteurs d’écran NVDA et TalkBack, utilisation complète au clavier ou avec un contacteur.
-- Profils vision, lecture, calme et langue des signes.
+- Profils vision, lecture, calme, audition (sous-titres et signaux visuels) et contacteur.
 - Arabe par défaut, de droite à gauche, et français.
 - Connexion des jeunes sans mot de passe : code de la classe, prénom, puis 3 images secrètes.
 
@@ -87,16 +87,17 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 | Fichier | Rôle |
 |---|---|
 | `assets/data/m1.js` à `m5.js` | les activités : composants, fils, réglages, textes arabes, quiz (`m5.js` contient aussi le français et les programmes du rover) |
+| `assets/data/signoboard.js`, `sb.js` | la SignoBoard (modules A à O, barrette) et les 18 activités SignoBot, en arabe et en français avec leurs programmes |
 | `assets/data/fiches.js` | textes français et programmes, générés depuis les fiches par `outils/fiches.py` |
 | `assets/js/sim.js` | calcul du circuit et comportement des composants |
 | `assets/js/arduino.js` | interpréteur des programmes Arduino |
 | `assets/js/blocs.js`, `blocs-ui.js` | catalogue des blocs, blocs → code et code → blocs ; éditeur Blockly |
 | `assets/js/prog.js` | onglet Programmer (départs, correction, partage) et espace éducateur |
 | `assets/js/libre.js` | atelier libre : projets, composants et câblage automatique |
-| `assets/js/parts3d.js`, `stage.js` | composants et établi en 3D |
+| `assets/js/parts3d.js`, `signoboard3d.js`, `stage.js` | composants, SignoBoard et établi en 3D |
 | `assets/js/rover.js`, `rover3d.js`, `rover-ui.js` | rover : déplacement et capteur, modèle 3D et arène, interface |
-| `assets/js/app.js`, `assets/hub.css` | pages, accessibilité, même design que l’atelier SignoBot |
-| `outils/test.js` | vérifie les 80 activités, les refait avec le code sorti des blocs, et teste l’atelier libre : `node outils/test.js` |
+| `assets/js/app.js`, `assets/hub.css` | pages, accessibilité, design commun |
+| `outils/test.js` | vérifie les 98 activités (80 + 18 SignoBot), les refait avec le code sorti des blocs, et teste l’atelier libre : `node outils/test.js` |
 
 ## Où en est le projet
 
@@ -106,8 +107,8 @@ Chaque activité se fait dans un atelier 3D, en quatre onglets : Comprendre, Câ
 ## Contenu de cette branche
 
 ```
-index.html, assets/                le Hub : Fondamentaux, atelier libre, espace éducateur
-signobot/index.html                atelier SignoBot
+index.html, assets/                le Hub : Fondamentaux, SignoBot, atelier libre, espace éducateur
+signobot/index.html                renvoi des anciens liens vers le Hub
 outils/                            tests et génération des fiches
 scenario/index.html                scénario, maquettes UX/UI et cahier des charges
 docs/Hub-STEM4ALL-Documentation.pdf
