@@ -261,7 +261,7 @@ Object.keys(BD).forEach(type => { P[type] = c => {
 
 /* construit un composant ; renvoie { g, terms, up, hit } */
 function build(p, S, lang, rot) {
-  const c = new Ctx(p, S, lang, rot); if (p.o.sb && P.sbmod) P.sbmod(c); else { P[p.type](c); if (!p.m.mcu) c.done(); else c.w = 0; }
+  const c = new Ctx(p, S, lang, rot); if (p.o.sb && P.sbmod) P.sbmod(c); else { const R = p.o.nu && root.HubParts.R; /* « nu » : la vraie pièce, sans plaquette (pieces3d.js) */ (R && R[p.type] || P[p.type])(c); if (!p.m.mcu) c.done(); else c.w = 0; }
   for (const t of p.terms) if (!c.terms[t]) { const a = t.replace(/\d$/, ''); c.terms[t] = (c.terms[a] || new T.Vector3(0, 0.5, 0)).clone(); }
   c.g.userData.part = p.id; return c;
 }

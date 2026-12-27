@@ -61,7 +61,9 @@ const bar = (a, b) => `<div class="bar" role="progressbar" aria-valuemin="0" ari
 /* cartes d'activité, comme dans l'atelier SignoBot */
 const ACC = { M1: '#B45309', M2: '#0F766E', M3: '#6D28D9', M4: '#15803D', M5: '#B91C1C', SB: '#1456A6' }, MIC = { M1: 'bolt', M2: 'chip', M3: 'wifi', M4: 'bot', M5: 'car', SB: 'board' };
 const BOARDS = window.HubSim.BOARDS, subOf = id => { const q = HUB.L[id], v = q.va ? q.va.v[q.va.d] : q; if (q.sbw) return [...new Set(q.sbw.map(([, k]) => k.split('.')[0]))].map(c => lx(window.HubSB.MODS[c].slice(0, 2))).join(' · '); if (q.rv) return { find: x('Explorer', 'استكشاف'), build: x('Montage', 'تركيب'), wire: x('Câblage', 'توصيل'), drive: x('Conduite', 'قيادة') }[q.rv]; const t = [...new Set(Object.values(v.p).map(p => p[0]))], n = t.filter(k => !['battery', 'res', 'phone', 'sun', 'deco', 'switch', 'psu12'].includes(k) && !BOARDS[k]), b = t.filter(k => BOARDS[k]); return (n.length ? n : b.length ? b : t).slice(0, 3).map(k => x(C[k][0], C[k][1])).join(' · '); };
-const lcard = (id, now) => `<a class="lcard" href="${href(id)}" style="--acc:${ACC[mod(id)]}"${now ? ' aria-current="page"' : ''}><span class="lico" aria-hidden="true">${ic(MIC[mod(id)])}</span><span class="lt"><i>${x('Activité', 'النشاط')} ${num(id)}</i><b>${title(id)}</b><small>${subOf(id)}</small></span>${isDone(id) ? `<span class="lok">${ic('check')}<span class="sr">${x('terminée', 'مكتمل')}</span></span>` : ''}</a>`;
+/* en arabe, « 3,3 V » garde son sens de lecture dans un titre */
+const sens = s => lang === 'ar' && !/[<&]/.test(s) ? window.HubSchemas.iso(s) : s;
+const lcard = (id, now) => `<a class="lcard" href="${href(id)}" style="--acc:${ACC[mod(id)]}"${now ? ' aria-current="page"' : ''}><span class="lico" aria-hidden="true">${ic(MIC[mod(id)])}</span><span class="lt"><i>${x('Activité', 'النشاط')} ${num(id)}</i><b>${sens(title(id))}</b><small>${sens(subOf(id))}</small></span>${isDone(id) ? `<span class="lok">${ic('check')}<span class="sr">${x('terminée', 'مكتمل')}</span></span>` : ''}</a>`;
 const modbar = m => { const n = inMod(m).length, d = doneIn(m); return `<div class="track"><nav class="seg" aria-label="${x('Modules', 'الوحدات')}">${(m === 'SB' ? ['SB'] : FONDS).map(k => `<a href="#${k === 'SB' ? 'signobot' : k}"${k === m ? ' aria-current="true"' : ''}>${lx(MODS[k].s)}</a>`).join('')}</nav><span id="trk">${x(`${d} / ${n} activités validées`, `${d} / ${n} أنشطة مكتملة`)}</span>${bar(d, n)}</div>`; };
 /* titre en braille, quand chaque signe a son équivalent */
 const BR = { a: '⠁', b: '⠃', c: '⠉', d: '⠙', e: '⠑', f: '⠋', g: '⠛', h: '⠓', i: '⠊', j: '⠚', k: '⠅', l: '⠇', m: '⠍', n: '⠝', o: '⠕', p: '⠏', q: '⠟', r: '⠗', s: '⠎', t: '⠞', u: '⠥', v: '⠧', w: '⠺', x: '⠭', y: '⠽', z: '⠵', 'é': '⠿', 'è': '⠮', 'à': '⠷', 'ç': '⠯', 'ê': '⠣', 'ù': '⠾', 'â': '⠡', 'î': '⠩', 'ô': '⠹', 'û': '⠱', ' ': '⠀', "'": '⠄', '’': '⠄', '-': '⠤' };
@@ -71,6 +73,8 @@ const mid = () => { const c = $('.track [aria-current]'); if (c) { const p = c.p
 const firstTodo = () => HUB.order.find(i => !isDone(i)) || HUB.order[0];
 
 /* ---------------------------------------------------------------- pages */
+/* le projet robot a sa grande carte, avec son image, sur l'accueil et à la fin de SignoBot */
+const carteRobot = () => { const d = doneIn('M5'), n = inMod('M5').length; return `<section class="card projrob" aria-labelledby="h-rob"><div class="tx"><h2 id="h-rob">${x('Projet robot : le rover NOQTA', 'مشروع الروبوت: عربة NOQTA')}</h2><p>${lx(MODS.M5.d)}</p>${bar(d, n)}<div class="meta"><span>${x(`${d} sur ${n} activités`, `${d} من ${n} نشاطاً`)}</span></div><a class="btn pri" href="#M5">${x('Ouvrir le projet robot', 'افتح مشروع الروبوت')} ${ic('next', 'flip')}</a></div><div class="im"><img src="assets/img/noqta.webp" width="832" height="588" alt="${x('Robot à deux roues, avec un capteur à ultrasons à l’avant et quatre piles à l’arrière', 'روبوت بعجلتين، في مقدّمته حسّاس فوق صوتي وفي مؤخّرته أربع بطاريات')}" loading="lazy" decoding="async"></div></section>`; };
 function home() {
   nav('home'); setTitle(x('Accueil', 'الرئيسية')); const fids = HUB.order.filter(i => mod(i) !== 'SB'), tot = fids.length, d = fids.filter(isDone).length, go = prog.last && HUB.L[prog.last] ? prog.last : firstTodo();
   const steps = GTX.map(([h], n) => `<li><span class="n" aria-hidden="true">${n + 1}</span><b>${lx(h)}</b><span>${lx(HOW[n])}</span></li>`).join(''), sbn = inMod('SB').length;
@@ -81,6 +85,7 @@ function home() {
   <section class="paths" aria-label="${x('Par où commencer', 'من أين تبدأ')}">${path('book', '#1456A6', x('Fondamentaux', 'الأساسيات'), x('Du premier circuit au rover, en 5 parties.', 'من أول دارة إلى العربة، في 5 أجزاء.'), d, tot, '#fondamentaux', x('Voir les parties', 'شاهد الأجزاء'))}
   ${path('board', '#0F766E', 'SignoBot', x('La carte SignoBoard : 15 modules à câbler et à programmer.', 'لوحة SignoBoard: ‏15 وحدة توصّلها وتبرمجها.'), sbDone(), sbn, '#signobot', x('Ouvrir SignoBot', 'افتح SignoBot'))}
   ${path('plus', '#6D28D9', x('Atelier libre', 'الورشة الحرّة'), x('Invente ton projet avec les pièces de ton choix.', 'ابتكر مشروعك بالقطع التي تختارها.'), 0, 0, '#atelier', x('Créer un projet', 'أنشئ مشروعاً'))}</section>
+  ${carteRobot()}
   <p class="lead">${x('Éducateur ? Règle les activités de ta classe dans', 'مربٍّ؟ اضبط أنشطة قسمك في')} <a href="#educateur">${x('l’espace éducateur', 'فضاء المربّي')}</a>.</p></div>`;
   lab = new Lab(HUB, F, 'M1-A09'); cur = null; ui = {}; const p = lab.S.parts.s, press = on => { p.down = on ? 1 : 0; $('#hb').setAttribute('aria-pressed', !!on); }; mount($('#stage'), { press: (h, on) => press(on) }); if (stage) stage.load(lab, lang); hold($('#hb'), press);
 }
@@ -105,18 +110,12 @@ function modPage(m) {
 }
 function signobot() {
   const m = 'SB', n = inMod(m), t = n.find(i => !isDone(i)) || n[0]; nav('sb'); setTitle('SignoBot'); off();
-  $('#main').innerHTML = `<div class="page">${modbar(m)}<section class="hero"><div class="tx"><h1>SignoBot</h1><p>${lx(MODS[m].d)}</p><a class="btn acc lg" href="${href(t)}">${doneIn(m) ? x('Continuer', 'تابع') : x('Commencer', 'ابدأ')} ${ic('next', 'flip')}</a></div><div class="stage" id="stage"></div></section>${partList(m)}</div>`;
+  $('#main').innerHTML = `<div class="page">${modbar(m)}<section class="hero"><div class="tx"><h1>SignoBot</h1><p>${lx(MODS[m].d)}</p><a class="btn acc lg" href="${href(t)}">${doneIn(m) ? x('Continuer', 'تابع') : x('Commencer', 'ابدأ')} ${ic('next', 'flip')}</a></div><div class="stage" id="stage"></div></section>${partList(m)}${carteRobot()}</div>`;
   lab = new Lab(HUB, F, 'SB-04'); lab.demo = 1; cur = null; ui = {}; mount($('#stage')); if (stage) stage.load(lab, lang);
 }
-/* bibliothèque de composants : chaque pièce se regarde en 3D */
+/* composants : réglages de la pièce montrée seule en 3D ; les pages sont dans pieces.js */
 const DEMO = { battery: { n: 2 }, res: { r: 220 }, led: { c: 'red' }, cap: { c: 1e-4 }, meter: { m: 'V' }, pot: { x: 0.5 }, potmod: { x: 0.5 }, gate: { g: 'and', n: '74HC08' }, ledmod: { c: 'green' }, motor: { fan: 1 } };
 const usedIn = t => HUB.order.filter(i => { const L = HUB.L[i], v = L.va ? L.va.v : [L]; return v.some(q => Object.values(q.p || {}).some(p => p[0] === t)); });
-function comp(t) {
-  if (!C[t]) t = 'led'; nav('comp'); setTitle(x('Composants', 'المكوّنات')); const list = Object.keys(C).filter(k => usedIn(k).length && k !== 'sun' && k !== 'phone');
-  $('#main').innerHTML = `<div class="page"><div class="sec-h"><div><h1>${x('Composants', 'المكوّنات')}</h1><p>${x('Choisis une pièce pour la voir en 3D, lire son rôle et trouver les activités qui l’utilisent.', 'اختر قطعة لتراها بالأبعاد الثلاثة وتقرأ دورها وتجد الأنشطة التي تستعملها.')}</p></div></div><div class="lib"><div>${Object.keys(FAM).map(f => `<section class="fam"><h2><i style="background:${FAM[f][2]}"></i>${x(FAM[f][0], FAM[f][1])}</h2><div class="chips">${list.filter(k => C[k][2] === f).map(k => `<a class="btn" data-c="${k}" href="#composant-${k}" ${k === t ? 'aria-current="true"' : ''}>${x(C[k][0], C[k][1])}</a>`).join('')}</div></section>`).join('')}</div><aside class="card look"><div class="stage" id="stage"></div><div class="b" id="look" aria-live="polite"></div></aside></div></div>`;
-  const S = new window.HubSim.Sim({ x: [t, [0, 0], Object.assign({}, DEMO[t])] }, []), u = usedIn(t), T = window.HubSim.MODELS[t].t; lab = { S, L: {}, partsDef: { x: [t, [0, 0]] }, demo: 1 }; cur = null; ui = {}; mount($('#stage')); if (stage) stage.load(lab, lang); 
-  $('#look').innerHTML = `<h2>${x(C[t][0], C[t][1])}</h2><p>${x(C[t][3], C[t][4])}</p>${T && T.length && T.length < 10 ? `<p><b>${x('Bornes', 'الأطراف')} :</b> ${T.map(q => esc(term(t, q, lang === 'ar'))).join(x(', ', '، '))}</p>` : ''}<p><b>${x('Dans les activités', 'في الأنشطة')}</b></p><ul style="padding-inline-start:1.2rem">${u.slice(0, 6).map(i => `<li><a href="${href(i)}">${title(i)}</a></li>`).join('')}</ul>`;
-}
 function off() { lab = null; cur = null; ui = {}; beep(0); PG.drop(); }
 
 /* ---------------------------------------------------------------- leçon */
@@ -167,6 +166,7 @@ const tb = (a, i, t, l) => `<button ${a} title="${l}">${ic(i)}<span class="tl">$
 const lessonTabs = () => { const a = TABS(), b = $('.tabs'); if (a.length === $$('[role=tab]', b).length) return; b.innerHTML = a.map(tabBtn).join(''); $$('.sheet > .tab').forEach(e => { if (!a.some(q => 'tp-' + q[0] === e.id)) e.remove(); }); a.forEach(([t]) => { if (!$('#tp-' + t)) $('.sheet').insertAdjacentHTML('beforeend', `<div class="tab" role="tabpanel" id="tp-${t}" aria-labelledby="tb-${t}" tabindex="0"></div>`); }); const sn = $('#stepnav'); if (sn) $('.sheet').append(sn); };
 const AC = window.HubAcces({ $, x, esc, store, toast: m => toast(m), say: t => say(t), read: () => readPage(), setLang: l => setLang(l), restyle: () => { for (const k in cssv) delete cssv[k]; } }), disp = AC.S;
 const ED = window.HubEduc(AP), PG = window.HubProg(AP, ED), LB = window.HubLibre.Libre(AP);
+const PC = window.HubPieces.Pieces(Object.assign({ C, FAM, DEMO, usedIn, lcard: i => lcard(i), mount, off, nav, setTitle, say: t => say(t), note: (f, ms) => note(f, ms), stage: () => stage, lang: () => lang, disp: () => disp, pose: l => { lab = l; cur = null; ui = {}; } }, AP));
 const RU = window.HubRoverUI({ demo: () => arena() && !own() && PG.src() === 'demo', $, $$, x, lx, esc, ic, hold: (b, f) => hold(b, f), lab: () => lab, stage: () => stage, L: () => L(), tools: () => tools(), live: t => { $('#live').textContent = t; }, css: v => HUB.css(v), next: () => HUB.order[HUB.order.indexOf(cur) + 1] || 'signobot', won: () => { if (own() || arena() && PG.src() === 'demo') return; prog[cur] = Object.assign({}, prog[cur], { w: 1 }); store.set('stem4all-fond', prog); toast(arena() ? x('Mission réussie', 'نجحت المهمّة') : x('Bravo, c’est fait', 'أحسنت، اكتمل العمل')); } });
 /* --- onglets */
 function panes() {
@@ -261,6 +261,8 @@ function toast(t, ms) { $$('.toast').forEach(e => e.remove()); const d = documen
 /* --- son */
 let ac, osc, gain; function beep(f) { if (!f || !sound) { if (gain) gain.gain.setTargetAtTime(0, ac.currentTime, 0.008); return; } if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); osc = ac.createOscillator(); osc.type = 'square'; gain = ac.createGain(); gain.gain.value = 0; const lp = ac.createBiquadFilter(); lp.frequency.value = 3800; osc.connect(lp).connect(gain).connect(ac.destination); osc.start(); } if (ac.state === 'suspended') ac.resume(); osc.frequency.setTargetAtTime(f, ac.currentTime, 0.002); gain.gain.setTargetAtTime(0.045, ac.currentTime, 0.006); }
 
+/* une note courte, même quand le son des montages est coupé : c'est l'élève qui la demande */
+const note = (f, ms = 700) => { clearTimeout(note.h); const s = sound; sound = true; beep(f); sound = s; if (f) note.h = setTimeout(() => beep(0), ms); };
 const cssv = {}; const css = v => cssv[v] || (cssv[v] = getComputedStyle(document.documentElement).getPropertyValue(v).trim()); HUB.css = css; matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { for (const k in cssv) delete cssv[k]; });
 /* --- courbe des tensions */
 function scope(dt) {
@@ -279,7 +281,7 @@ let slow = 0;
 function frame(t) {
   requestAnimationFrame(frame); const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t; if (!lab) return;
   if (!lab.demo) lab.tick(dt * speed);
-  if (stage) { if (lab.demo && !disp.calm) stage.world.rotation.y += dt * 0.35; else if (!lab.demo) stage.world.rotation.y = 0; stage.frame(dt); }
+  if (stage) { if (lab.fiche) PC.tourne(dt); else if (lab.demo && !disp.calm) stage.world.rotation.y += dt * 0.35; else if (!lab.demo) stage.world.rotation.y = 0; stage.frame(dt); }
   if (!cur) return; if (L().rv) RU.frame(dt); scope(dt); if (L().rob) robot(dt * speed); const b = Object.values(lab.S.parts).find(p => p.type === 'buzzer'); if (L().snd) beep(b && b.f);
   if ((slow += dt) < 0.09) return; slow = 0; if (L().rv) RU.slow(); upReads(); watch(); if (tab === 'm') math();
   if (ui.log && $('#ser')) { const s = $('#ser'), end = s.scrollTop + s.clientHeight > s.scrollHeight - 30; s.textContent = logs; if (end) s.scrollTop = s.scrollHeight; ui.log = false; }
@@ -290,13 +292,13 @@ function frame(t) {
 
 /* ---------------------------------------------------------------- événements */
 function route(keep) {
-  const h = location.hash.slice(1), q = /^composant-(\w+)$/.exec(h), sh = /^(M\d-A\d+|SB-\d+|projet|classe)~([\w-]+)$/.exec(h), w = route.was; if (/^(sb-\d+|feu|radar|barriere)$/.test(h)) { location.replace('#' + ({ feu: 'SB-16', radar: 'SB-17', barriere: 'SB-18' }[h] || 'SB-' + h.slice(3).padStart(2, '0'))); return; }
-  if (window.speechSynthesis) speechSynthesis.cancel(); const d = $('#dlg'); if (d.open && !keep) d.close(); route.was = q || h === 'composants' ? 'c' : h;
+  const h = location.hash.slice(1), q = /^composants?(-|$)/.test(h), sh = /^(M\d-A\d+|SB-\d+|projet|classe)~([\w-]+)$/.exec(h), w = route.was; let fait = false; if (/^(sb-\d+|feu|radar|barriere)$/.test(h)) { location.replace('#' + ({ feu: 'SB-16', radar: 'SB-17', barriere: 'SB-18' }[h] || 'SB-' + h.slice(3).padStart(2, '0'))); return; }
+  if (window.speechSynthesis) speechSynthesis.cancel(); const d = $('#dlg'); if (d.open && !keep) d.close(); route.was = h;
   if (sh && sh[1] === 'projet') { const i = LB.take(window.HubPack.unpack(sh[2])); location.replace('#' + (i || 'atelier')); return; }
   if (sh && sh[1] !== 'classe' && HUB.L[sh[1]]) { history.replaceState(null, '', '#' + sh[1]); lesson(sh[1]); if ($('#tp-p')) { showTab('p'); PG.receive(window.HubPack.unpack(sh[2])); } }
-  else if (/^(M\d-A\d+|SB-\d+|P-\w+)$/.test(h)) lesson(h, keep); else if (h === 'fondamentaux') fond(); else if (/^M\d$/.test(h)) modPage(h); else if (h === 'signobot' || h === 'SB') signobot(); else if (q || h === 'composants') { PG.drop(); comp(q && q[1]); }
+  else if (/^(M\d-A\d+|SB-\d+|P-\w+)$/.test(h)) lesson(h, keep); else if (h === 'fondamentaux') fond(); else if (/^M\d$/.test(h)) modPage(h); else if (h === 'signobot' || h === 'SB') signobot(); else if (q) { PG.drop(); fait = PC.page(h, w, keep); }
   else if (h === 'atelier') { off(); nav('atl'); setTitle(x('Atelier libre', 'الورشة الحرّة')); LB.page(); } else if (h === 'educateur') { off(); nav(''); setTitle(x('Espace éducateur', 'فضاء المربّي')); ED.page(); } else if (/^classe/.test(h)) { off(); nav(''); setTitle(x('Classe', 'القسم')); ED.join(sh && sh[2]); } else { PG.drop(); home(); }
-  mid(); if (!keep && !(q && w === 'c')) scrollTo(0, 0);
+  mid(); if (!keep && !fait) scrollTo(0, 0); return fait;
 }
 /* « Comment ça marche » : 4 étapes, montrées à la première visite, à rouvrir avec le bouton ? */
 const GART = [
@@ -320,14 +322,14 @@ function guide(n) {
   if (!d.open) d.showModal(); $('#gd-t').focus();
 }
 /* lire à voix haute : l'étape ouverte dans une activité, sinon la page */
-function readPage() { const t = cur ? $(`#tp-${tab}`) : $('#main .page'); if (t) say((cur && tab === 'p' ? describe() + ' ' + PG.speech() : t.innerText).replace(/\s+/g, ' ').slice(0, 1800)); }
+function readPage() { const f = !cur && PC.lire(); if (f) return say(f); const t = cur ? $(`#tp-${tab}`) : $('#main .page'); if (t) say((cur && tab === 'p' ? describe() + ' ' + PG.speech() : t.innerText).replace(/\s+/g, ' ').slice(0, 1800)); }
 function setLang(l) { lang = l; try { localStorage.setItem('arduinolab-lang', lang); } catch (q) {} shell(); route(true); }
 document.addEventListener('click', e => {
   const b = e.target.closest('button, a'), D = b && b.dataset; if (!e.target.closest('.search') && $('#res')) $('#res').hidden = true; if (!b) return;
   if (D.lang) { setLang(D.lang); $(`[data-lang="${lang}"]`).focus(); }
   else if (b.id === 'disp') AC.toggle(); else if (b.id === 'help') guide(0); else if (D.gd) guide(+D.gd); else if ('close' in D) $('#dlg').close();
   else if (b.id === 'read') readPage();
-  else if (PG.act(b) || ED.act(b) || LB.act(b)) return; else if (!cur) return; else if (L().rv && RU.act(b)) return; else if (b.id === 't-say') say(describe());
+  else if (PC.act(b) || PG.act(b) || ED.act(b) || LB.act(b)) return; else if (!cur) return; else if (L().rv && RU.act(b)) return; else if (b.id === 't-say') say(describe());
   else if (b.id === 't-snd') { sound = !sound; store.set('stem4all-son', sound); tools(); } else if (b.id === 't-spd') { const s = [0.25, 1, 4]; speed = s[(s.indexOf(speed) + 1) % 3]; tools(); }
   else if (b.id === 't-pow') { if (L().rv) lab.S.parts.s.o.on = lab.S.parts.s.o.on ? 0 : 1; else lab.setPower(!lab.S.power); tools(); PG.err(); } else if (b.id === 't-rst') { logs = ''; ui.log = true; newLab(lab.v); if (stage) stage.load(lab, lang, true); ui.math = null; if (L().rv) { RU.open(); RU.pane(); } controls(); reads(); wires(); tools(); PG.err(); toast(x('Montage remis à zéro', 'أُعيد التركيب إلى البداية')); }
   else if (D.v === 'cam' && stage) { stage.follow = stage.follow === false; b.setAttribute('aria-pressed', stage.follow); }
@@ -342,7 +344,7 @@ document.addEventListener('click', e => {
 const bt = s => { const m = Object.values(lab.S.parts).find(p => p.m.mcu); m.bt.push(...[...(s + '\n')].map(c => c.charCodeAt(0))); };
 document.addEventListener('submit', e => { if (e.target.id === 'btf') { e.preventDefault(); const i = $('#bti'); if (i.value.trim()) bt(i.value.trim()); i.value = ''; } });
 document.addEventListener('input', e => {
-  const t = e.target; if (t.id === 'src') return PG.type(); if (t.id === 'q') return find(t.value);
+  const t = e.target; if (t.id === 'src') return PG.type(); if (t.id === 'q') return find(t.value); if (t.dataset.fg !== undefined) return PC.input(t);
   if (t.type === 'range' && cur) { const i = +t.dataset.c, c = L().c[i], v = +t.value; if (c.k === 'env') lab.S.env[c.e] = v; else if (c.k === 'obj') lab.S.env.objs[c.i][c.f] = v; else lab.S.parts[c.id].o[c.o] = v; const s = fmt(c, v); $('#o' + i).textContent = s; if (s) t.setAttribute('aria-valuetext', s); }
 });
 document.addEventListener('change', e => { const t = e.target, D = t.dataset; if (D.band) { const o = lab.S.parts.r.o; o[D.band] = +t.value; o.r = (o.d1 * 10 + o.d2) * 10 ** o.m; } else if (D.try !== undefined) { const q = prog[cur] = prog[cur] || {}; q.t = q.t || []; q.t[+D.try] = t.checked ? 1 : 0; store.set('stem4all-fond', prog); } else if (D.d) { disp[D.d] = t.checked ? 1 : 0; store.set('stem4all-affichage', disp); document.documentElement.dataset[D.d] = disp[D.d]; for (const k in cssv) delete cssv[k]; } });
@@ -358,12 +360,12 @@ document.addEventListener('keydown', e => {
 document.addEventListener('keyup', e => { if (!cur || typing(e.target)) return; if (L().rv && RU.key(e.key, 0)) return; if (e.key === ' ' && ui.hold && !/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName)) ui.hold(0); else if (ui.kb && ui.kb[e.key]) ui.kb[e.key](0); });
 function find(v) {
   const r = $('#res'), n = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f\u064B-\u0652]/g, ''), k = n(v.trim()); if (k.length < 2) { r.hidden = true; return; }
-  const a = HUB.order.filter(i => n(F[i].t + ' ' + HUB.L[i].a.t).includes(k)).slice(0, 9).map(i => `<li><a href="${href(i)}">${title(i)}<small>${lx(MODS[mod(i)].t)} · ${num(i)}</small></a></li>`), c = Object.keys(C).filter(q => usedIn(q).length && n(C[q][0] + ' ' + C[q][1]).includes(k)).slice(0, 4).map(q => `<li><a href="#composant-${q}">${x(C[q][0], C[q][1])}<small>${x('Composant', 'مكوّن')}</small></a></li>`);
+  const a = HUB.order.filter(i => n(F[i].t + ' ' + HUB.L[i].a.t).includes(k)).slice(0, 9).map(i => `<li><a href="${href(i)}">${title(i)}<small>${lx(MODS[mod(i)].t)} · ${num(i)}</small></a></li>`), c = PC.cherche(k, n).slice(0, 4).map(q => `<li><a href="#composant-${q}">${x(C[q][0], C[q][1])}<small>${x('Composant', 'مكوّن')}</small></a></li>`);
   r.innerHTML = [...a, ...c].join('') || `<li class="none">${x('Aucun résultat. Essaie « LED », « moteur » ou « radar ».', 'لا نتائج. جرّب «LED» أو «محرّك» أو «رادار».')}</li>`; r.hidden = false;
 }
-addEventListener('hashchange', () => { const r = $('#res'), q = $('#q'); if (r) r.hidden = true; if (q) q.value = ''; route(); const h = $('#main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } });
+addEventListener('hashchange', () => { const r = $('#res'), q = $('#q'); if (r) r.hidden = true; if (q) q.value = ''; if (route()) return; const h = $('#main h1'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); h.style.outline = 'none'; } });
 addEventListener('blur', () => { if (cur && lab) for (const p of Object.values(lab.S.parts)) { if (p.down) p.down = 0; if (p.keys) for (const k in p.keys) p.keys[k] = 0; } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) beep(0); });
-shell(); route(); requestAnimationFrame(frame); if (!store.get('stem4all-guide', 0) && !/^#(classe|projet)/.test(location.hash)) guide(0); if (document.fonts) document.fonts.ready.then(() => { if (lab && stage) stage.load(lab, lang, true); });
+shell(); route(); requestAnimationFrame(frame); if (!store.get('stem4all-guide', 0) && !/^#(classe|projet|composant-)/.test(location.hash)) guide(0); if (document.fonts) { document.fonts.ready.then(() => { if (lab && stage) stage.load(lab, lang, true); PC.polices(); }); document.fonts.addEventListener('loadingdone', PC.polices); }
 window.HubApp = { get lab() { return lab; }, get stage() { return stage; } };
 })();

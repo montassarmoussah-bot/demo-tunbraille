@@ -35,7 +35,8 @@ Chaque activité se fait dans l’atelier 3D, en quatre onglets : Comprendre, C�
 - Trois départs : **vierge**, **à compléter** (tout est prêt sauf la boucle) ou **code prêt**. La correction s’ouvre à côté, en blocs ou en code.
 - Le programme s’enregistre dans le navigateur, se télécharge en `.ino` pour l’IDE Arduino et se partage par un lien.
 - Le **rover NOQTA**, piloté par un Arduino Uno, se monte pièce par pièce, se câble broche par broche, puis roule dans une arène : ses moteurs, son capteur et ses chocs sont simulés, et un fil débranché change vraiment sa conduite.
-- Une page Composants montre chaque pièce en 3D, son rôle et les activités qui l’utilisent.
+- La partie **Composants** a une fiche complète pour chacune des 62 pièces : la pièce en 3D, le nom de ses pattes, le cours scientifique avec un schéma à régler, le branchement, l’erreur à éviter, une description au toucher, un quiz et les sources. Trois outils aident à lire les couleurs d’une résistance, à choisir la résistance d’une LED et à comprendre un transistor.
+- Le projet robot (rover NOQTA) a sa propre carte sur l’accueil et à la fin de la page SignoBot.
 
 **2. SignoBot : 18 activités** (`#signobot`). Les 15 premières se font sur la SignoBoard, une par module de A à O. Chaque fil va d’une broche Arduino à une lettre de la barrette de 44 broches, par exemple D2 → C · R. Les 3 dernières (feu, radar, barrière) se câblent avec des composants séparés. Les activités SignoBot ont les mêmes onglets, les mêmes blocs et le même simulateur que les Fondamentaux. L’ancienne adresse `signobot/` et les anciens liens (`#sb-3`, `#feu`…) mènent à la bonne activité du Hub.
 
