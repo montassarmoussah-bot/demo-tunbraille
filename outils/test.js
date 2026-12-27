@@ -153,6 +153,7 @@ try {
 } catch (e) { ko++; console.log('ERREUR atelier', e.message, (e.stack || '').split('\n')[1]); }
 /* départ « à compléter » : il se compile, et sa boucle ne contient pas la correction */
 for (const id of HUB.order) F[id].c.forEach((c, k) => { if (c.py) return; const s = K.skeleton(c.c, ['À toi']), q = K.toCode(K.toBlocks(s)).code, l = lab(id, undefined, F[id].c.map((x, i) => i === k ? s : x.c)); t(id, 'à compléter', !l.error && /void loop\(\) \{\s*\/\/ À toi\s*\}/.test(q), [l.error, s.slice(-120)]); });
-console.log(`${ok1} vérifications avec le code d’origine, ${ok2 - ok1} avec le code refait par les blocs (${np} programmes), ${ok - ok2} pour l’atelier libre et les départs`);
+const ok3 = ok, nf = require('./test-pieces.js')(t, d, HUB);
+console.log(`${ok1} vérifications avec le code d’origine, ${ok2 - ok1} avec le code refait par les blocs (${np} programmes), ${ok3 - ok2} pour l’atelier libre et les départs, ${ok - ok3} pour les ${nf} fiches de composants`);
 console.log(`${HUB.order.length} leçons · ${ok} vérifications réussies · ${ko} échecs · ${Date.now() - t0} ms`);
 process.exit(ko ? 1 : 0);

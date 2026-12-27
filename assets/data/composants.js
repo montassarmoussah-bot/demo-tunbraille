@@ -6,6 +6,7 @@ const C = {
   res: ['Résistance', 'مقاومة', 'pas', 'Limite le courant. Sa valeur se lit sur ses anneaux de couleur.', 'تحدّ من التيار. تُقرأ قيمتها على حلقاتها الملوّنة.'],
   led: ['LED', 'مصباح LED', 'lum', 'S’allume quand le courant entre par sa patte longue (+).', 'يشتعل عندما يدخل التيار من ساقه الطويلة (+).'],
   rgb: ['LED RVB', 'مصباح RGB', 'lum', 'Trois LED en une : rouge, verte et bleue.', 'ثلاثة مصابيح في واحد: أحمر وأخضر وأزرق.'],
+  diode: ['Diode', 'ديود', 'pas', 'Laisse passer le courant dans un seul sens.', 'يمرّر التيار في اتجاه واحد فقط.'],
   cap: ['Condensateur', 'مكثّف', 'pas', 'Se remplit de charges, puis les rend.', 'يمتلئ بالشحنات ثم يعيدها.'],
   button: ['Bouton', 'زر ضغط', 'cmd', 'Ferme le circuit tant qu’on appuie.', 'يغلق الدارة ما دمنا نضغط.'],
   switch: ['Interrupteur', 'قاطع', 'cmd', 'Reste ouvert ou fermé.', 'يبقى مفتوحاً أو مغلقاً.'],
@@ -70,6 +71,7 @@ const FAM = { src: ['Alimentation', 'التغذية', '#D8433A'], pas: ['Passifs
 /* bornes : seulement celles dont le nom imprimé ne suffit pas */
 const T = {
   'led.a': ['patte longue (+)', 'الساق الطويلة (+)'], 'led.k': ['patte courte (−)', 'الساق القصيرة (−)'], 'rgb.r': ['rouge', 'أحمر'], 'rgb.g': ['vert', 'أخضر'], 'rgb.b': ['bleu', 'أزرق'], 'rgb.k': ['commune (−)', 'المشترك (−)'],
+  'diode.a': ['anode (+)', 'المصعد (+)'], 'diode.k': ['cathode (−), côté de l’anneau', 'المهبط (−)، جهة الحلقة'],
   'npn.c': ['collecteur', 'المجمّع'], 'npn.b': ['base', 'القاعدة'], 'npn.e': ['émetteur', 'الباعث'], 'cap.a': ['+', '+'], 'cap.b': ['−', '−'], 'pot.a': ['+', '+'], 'pot.w': ['curseur', 'الطرف الأوسط'], 'pot.b': ['−', '−'],
   'spdt.hi': ['1 (+)', '1 (+)'], 'spdt.lo': ['0 (−)', '0 (−)'], 'spdt.out': ['sortie', 'الخرج'], 'bread.p': ['rail +', 'خط +'], 'bread.n': ['rail −', 'خط −'], 'bread.c8': ['colonne 8', 'العمود 8'], 'bread.c12': ['colonne 12', 'العمود 12'], 'bread.c13': ['colonne 13', 'العمود 13'],
   'servo.vcc': ['rouge (5 V)', 'أحمر (5 V)'], 'servo.gnd': ['marron (GND)', 'بنّي (GND)'], 'servo.sig': ['orange (signal)', 'برتقالي (إشارة)'], 'opamp.in+': ['entrée +', 'الدخل +'], 'opamp.in-': ['entrée −', 'الدخل −'], 'opamp.out': ['sortie', 'الخرج'],
