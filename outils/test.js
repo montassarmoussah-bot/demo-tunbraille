@@ -7,6 +7,7 @@ HUB.x = fr => fr;
 let ok = 0, ko = 0; const t = (id, n, c, v) => { if (c) ok++; else { ko++; console.log('ÉCHEC', id, n, v); } };
 const near = (a, b, p = 0.12) => Math.abs(a - b) <= Math.abs(b) * p;
 const lab = (id, v, code) => { const o = { out: '' }; const l = new Lab(HUB, F, id, v, code, (s, m) => { o.out += s; }); l.o = o; l.go = s => { for (let i = 0; i < s * 60; i++) l.tick(1 / 60); return l; }; l.P = l.S.parts; return l; };
+const series = (l, s, f) => { const r = []; for (let i = 0; i < s * 60; i++) { l.tick(1 / 60); r.push(f()); } return r; };
 const T = {
   'M1-A01': l => { l.go(0.2); t('M1-A01', '30 mA', near(l.P.m.val, 0.03), l.P.m.val); l.P.b.o.n = 3; l.go(0.1); t('M1-A01', '45 mA', near(l.P.m.val, 0.045), l.P.m.val); l.S.toggleWire(1, false); l.go(0.1); t('M1-A01', 'fil retiré', Math.abs(l.P.m.val) < 1e-6, l.P.m.val); },
   'M1-A02': l => { l.go(0.1); t('M1-A02', 'boucle', near(l.P.l.i.i, 0.0045), l.P.l.i.i); const e = lab('M1-A02', 2).go(0.1); t('M1-A02', 'erreur : LED éteinte', e.P.l.on < 0.02 && near(e.P.r.i.i, 0.0136), [e.P.l.on, e.P.r.i.i]); },
@@ -43,6 +44,22 @@ const T = {
   'M2-A13': l => { l.go(0.3); l.P.s.down = 1; l.go(0.1); l.P.s.down = 0; l.go(22); const r = (l.P.d.pos / 256); t('M2-A13', 'secteur exact', l.P.d.pos > 6000 && Math.abs(r - Math.round(r)) < 0.01 && /Gagn/.test(l.o.out), [l.P.d.pos, l.o.out]); },
   'M2-A14': l => { l.S.env.water = 10; l.go(1.2); const a = l.o.out.trim().split('\n').pop(); t('M2-A14', '10 % + écran', near(+a, 10, 0.2) && l.P.o.src && l.P.o.src.buf.some(x => x), a); },
   'M2-A15': l => { l.S.env.force = 100; l.go(0.6); t('M2-A15', '100 g ≈ 620', near(+/(\d+)/.exec(l.o.out.trim().split('\n').pop())[1], 620, 0.08), l.o.out.slice(-30)); l.S.env.force = 500; let b = 0; for (let i = 0; i < 40; i++) { l.tick(1 / 60); b = b || l.P.z.f; } t('M2-A15', 'cloche', b === 1568, b); },
+  /* les 15 activités ajoutées au module Arduino */
+  'M2-A16': l => { l.go(0.6); const a = l.o.out; l.S.toggleWire(0, false); l.o.out = ''; l.go(1.2); t('M2-A16', 'fil → LOW, libre → HIGH', /Reliee a GND/.test(a) && /Libre : HIGH/.test(l.o.out.split('\n').slice(1).join('\n')) && l.P.uno.led === 0, [a, l.o.out]); },
+  'M2-A17': () => { const v = [0, 1, 2, 3, 4].map(k => lab('M2-A17', k).go(0.4).P.v.val); t('M2-A17', '5 ; 3,3 ; 5 ; 2,5 ; 0 V', near(v[0], 5, 0.02) && near(v[1], 3.3, 0.02) && near(v[2], 5, 0.02) && near(v[3], 2.49, 0.03) && Math.abs(v[4]) < 0.02, v); },
+  'M2-A18': l => { l.go(2.3); t('M2-A18', 'message une fois, puis les tours', (l.o.out.match(/bien recu/g) || []).length === 1 && /Tour 3/.test(l.o.out), l.o.out); },
+  'M2-A19': l => { l.go(0.1); t('M2-A19', 'LED sans programme', near(l.P.l.i.i, 0.0118, 0.15), l.P.l.i.i); l.S.toggleWire(0, false); l.go(0.1); t('M2-A19', 'fil retiré', l.P.l.on < 0.01, l.P.l.on); },
+  'M2-A20': l => { const f = () => [l.P.l1.on, l.P.l2.on, l.P.l3.on].map(v => v > 0.5 ? 1 : 0).join(''); l.go(1); const a = f(); l.go(2.5); const b = f(); l.go(2); t('M2-A20', 'vert, jaune, rouge', [a, b, f()].join() === '001,010,100', [a, b, f()]); },
+  'M2-A21': l => { const v = series(l, 3, () => l.P.l.on); t('M2-A21', 'monte et descend', Math.max(...v) > 0.95 && Math.min(...v) < 0.05 && v.some(x => x > 0.4 && x < 0.7), [Math.max(...v), Math.min(...v)]); },
+  'M2-A22': l => { const o = []; series(l, 1.4, () => { const s = l.P.b.seg.map(v => v > 0.4 ? 1 : 0), n = s.reduce((a, b) => a + b, 0); if (n === 1 && o[o.length - 1] !== s.indexOf(1)) o.push(s.indexOf(1)); else if (n > 1) o.push('trop'); }); t('M2-A22', 'une LED à la fois, dans l’ordre', o.slice(0, 8).join('') === '01234567' && !o.includes('trop'), o); },
+  'M2-A23': l => { const k = n => { l.P.t.keys[n] = 1; l.go(0.1); l.P.t.keys[n] = 0; l.go(0.2); return l.P.l.on; }; l.go(0.2); const a = l.P.l.on, b = k(12), c = k(13), e = k(14); t('M2-A23', 'forte, douce, éteinte', a < 0.05 && b > 0.8 && c > 0.05 && c < b * 0.6 && e < 0.05 && /12\n24\n94/.test(l.o.out), [a, b, c, e, l.o.out]); },
+  'M2-A24': l => { l.go(0.5); const a = l.P.l.on; for (let i = 0; i < 30; i++) { l.S.env.pas = -60 + i * 4; l.tick(1 / 60); } l.go(0.3); const b = l.P.l.on; l.go(3.5); t('M2-A24', 'mouvement, puis calme', a < 0.05 && b > 0.5 && l.P.l.on < 0.05 && (l.o.out.match(/passe/g) || []).length === 1, [a, b, l.P.l.on, l.o.out]); },
+  'M2-A25': l => { const v = [0, 1, 0.5].map(q => { l.P.j.o.x = q; l.go(1); return l.P.s.a; }); t('M2-A25', 'le bras suit', v[0] < 4 && v[1] > 176 && near(v[2], 90, 0.04), v); },
+  'M2-A26': l => { l.go(1); const a = l.P.l.on; l.go(2); t('M2-A26', 'lampe allumée, éteinte', a > 0.8 && l.P.l.on < 0.05, [a, l.P.l.on]); },
+  'M2-A27': l => { l.go(3.1); const s = l.P.e.src; t('M2-A27', 'deux lignes', s && s.L[0] === 'Bonjour STEM4ALL' && /^Temps : [23] s/.test(s.L[1]) && s.feu, s && s.L); l.S.toggleWire(3, false); l.go(0.2); t('M2-A27', 'sans SCL', !l.P.e.src, 0); },
+  'M2-A28': l => { l.go(2.5); t('M2-A28', '07:29:00, une ligne par seconde', /^07:29:0[01]\n07:29:0[12]\n/.test(l.o.out), l.o.out); l.S.env.mn = 790; l.o.out = ''; l.go(2); t('M2-A28', '13:10', /13:10:0/.test(l.o.out), l.o.out); },
+  'M2-A29': l => { l.go(0.8); const s = l.P.e.src, a = s && s.L.slice(), b = l.P.z.f; l.S.env.mn = 450; const f = series(l, 1.2, () => l.P.z.f || 0); t('M2-A29', 'avant : silence ; 7 h 30 : sonne', a && /07:29:0/.test(a[0]) && /Reveil a 07:30/.test(a[1]) && !b && f.includes(880) && /Debout/.test(l.P.e.src.L[1]), [a, b, l.P.e.src && l.P.e.src.L]); },
+  'M2-A30': l => { l.go(0.4); l.S.env.badge = 2; l.go(0.6); const a = l.P.s.a, u = l.o.out; l.S.env.badge = 0; l.go(0.3); l.S.env.badge = 1; l.go(0.8); const b = l.P.s.a; l.go(3.2); t('M2-A30', 'refusé, ouvert, refermé', a < 3 && /refuse/.test(u) && b > 80 && /4A 1B 7C 22 ouvert/.test(l.o.out) && l.P.s.a < 5, [a, b, l.P.s.a, l.o.out]); },
   'M3-A01': l => { l.go(0.2); t('M3-A01', 'bonjour', /Bonjour/.test(l.o.out) && l.P.e.led === 1, l.o.out); },
   'M3-A02': l => { l.go(0.3); const a = [l.P.l1.on > 0.3, l.P.l2.on > 0.3]; l.go(0.5); t('M3-A02', 'alterne ≈ 6 mA', a[0] !== a[1] && (l.P.l1.on > 0.3) === a[1] && near(Math.max(l.P.l1.i.i, l.P.l2.i.i), 0.0052, 0.2), a); },
   'M3-A03': l => { l.go(1); l.S.env.door = 60; l.go(9); const a = l.P.l.on; l.go(2); const b = l.P.l.on; l.S.env.door = 0; l.go(0.2); t('M3-A03', 'alarme après 10 s', a < 0.1 && b > 0.4 && l.P.l.on < 0.1, [a, b, l.P.l.on]); },
@@ -94,7 +111,6 @@ Object.assign(T, {
   'M5-A15': l => { l.go(10); t('M5-A15', 'roule', l.W.len > 0.5, l.W.len); }
 });
 /* SignoBot : la carte et ses modules, puis les trois niveaux sans la carte */
-const series = (l, s, f) => { const r = []; for (let i = 0; i < s * 60; i++) { l.tick(1 / 60); r.push(f()); } return r; };
 Object.assign(T, {
   'SB-01': l => { const v = series(l, 2.5, () => l.P.a.on); t('SB-01', 'clignote', Math.max(...v) > 0.6 && Math.min(...v) < 0.05, [Math.max(...v), Math.min(...v)]); l.S.toggleWire(0, false); l.go(0.2); t('SB-01', 'sans ALIM 5V la carte s’éteint', !l.P.sb.on, l.P.sb.on); },
   'SB-02': l => { let a = 0, p = 0; series(l, 2, () => { const s = l.P.b.rgb[0] > l.P.b.rgb[2] ? 1 : 2; if (s !== p) { a++; p = s; } }); t('SB-02', 'rouge et bleu alternent', a >= 8, a); },
@@ -117,7 +133,7 @@ Object.assign(T, {
 });
 const t0 = Date.now(), K = require(d('js/blocs.js'));
 /* module Arduino : chaque activité une seule fois, et jamais avant ce dont elle a besoin */
-{ const o = HUB.order.filter(i => i.startsWith('M2')), p = k => o.indexOf('M2-A' + k), need = [['09', '03'], ['09', '08'], ['05', '04'], ['10', '04'], ['06', '04'], ['11', '10'], ['11', '06'], ['13', '03'], ['14', '04'], ['15', '06'], ['15', '08'], ['15', '12']]; t('M2', 'ordre complet', o.length === 15 && new Set(o).size === 15 && HUB.order.indexOf(o[0]) === HUB.order.filter(i => i.startsWith('M1')).length, o); need.forEach(([a, b]) => t('M2', `A${a} après A${b}`, p(a) > p(b), o)); }
+{ const o = HUB.order.filter(i => i.startsWith('M2')), p = k => o.indexOf('M2-A' + k), need = [['02', '19'], ['20', '02'], ['21', '02'], ['05', '21'], ['22', '20'], ['09', '03'], ['09', '08'], ['04', '21'], ['23', '21'], ['12', '21'], ['25', '12'], ['25', '04'], ['10', '21'], ['06', '04'], ['11', '10'], ['11', '06'], ['13', '03'], ['24', '03'], ['15', '06'], ['15', '08'], ['15', '12'], ['29', '27'], ['29', '28'], ['29', '08'], ['30', '12'], ['14', '04']]; t('M2', 'ordre complet', o.length === 30 && new Set(o).size === 30 && HUB.order.indexOf(o[0]) === HUB.order.filter(i => i.startsWith('M1')).length, o); need.forEach(([a, b]) => t('M2', `A${a} après A${b}`, p(a) > p(b), o)); }
 const check = id => {
   try {
     const L = HUB.L[id]; t(id, 'fiche', !!F[id], 0); t(id, 'test écrit', !!T[id], 0);
@@ -153,7 +169,7 @@ try {
 } catch (e) { ko++; console.log('ERREUR atelier', e.message, (e.stack || '').split('\n')[1]); }
 /* départ « à compléter » : il se compile, et sa boucle ne contient pas la correction */
 for (const id of HUB.order) F[id].c.forEach((c, k) => { if (c.py) return; const s = K.skeleton(c.c, ['À toi']), q = K.toCode(K.toBlocks(s)).code, l = lab(id, undefined, F[id].c.map((x, i) => i === k ? s : x.c)); t(id, 'à compléter', !l.error && /void loop\(\) \{\s*\/\/ À toi\s*\}/.test(q), [l.error, s.slice(-120)]); });
-const ok3 = ok, nf = require('./test-pieces.js')(t, d, HUB);
-console.log(`${ok1} vérifications avec le code d’origine, ${ok2 - ok1} avec le code refait par les blocs (${np} programmes), ${ok3 - ok2} pour l’atelier libre et les départs, ${ok - ok3} pour les ${nf} fiches de composants`);
+const ok3 = ok, nf = require('./test-pieces.js')(t, d, HUB), ok4 = ok, nm = require('./test-montages.js')(t, d, HUB, F);
+console.log(`${ok1} vérifications avec le code d’origine, ${ok2 - ok1} avec le code refait par les blocs (${np} programmes), ${ok3 - ok2} pour l’atelier libre et les départs, ${ok4 - ok3} pour les ${nf} fiches de composants, ${ok - ok4} pour les ${nm} montages sur plaque d’essai`);
 console.log(`${HUB.order.length} leçons · ${ok} vérifications réussies · ${ko} échecs · ${Date.now() - t0} ms`);
 process.exit(ko ? 1 : 0);

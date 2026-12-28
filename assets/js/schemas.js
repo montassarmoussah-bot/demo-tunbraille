@@ -31,7 +31,7 @@ const tr = (d, c) => `<path class="${c}" d="${d}"/>`;
 /* ------------------------------------------------------------ couleur de chaque patte : p rouge (+), n sombre (−), a, g, b, u signaux */
 const TON = {
   led: { a: 'p', k: 'n' }, diode: { a: 'p', k: 'n' }, cap: { a: 'p', b: 'n' }, rgb: { r: 'p', k: 'n', g: 'g', b: 'b' }, rgbmod: { r: 'p', g: 'g', b: 'b', gnd: 'n' }, npn: { e: 'n', b: 'a', c: 'p' },
-  servo: { gnd: 'n', vcc: 'p', sig: 'a' }, relay: { com: 'a', no: 'g', nc: 'b', in: 'u' }, seg7: { a: 'a', b: 'g', c: 'b', d: 'u', e: 'a', f: 'g', g: 'b', dp: 'u', com: 'n' }, spdt: { hi: 'p', lo: 'n', out: 'a' },
+  servo: { gnd: 'n', vcc: 'p', sig: 'a' }, relay: { com: 'a', no: 'g', nc: 'b', in: 'u' }, ic595: { ds: 'b', sh: 'a', st: 'g', oe: 'n', mr: 'p', qa: 'u', q7s: 'u' }, bar8: { q0: 'g' }, lampe: { '+': 'a', '-': 'b' }, rfid: { sck: 'a', mosi: 'g', miso: 'u', sda: 'b', rst: 'a' }, joy: { x: 'a', y: 'b', sw: 'g' }, lcd: { sda: 'g', scl: 'a' }, rtc: { sda: 'g', scl: 'a' }, seg7: { a: 'a', b: 'g', c: 'b', d: 'u', e: 'a', f: 'g', g: 'b', dp: 'u', com: 'n' }, spdt: { hi: 'p', lo: 'n', out: 'a' },
   uno: { usb: 'u', alim: 'p' }, bread: { p: 'p', n: 'b', col: 'a', gap: 'g' }, tank: { pompe: 'p', entree: 'b', sortie: 'g' }, shifter: { hv: 'p', lv: 'a', gnd: 'n', hv1: 'b', lv1: 'g' }, l298: { '12v': 'p', gnd: 'n', '5v': 'a', ena: 'u', in1: 'g', in3: 'b', out1: 'g', out3: 'b' }
 };
 function ton(t, k) {
@@ -103,6 +103,7 @@ const SY = {
   opamp: { h: 150, d: tr('M108 22V126L200 74Z', 'f') + fil([66, 50], [108, 50]) + fil([66, 98], [108, 98]) + fil([200, 74], [240, 74]) + fil([154, 48], [154, 14]) + fil([154, 100], [154, 136]) + fil([116, 50], [126, 50]) + fil([116, 98], [126, 98]) + fil([121, 93], [121, 103]), n: { 'in-': [62, 55, 'end'], 'in+': [62, 103, 'end'], out: [206, 64, 'start'], vcc: [162, 22, 'start'], gnd: [162, 140, 'start'] }, w: 330, dx: 18 },
   gate: deuxNormes(fil([24, 40], [58, 40]) + fil([24, 64], [58, 64]) + boite(58, 26, 52, 52) + fil([110, 52], [146, 52]) + txt(84, 58, '&', { a: 'middle', s: 20 }), fil([194, 40], [230, 40]) + fil([194, 64], [230, 64]) + porteD(230, 30) + fil([274, 52], [316, 52])),
   latch: { w: 340, h: 172, d: porteD(140, 18, 1) + porteD(140, 104, 1) + fil([70, 28], [140, 28]) + fil([70, 138], [140, 138]) + fil([194, 40], [250, 40]) + fil([194, 126], [250, 126]) + fil([232, 40], [232, 66], [112, 96], [112, 114], [140, 114]) + fil([214, 126], [214, 96], [112, 70], [112, 52], [140, 52]) + noeud(232, 40) + noeud(214, 126), n: { '1A': [66, 33, 'end'], '2B': [66, 143, 'end'], '1Y': [256, 45, 'start'], '2Y': [268, 148] }, x: [[128, 23, '1', 13], [128, 47, '2', 13], [206, 33, '3', 13], [128, 109, '4', 13], [128, 156, '5', 13], [204, 119, '6', 13]] },
+  lampe: { h: 92, d: fil([60, 46], [122, 46]) + rond(150, 46, 28) + fil([130.2, 26.2], [169.8, 65.8]) + fil([169.8, 26.2], [130.2, 65.8]) + fil([178, 46], [240, 46]), n: { '+': [88, 36], '-': [212, 36] } },
   relay: { w: 340, h: 138, d: fil([74, 14], [74, 42]) + boite(50, 42, 48, 48) + fil([74, 90], [74, 122]) + `<path class="q" stroke-dasharray="5 5" d="M98 66H196"/>` + fil([110, 118], [178, 118], [178, 100]) + rond(178, 96, 4) + fil([180, 92], [204, 44]) + rond(206, 34, 4) + fil([210, 34], [248, 34]) + rond(160, 34, 4) + fil([156, 34], [124, 34], [124, 14]), n: { com: [186, 124, 'start'], no: [254, 39, 'start'] }, x: [[74, 71, ['bobine', 'ملفّ'], 12.5], [142, 20, 'NC']] },
   psu12: { h: 106, d: boite(112, 18, 76, 68) + fil([112, 86], [188, 18]) + tr('M122 38q7 -10 14 0t14 0', 'o') + fil([152, 68], [178, 68]) + fil([152, 75], [178, 75]) + fil([60, 40], [112, 40]) + fil([60, 64], [112, 64]) + fil([188, 40], [240, 40]) + fil([188, 64], [240, 64]), n: { '+': [246, 45, 'start'], '-': [246, 69, 'start'] }, x: [[54, 57, '230 V', 0, 'end']], w: 340, dx: 10 },
   magnet: { h: 92, d: fil([60, 56], [102, 56]) + tr('M102 56a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0a12 12 0 0 1 24 0', 'o') + fil([198, 56], [240, 56]) + fil([104, 30], [196, 30]) + fil([104, 24], [196, 24]), x: [[150, 82, ['bobine avec noyau de fer', 'ملفّ بنواة حديد']]] },
@@ -170,6 +171,14 @@ const BR = {
   l9110: [Object.assign({ r: [['vcc', ['+ du moteur', '+ المحرّك']], ['gnd', 'g2'], ['ia', '~'], ['ib', '~2'], ['ma', ['moteur, fil 1', 'المحرّك، السلك 1']], ['mb', ['moteur, fil 2', 'المحرّك، السلك 2']]] }, UNO)],
   l9110d: [Object.assign({ r: [['vcc', ['+ des piles', '+ البطاريات']], ['gnd', 'g2'], ['aia', ['broches 5 et 6', 'المنفذان 5 و6']], ['bia', ['broches 9 et 10', 'المنفذان 9 و10']], ['ma1', ['moteur gauche', 'المحرّك الأيسر']], ['mb1', ['moteur droit', 'المحرّك الأيمن']]] }, UNO)],
   l298: [Object.assign({ r: [['12v', '+12'], ['gnd', 'g2'], ['in1', ['2 broches', 'منفذان']], ['in3', ['2 broches', 'منفذان']], ['ena', ['2 broches PWM', 'منفذا PWM']], ['out1', ['moteur A', 'المحرّك A']], ['out3', ['moteur B', 'المحرّك B']]] }, UNO)],
+  lcd: [Object.assign({ r: [['gnd', 'GND'], ['vcc', '5V'], ['sda', 'A4'], ['scl', 'A5']] }, UNO)],
+  rtc: [Object.assign({ r: [['gnd', 'GND'], ['vcc', '5V'], ['sda', 'A4'], ['scl', 'A5']] }, UNO)],
+  joy: [Object.assign({ r: [['gnd', 'GND'], ['vcc', '5V'], ['x', 'A0'], ['y', 'A1'], ['sw', '2']] }, UNO)],
+  pir: mod([['out', '2']]), ir: mod([['out', '7']]),
+  rfid: [Object.assign({ r: [['vcc', ['3.3V', '3.3V']], ['gnd', 'GND'], ['sda', '10'], ['mosi', '11'], ['miso', '12'], ['sck', '13'], ['rst', '9']] }, UNO)],
+  ic595: [Object.assign({ r: [['vcc', '5V'], ['mr', '5V'], ['gnd', 'GND'], ['oe', 'GND'], ['ds', '11'], ['sh', '13'], ['st', '10'], ['qa', 'GND', ['r:470 Ω', 'led']]] }, UNO)],
+  bar8: [{ i: 'ic595', l: ['puce 74HC595', 'الشريحة 74HC595'], r: [['q0', ['Q0 à Q7', 'Q0 إلى Q7']], ['gnd', 'GND']] }],
+  lampe: [Object.assign({ r: [['+', ['NO du relais', 'NO المرحّل']], ['-', '-'], [['COM du relais', 'COM المرحّل'], '+']] }, PILE)],
   relay: [Object.assign({ n: ['Côté carte', 'جهة البطاقة'], r: [['vcc', '5V'], ['gnd', 'GND'], ['in', 'x']] }, UNO), Object.assign({ n: ['Côté lampe de 12 V', 'جهة مصباح 12 V'], r: [['com', '+12'], ['no', ['fil + de la lampe', 'سلك + للمصباح']]] }, V12)],
   shifter: [{ i: 'esp32', l: ['Uno et ESP32', 'Uno وESP32'], r: [['hv', ['5V de l’Uno', '5V من Uno']], ['lv', ['3V3 de l’ESP32', '3V3 من ESP32']], ['gnd', 'g2'], [['HV1', 'HV1'], ['signal de 5 V', 'إشارة 5 V']], [['LV1', 'LV1'], ['broche ESP32', 'منفذ ESP32']]] }],
   signoboard: [Object.assign({ r: [[['ALIM +', 'ALIM +'], '5V'], [['ALIM −', 'ALIM −'], 'GND'], [['A (LED)', 'A (LED)'], '13']] }, UNO)],
@@ -206,6 +215,59 @@ function plan(t, g, ar) {
 }
 const branche = (t, ar) => (BR[t] || []).map(g => plan(t, g, ar)).join('');
 
-const api = { RUN, AR, mots, photo, vignette, symbole, branche, ton, BR, SY, svg, txt, tr, fil, boite, rond, noeud, fleche, tri, esc, iso, larg };
+/* ------------------------------------------------------------ schéma électrique d'une activité, une liste de morceaux :
+   { de: '13', el: ['r:220 Ω', 'led'], a: 'GND' }  le courant sort, traverse les éléments et revient
+   { br: [['11', ['led:rouge|أحمر', 'r:220 Ω']], …], a: 'GND' }  plusieurs branches, un seul retour
+   { div: ['5V', 'ldr', 'A0', 'r:10 kΩ', 'GND'] }  deux éléments l'un sur l'autre, la mesure se prend au milieu ; 'pot' prend toute la hauteur
+   { tr: ['6', '1 kΩ', 'moteur|محرّك'] }  un transistor commande un moteur, une diode le protège
+   { pile: '9 V', el: ['ct:NO', 'lampe'] }  un circuit à part, avec sa pile
+   { mod: ['servo', 'سيرفو'], s: 'M', f: [['9', ['signal', 'إشارة'], 'a'], …] }  un module et ses fils
+   « fr|ar » dans un nom donne ses deux langues. */
+const W2 = (v, ar) => String(v || '').includes('|') ? v.split('|')[ar ? 1 : 0] : v || '', vide = (x, y, w) => `<rect class="bg" x="${x - w}" y="${y - 4}" width="${w * 2}" height="8"/>`;
+const ES = {
+  fil: (x, y, v, ar) => txt(x, y - 12, v || (ar ? 'سلك' : 'un fil'), { a: 'middle', s: 15 }),
+  r: (x, y, v) => boite(x - 27, y - 11, 54, 22) + txt(x, y - 19, v, { a: 'middle', s: 15 }),
+  led: (x, y, v) => `<g transform="translate(${x - 150} ${y - 66})">${tri(150, 66) + fleche(160, 42, 175, 25) + fleche(172, 46, 187, 29)}</g>` + txt(x, y + 36, v || 'LED', { a: 'middle', s: 15 }),
+  b: (x, y, v, ar) => vide(x, y, 26) + rond(x - 24, y, 4) + rond(x + 24, y, 4) + fil([x - 30, y - 15], [x + 30, y - 15]) + fil([x, y - 15], [x, y - 30]) + txt(x, y + 24, v || (ar ? 'زر' : 'bouton'), { a: 'middle', s: 15 }),
+  bz: (x, y, v, ar) => vide(x, y, 10) + fil([x - 10, y], [x - 10, y - 13]) + fil([x + 10, y], [x + 10, y - 13]) + tr(`M${x - 22} ${y - 13}A22 22 0 0 1 ${x + 22} ${y - 13}Z`, 'f') + txt(x, y + 24, v || (ar ? 'طنّان' : 'buzzer'), { a: 'middle', s: 15 }),
+  ct: (x, y, v) => vide(x, y, 26) + rond(x - 24, y, 4) + rond(x + 24, y, 4) + fil([x - 21, y - 3], [x + 19, y - 24]) + txt(x, y + 24, v, { a: 'middle', s: 15 }),
+  lampe: (x, y, v, ar) => rond(x, y, 19) + fil([x - 13.4, y - 13.4], [x + 13.4, y + 13.4]) + fil([x - 13.4, y + 13.4], [x + 13.4, y - 13.4]) + txt(x, y + 40, v || (ar ? 'مصباح' : 'ampoule'), { a: 'middle', s: 15 })
+};
+/* les mêmes, debout, le nom à droite */
+const EV = {
+  r: (x, y, v) => [boite(x - 11, y - 25, 22, 50), v], ldr: (x, y, v, ar) => [boite(x - 11, y - 25, 22, 50) + fleche(x - 48, y - 26, x - 20, y - 8) + fleche(x - 48, y - 6, x - 20, y + 12), v || (ar ? 'مقاومة ضوئية' : 'photorésistance')],
+  fsr: (x, y, v, ar) => [boite(x - 11, y - 25, 22, 50) + fil([x - 30, y + 26], [x - 20, y + 26], [x + 22, y - 24]), v || (ar ? 'حسّاس القوّة' : 'capteur de force')], b: (x, y, v, ar) => [`<rect class="bg" x="${x - 4}" y="${y - 22}" width="8" height="44"/>` + rond(x, y - 22, 4) + rond(x, y + 22, 4) + fil([x - 14, y - 28], [x - 14, y + 28]) + fil([x - 14, y], [x - 28, y]), v || (ar ? 'زر' : 'bouton')]
+};
+const elem = e => { const i = e.indexOf(':'); return i < 0 ? [e, ''] : [e.slice(0, i), e.slice(i + 1)]; };
+function circuit(S, ar) {
+  const W = 380, bx = 96; let y = 34, g = '', dit = []; const P = [], NOM = { fil: ['un fil', 'سلك'], led: ['LED', 'مصباح LED'], r: ['résistance', 'مقاومة'], b: ['bouton', 'زر'], bz: ['buzzer', 'طنّان'], ct: ['contact', 'تماسّ'], lampe: ['ampoule', 'مصباح'], ldr: ['photorésistance', 'مقاومة ضوئية'], fsr: ['capteur de force', 'حسّاس القوّة'], pot: ['potentiomètre', 'مقاومة متغيّرة'] }, parle = e => { const [k, v] = elem(e); return `${L(NOM[k], ar)} ${W2(v, ar)}`.trim(); };
+  S.forEach((c, n0) => {
+    if (c.mod) {
+      const n = c.f.length, y0 = y, h = n * 40 + 8, x1 = 250; c.f.forEach(([b, t, k], i) => { const Y = y0 + 22 + i * 40; P.push([b, Y]); g += tr(`M${bx} ${Y}H${x1}`, 'w ' + (k || 'a')) + txt(x1 + 12, Y + 5.5, L(t, ar), { s: 15, a: 'start' }); dit.push(b + (ar ? ' إلى ' : ' vers ') + L(t, ar)); });
+      g = `<rect class="f" x="${x1}" y="${y0}" width="116" height="${h}" rx="8"/>` + g + (c.s ? rond(x1 + 88, y0 + h / 2, 17) + txt(x1 + 88, y0 + h / 2 + 6, c.s, { a: 'middle', s: 17 }) : '') + txt(x1 + 58, y0 + h + 20, L(c.mod, ar), { a: 'middle', s: 15 }); y += h + 40 + (S[n0 + 1] && !S[n0 + 1].mod ? 14 : 0);
+    } else if (c.div) {
+      const [h, a, m, b, z] = c.div, X = 226, Y0 = y + 12, Y1 = Y0 + 76, Y2 = Y1 + 76; P.push([h, Y0], [m, Y1], [z, Y2]);
+      if (elem(a)[0] === 'pot') { g += tr(`M${bx} ${Y0}H${X}V${Y2}H${bx}`, 'o') + boite(X - 13, Y1 - 38, 26, 76) + fleche(bx, Y1, X - 15, Y1) + txt(X + 24, Y1 + 5.5, W2(elem(a)[1], ar) || L(NOM.pot, ar), { s: 15, a: 'start' }); dit.push(`${h}, ${parle(a)}, ${z}${ar ? '؛ القياس على ' : ' ; mesure sur '}${m}`); }
+      else { g += tr(`M${bx} ${Y0}H${X}V${Y2}H${bx}M${bx} ${Y1}H${X}`, 'o') + noeud(X, Y1); [[a, Y0 + 38], [b, Y1 + 38]].forEach(([e, Y]) => { const [k, v] = elem(e), [d, t] = EV[k](X, Y, W2(v, ar), ar); g += d + txt(X + 24, Y + 5.5, t, { s: 15, a: 'start' }); }); dit.push(ar ? `${h} عبر ${parle(a)} إلى ${m}، ثم ${parle(b)} إلى ${z}` : `${h}, à travers ${parle(a)}, vers ${m}, puis ${parle(b)} vers ${z}`); }
+      y = Y2 + 34;
+    } else if (c.tr) {
+      const [p, r, m] = c.tr, X = 262, Y0 = y + 6, Y1 = Y0 + 132, Y2 = Y1 + 58, D = X + 50; P.push(['5V', Y0], [p, Y1], ['GND', Y2]);
+      g += tr(`M${bx} ${Y0}H${X}V${Y1 - 22}L${X - 24} ${Y1 - 8}M${X - 24} ${Y1 + 8}L${X} ${Y1 + 22}V${Y2}H${bx}M${bx} ${Y1}H${X - 24}M${X} ${Y0 + 14}H${D}V${Y0 + 90}H${X}`, 'o') + `<path class="o gros" d="M${X - 24} ${Y1 - 19}V${Y1 + 19}"/>` + fleche(X - 14, Y1 + 14, X - 2, Y1 + 21) + noeud(X, Y0 + 14) + noeud(X, Y0 + 90) + rond(X, Y0 + 52, 20) + txt(X, Y0 + 59, 'M', { a: 'middle', s: 19 }) + tr(`M${D - 14} ${Y0 + 64}H${D + 14}L${D} ${Y0 + 42}Z`, 'f') + fil([D - 14, Y0 + 40], [D + 14, Y0 + 40]) + ES.r(158, Y1, r) + txt(X - 28, Y0 + 57, W2(m, ar), { s: 15, a: 'end' }) + txt(D + 18, Y0 + 57, ar ? 'ديود' : 'diode', { s: 14, a: 'start' }) + txt(X + 14, Y1 + 5.5, 'TIP120', { s: 15, a: 'start' });
+      dit.push(ar ? `المنفذ ${p} عبر ${r} إلى قاعدة الترانزستور؛ 5V إلى ${W2(m, ar)} ثم المجمّع؛ الباعث إلى GND؛ ديود بين طرفي المحرّك` : `broche ${p}, à travers ${r}, vers la base du transistor ; 5V vers ${W2(m, ar)} puis le collecteur ; l’émetteur vers GND ; une diode aux bornes du moteur`); y = Y2 + 36;
+    } else if (c.pile) {
+      const X0 = 128, X1 = 352, Y = y + 30, B = Y + 84, n = c.el.length, d = (X1 - X0) / (n + 1); g += tr(`M${X0} ${(Y + B) / 2 - 7}V${Y}H${X1}V${B}H${X0}V${(Y + B) / 2 + 7}`, 'o') + fil([X0 - 20, (Y + B) / 2 - 7], [X0 + 20, (Y + B) / 2 - 7]) + `<path class="o gros" d="M${X0 - 10} ${(Y + B) / 2 + 7}H${X0 + 10}"/>` + txt(X0 + 28, (Y + B) / 2 + 6, c.pile, { s: 15, a: 'start' }) + txt(X0 - 26, (Y + B) / 2 - 8, '+', { s: 16, a: 'end' });
+      c.el.forEach((e, i) => { const [k, v] = elem(e); g += ES[k](X0 + d * (i + 1), Y, W2(v, ar), ar); }); dit.push((ar ? 'دارة ثانية ببطاريتها ' : 'second circuit avec sa pile de ') + c.pile + (ar ? ': ' : ' : ') + c.el.map(parle).join(', ')); y = B + 34;
+    } else {
+      const R = c.br || [[c.de, c.el]], x1 = 352, pas = R.some(q => q[1].some(e => /^led/.test(e))) ? 90 : 70, Ys = R.map((_, i) => y + 20 + i * pas), B = Ys[R.length - 1] + (R.length > 1 ? 62 : 74); P.push(...R.map(([d], i) => [d, Ys[i]]), [c.a, B]);
+      g += tr(Ys.map(Y => `M${bx} ${Y}H${x1}`).join('') + `M${x1} ${Ys[0]}V${B}H${bx}`, 'o') + Ys.slice(1).map(Y => noeud(x1, Y)).join('') + fleche(x1 - 104, B, x1 - 132, B);
+      R.forEach(([de, el], j) => { const d = (x1 - bx) / (el.length + 1); el.forEach((e, i) => { const [k, v] = elem(e); g += ES[k](bx + d * (i + 1), Ys[j], W2(v, ar), ar); }); dit.push((ar ? 'من ' : 'de ') + de + (ar ? ' عبر ' : ', à travers ') + el.map(parle).join(', ') + (ar ? '، ثم إلى ' : ', puis ') + c.a); });
+      const der = !S.slice(n0 + 1).some(q => q.el || q.br); if (der) g += txt((bx + x1) / 2, B + 24, ar ? 'يعود التيار إلى GND' : 'le courant revient à GND', { a: 'middle', s: 14, c: 'mu' }); y = B + (der ? 44 : 26);
+    }
+  });
+  const ys = P.map(p => p[1]), h0 = Math.min(...ys) - 26, h1 = Math.max(...ys) + 26, u = `<rect class="f" x="10" y="${h0}" width="${bx - 10}" height="${h1 - h0}" rx="8"/>` + P.map(([b, Y]) => txt(bx - 9, Y + 5.5, b, { a: 'end', s: 16 })).join('') + txt(10 + (bx - 10) / 2, h1 + 20, 'Arduino Uno', { a: 'middle', s: 14, c: 'mu' });
+  return svg(W, Math.max(y, h1 + 32), u + g, (ar ? 'المخطّط الكهربائي: ' : 'Schéma électrique : ') + dit.join(ar ? '؛ ' : ' ; '), 'ci');
+}
+
+const api = { RUN, AR, mots, photo, vignette, symbole, branche, circuit, ton, BR, SY, svg, txt, tr, fil, boite, rond, noeud, fleche, tri, esc, iso, larg };
 if (typeof module !== 'undefined' && module.exports) module.exports = api; else root.HubSchemas = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -50,13 +50,13 @@ function Acces(A) {
   const S = Object.assign({}, BASE, A.store.get('stem4all-affichage', {}));
   if (S.contrast && S.color === 'auto') S.color = 'contrast'; delete S.contrast;
   if (!SIZES.includes(S.fs)) S.fs = 16; if (!COLORS.includes(S.color)) S.color = 'auto'; if (!RATES.includes(S.rate)) S.rate = 1; if (!PROF[S.profile]) S.profile = '';
-  let panel, fab, guide, mt, mb, lastY = innerHeight / 2, timer = 0, armed = null, armedAt = 0, lastPtr = 0;
+  let panel, fab, guide, mt, mb, lastY = innerHeight / 2, timer = 0, armed = null, armedAt = 0, lastPtr = 0, prete = false;
 
   const tile = (k, ic, cls) => `<button type="button" class="acc-t${cls ? ' ' + cls : ''}" data-tg="${k}" aria-pressed="${!!S[k]}">${svg(ic)}<span>${esc(t(k))}</span></button>`;
   const sec = (k, h) => `<section aria-labelledby="ac-${k}"><h3 id="ac-${k}">${esc(t(k))}</h3>${h}</section>`;
   function html() {
     const i = SIZES.indexOf(S.fs);
-    return `<div class="acc-h"><h2 id="acc-t" tabindex="-1">${esc(t('title'))}<small>${esc(t('sub'))}</small></h2><button type="button" class="acc-x" data-ac="lang" lang="${A.x('ar', 'fr')}" aria-label="${esc(t('lang'))}">${A.x('ع', 'FR')}</button><button type="button" class="acc-x" data-ac="close" aria-label="${esc(t('close'))}">${svg('close')}</button></div>
+    return `<div class="acc-h"><h2 id="acc-t" tabindex="-1">${esc(t('title'))}<small>${esc(A.sous() || t('sub'))}</small></h2><button type="button" class="acc-x" data-ac="lang" lang="${A.x('ar', 'fr')}" aria-label="${esc(t('lang'))}">${A.x('ع', 'FR')}</button><button type="button" class="acc-x" data-ac="close" aria-label="${esc(t('close'))}">${svg('close')}</button></div>
     <div class="acc-b">${sec('profiles', `<div class="acc-g two">${Object.keys(PROF).map(k => `<button type="button" class="acc-t pf" data-pf="${k}" aria-pressed="${S.profile === k}">${svg(PIC[k])}<span>${esc(t('p_' + k))}</span></button>`).join('')}</div>`)}
     ${sec('listen', `<button type="button" class="btn pri lg acc-read" data-ac="read">${svg(speaking() ? 'stop' : 'play')}<span>${esc(t(speaking() ? 'stop' : 'read'))}</span></button><div class="acc-g one">${tile('tts', 'tap', 'pf')}</div><div class="acc-l"><span id="ac-rate">${esc(t('speed'))}</span><div class="seg" role="group" aria-labelledby="ac-rate">${RATES.map(r => `<button type="button" data-rate="${r}" aria-pressed="${S.rate === r}">${esc(t('r' + String(r).replace('.', '')))}</button>`).join('')}</div></div>`)}
     ${sec('text', `<div class="acc-st" role="group" aria-label="${esc(t('size'))}"><button type="button" data-ac="smaller" aria-label="${esc(t('smaller'))}" ${i <= 0 ? 'disabled' : ''}>A−</button><output aria-live="polite">${[100, 115, 125, 145, 160][i]} %</output><button type="button" data-ac="larger" aria-label="${esc(t('larger'))}" ${i >= SIZES.length - 1 ? 'disabled' : ''}>A+</button></div><div class="acc-g">${tile('spacing', 'spacing')}${tile('dys', 'font')}${tile('links', 'link')}</div>`)}
@@ -75,8 +75,10 @@ function Acces(A) {
     if (!guide) { document.body.insertAdjacentHTML('beforeend', '<div class="acc-guide" aria-hidden="true" hidden></div><div class="acc-mt" aria-hidden="true" hidden></div><div class="acc-mb" aria-hidden="true" hidden></div>'); guide = $('.acc-guide'); mt = $('.acc-mt'); mb = $('.acc-mb'); }
     guide.hidden = !S.guide; mt.hidden = mb.hidden = !S.mask; move(lastY);
     if (fab) fab.classList.toggle('on', busy());
-    A.store.set('stem4all-affichage', S); A.restyle();
+    if (!prete) A.store.set('stem4all-affichage', S); A.restyle();
   }
+  /* la carte d'un élève est reconnue : la page prend son affichage, sans changer celui de l'appareil ; affiche() le rend */
+  function affiche(v) { const d = v || (prete ? A.store.get('stem4all-affichage', {}) : null); if (!d) return; prete = !!v; Object.keys(S).forEach(k => delete S[k]); Object.assign(S, BASE, d); apply(); render(); }
   function move(y) { lastY = y; if (S.guide) guide.style.transform = `translateY(${y}px)`; if (S.mask) { mt.style.height = Math.max(0, y - 60) + 'px'; mb.style.height = Math.max(0, innerHeight - y - 60) + 'px'; } }
   function render(focusSel) {
     if (!panel || panel.hidden) return; panel.innerHTML = html(); panel.setAttribute('aria-label', t('title'));
@@ -122,7 +124,7 @@ function Acces(A) {
   document.addEventListener('keydown', e => { if (e.altKey && !e.ctrlKey && !e.metaKey && e.code === 'KeyA') { e.preventDefault(); toggle(); } });
   document.addEventListener('pointermove', e => { if (S.guide || S.mask) move(e.clientY); }, { passive: true });
   document.addEventListener('touchmove', e => { if ((S.guide || S.mask) && e.touches[0]) move(e.touches[0].clientY); }, { passive: true });
-  return { S, apply, shell, open, close, toggle };
+  return { S, apply, affiche, shell, open, close, toggle };
 }
 root.HubAcces = Acces;
 })(window);

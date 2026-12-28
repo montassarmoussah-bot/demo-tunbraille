@@ -229,5 +229,6 @@ const GO = {
   ntc: ['Chauffer', 'سخّن'], tmp36: ['Chauffer', 'سخّن'], fsr: ['Appuyer', 'اضغط'], reed: ['Approcher l’aimant', 'قرّب المغناطيس'], spdt: ['Basculer', 'بدّل'], touch: ['Poser le doigt', 'ضع الإصبع'], pads: ['Toucher', 'المس'], keypad: ['Taper', 'اضغط الأرقام'], seg7: ['Compter', 'عُدّ'], ledmod: ['Allumer', 'أشعل'], rgbmod: ['Changer les couleurs', 'غيّر الألوان'], ring: ['Allumer', 'أشعل'], oled: ['Afficher', 'اعرض'], uln: ['Faire tourner', 'شغّل'], tank: ['Remplir', 'املأ'], magnet: ['Attirer la bille', 'اجذب الكرة'], axis: ['Déplacer', 'حرّك'], psu12: ['Brancher', 'وصّل'],
   sonar: ['Mesurer', 'قِس'], ldrmod: ['Éclairer', 'أنر'], potmod: ['Tourner', 'دوّر'], btnmod: ['Appuyer', 'اضغط'], dht: ['Mesurer', 'قِس'], soil: ['Mouiller', 'بلّل'], laser: ['Couper le faisceau', 'اقطع الشعاع'], bt: ['Se connecter', 'اتّصل'], keys: ['Jouer', 'اعزف'], l9110: ['Changer de sens', 'غيّر الاتجاه'], relay: ['Coller le relais', 'شغّل المرحّل']
 };
-HP.R = R; HP.GO = GO;
+Object.assign(GO, { lcd: ['Afficher', 'اعرض'], rtc: ['Avancer l’heure', 'قدّم الوقت'], joy: ['Pencher le manche', 'أمل العصا'], pir: ['Faire passer quelqu’un', 'مرّر شخصاً'], ir: ['Envoyer une touche', 'أرسل زراً'], rfid: ['Approcher un badge', 'قرّب شارة'], bar8: ['Allumer', 'أشعل'], lampe: ['Allumer', 'أشعل'] });
+HP.R = R; HP.GO = GO; HP.tag = tag; HP.dip = dip;
 })(window);

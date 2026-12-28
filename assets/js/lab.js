@@ -2,7 +2,7 @@
 (function (root) {
 'use strict';
 const node = typeof module !== 'undefined';
-const HS = node ? require('./sim.js') : root.HubSim, HA = node ? require('./arduino.js') : root.HubArduino, HR = node ? require('./rover.js') : root.HubRover;
+const HS = node ? require('./sim.js') : root.HubSim, HA = node ? require('./arduino.js') : root.HubArduino, HR = node ? require('./rover.js') : root.HubRover, HQ = node ? require('./plaque.js') : root.HubPlaque;
 const COLORS = { r: '#E23B3B', k: '#2B3442', y: '#F4C430', g: '#1FA35C', b: '#2F7DF0', o: '#F2842B', p: '#8B5CF6', w: '#D5DEEA', n: '#8A5A3B' };
 const parseWires = w => w ? w.split('|').map(x => x.trim()).filter(Boolean).map(x => x.split(/\s+/)) : [];
 
@@ -38,10 +38,12 @@ class PySketch {
 }
 
 class Lab {
-  constructor(hub, fiches, id, variant, codes, onLog) {
+  constructor(hub, fiches, id, variant, codes, onLog, etat) {
     const L = this.L = hub.L[id]; this.id = id; this.v = variant === undefined ? (L.va ? L.va.d : 0) : variant;
-    const V = L.va ? L.va.v[this.v] : L; this.partsDef = V.p || {}; this.wiresDef = parseWires(V.w);
-    this.S = new HS.Sim(this.partsDef, this.wiresDef, L.e); if (L.init) L.init(this.S);
+    const V = L.va ? L.va.v[this.v] : L, B = this.M = V === L ? L : Object.assign({}, L, V); this.partsDef = V.p || {}; this.wiresDef = parseWires(V.w);
+    /* montage sur plaque d'essai : ce que l'élève a posé, ou le montage complet */
+    if (L.bb) { const q = HQ.monte(B, this.E = etat || HQ.complet(B)); this.partsDef = q.p; this.wiresDef = q.w; this.trous = q.trous; this.bouts = q.bouts; }
+    this.S = new HS.Sim(this.partsDef, this.wiresDef, L.e, !!L.bb); if (L.init) L.init(this.S);
     /* rover : pièces montées, fils branchés, arène */
     if (L.rv) { this.k = 0; this.on = new Set(L.have || (L.rv === 'build' ? ['base'] : Object.keys(hub.ROV))); }
     if (L.rv === 'wire') this.S.wires.forEach(w => this.S.toggleWire(w.k, false));

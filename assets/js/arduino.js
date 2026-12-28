@@ -22,7 +22,7 @@ function lex(src) {
     if (c === '"') { let s = ''; i++; while (i < n && src[i] !== '"') { if (src[i] === '\n') err(line, 'Il manque un guillemet " à la fin du texte.', 'تنقص علامة " في آخر النص.'); if (src[i] === '\\') { s += esc(src[i + 1]); i += 2; } else s += src[i++]; } i++; T.push({ k: 'str', v: s, line }); continue; }
     if (c === "'") { let v = src[i + 1]; if (v === '\\') { v = esc(src[i + 2]); i += 4; } else i += 3; T.push({ k: 'chr', v: v.charCodeAt(0), line }); continue; }
     let m;
-    if ((m = /^(0[xX][0-9a-fA-F]+|\d+\.\d*(?:[eE][-+]?\d+)?|\.\d+|\d+(?:[eE][-+]?\d+)?)([uUlLfF]*)/.exec(src.slice(i, i + 40)))) { T.push({ k: 'num', v: Number(m[1]), f: /[.eE]/.test(m[1]) && !/^0x/i.test(m[1]) || /f/i.test(m[2]) && !/^0x/i.test(m[1]), line }); i += m[0].length; continue; }
+    if ((m = /^(0[xX][0-9a-fA-F]+|0[bB][01]+|\d+\.\d*(?:[eE][-+]?\d+)?|\.\d+|\d+(?:[eE][-+]?\d+)?)([uUlLfF]*)/.exec(src.slice(i, i + 40)))) { T.push({ k: 'num', v: Number(m[1]), f: /[.eE]/.test(m[1]) && !/^0x/i.test(m[1]) || /f/i.test(m[2]) && !/^0x/i.test(m[1]), line }); i += m[0].length; continue; }
     if ((m = /^[A-Za-z_]\w*/.exec(src.slice(i, i + 80)))) { i += m[0].length; if (defs[m[0]]) defs[m[0]].forEach(t => T.push({ ...t, line })); else T.push({ k: 'id', v: m[0], line }); continue; }
     m = /^(<<=|>>=|::|->|\+\+|--|&&|\|\||==|!=|<=|>=|<<|>>|\+=|-=|\*=|\/=|%=|&=|\|=|\^=|[-+*\/%=<>!&|^~?:;,.(){}\[\]])/.exec(src.slice(i, i + 3));
     if (!m) err(line, `Caractère inattendu : ${c}`, `رمز غير متوقّع: ${c}`);
@@ -35,7 +35,7 @@ function lex(src) {
 /* ------------------------------------------------------------ analyse + compilation
    Chaque expression devient { t: type, f(env): valeur } ou { t, g*(env) } si elle peut attendre (delay, pulseIn…). */
 const INT = new Set(['int', 'long', 'short', 'byte', 'uint8_t', 'int8_t', 'uint16_t', 'int16_t', 'uint32_t', 'int32_t', 'size_t', 'unsigned', 'word']);
-const CLASSES = new Set(['Servo', 'AccelStepper', 'Adafruit_SSD1306', 'Adafruit_SH1106G', 'WebServer', 'BluetoothSerial', 'Adafruit_NeoPixel', 'Keypad', 'DHT', 'WiFiClient', 'HTTPClient', 'SoftwareSerial', 'esp_now_peer_info_t', 'esp_now_recv_info_t']);
+const CLASSES = new Set(['Servo', 'AccelStepper', 'Adafruit_SSD1306', 'Adafruit_SH1106G', 'WebServer', 'BluetoothSerial', 'Adafruit_NeoPixel', 'Keypad', 'DHT', 'WiFiClient', 'HTTPClient', 'SoftwareSerial', 'esp_now_peer_info_t', 'esp_now_recv_info_t', 'LiquidCrystal_I2C', 'RTC_DS3231', 'DateTime', 'MFRC522']);
 const isType = v => INT.has(v) || ['float', 'double', 'bool', 'boolean', 'char', 'void', 'String', 'const', 'static', 'volatile'].includes(v) || CLASSES.has(v);
 const norm = t => INT.has(t) ? 'int' : t === 'double' ? 'float' : t === 'boolean' ? 'bool' : t;
 const num = (t) => t === 'int' || t === 'char' || t === 'bool';
@@ -177,6 +177,7 @@ function compile(src, lib) {
       if (n === 'sizeof') { need('('); const x = expr(); need(')'); return { t: 'int', f: e => { const v = x.f(e); return Array.isArray(v) ? v.length * 2 : 2; } }; }
       if (eat('::')) { const m = ident(); return { t: 'int', f: () => m }; }
       if (is('(')) {
+        if (n === 'DateTime') return mk('DateTime', args(), (...v) => lib.make('DateTime', v));
         if (isType(n)) { const a = args(); const c = norm(n); if (c === 'String') return a.length > 1 ? mk('String', a, (v, d) => (+v).toFixed(d)) : cast(a[0] || { t: 'String', f: () => '' }, 'String'); return cast(a[0], c); }
         const a = args(), line = t.line;
         if (lib.fn[n] && !funcs[n]) {
@@ -219,7 +220,8 @@ function compile(src, lib) {
       if (scope.v[n]) err(line, `« ${n} » est déjà déclaré plus haut.`, `«${n}» مُعرَّف من قبل.`);
       const cls = CLASSES.has(b.raw);
       const v = declare(n, dims.length ? 'any' : b.ty, dims.length); v.el = b.ty; v.raw = b.raw; v.konst = b.konst && !cls; const st = set(v), cv = conv(b.ty, b.raw);
-      if (cls) { const a = ctor || []; const mkobj = mk('any', a.length ? a : [{ t: 'int', f: () => 0 }], (...x) => lib.make(b.raw, a.length ? x : [])); out.push(function* (e) { st(e, mkobj.f(e)); }); }
+      if (cls && b.raw === 'DateTime' && init) { const x = init; out.push(x.f ? function* (e) { st(e, x.f(e)); } : function* (e) { st(e, yield* x.g(e)); }); }
+      else if (cls) { const a = ctor || []; const mkobj = mk('any', a.length ? a : [{ t: 'int', f: () => 0 }], (...x) => lib.make(b.raw, a.length ? x : [])); out.push(function* (e) { st(e, mkobj.f(e)); }); }
       else if (dims.length) {
         const zero = b.ty === 'String' ? '' : 0, fill = (x, d, e) => { const L = d[0] ? d[0].f(e) : x ? x.length : 0; return Array.from({ length: L }, (_, i) => d.length > 1 ? fill(x && x[i], d.slice(1), e) : x && x[i] !== undefined ? cv(x[i]) : zero); };
         out.push(function* (e) { const x = init ? init.f(e) : null; st(e, typeof x === 'string' ? x : fill(x, dims, e)); });
@@ -297,7 +299,8 @@ function library(m, S, log) {                           // m : carte, S : circui
     const send = s => { const l = S.listener(m, pins[0]); if (l) { (l.mcu.rx[l.port] || (l.mcu.rx[l.port] = [])).push(...[...s].map(c => c.charCodeAt(0))); act(pins[0]); } if (port === 'Serial') log(s, m); };
     return { send, rx };
   };
-  const fmt = (v, t, d) => t === 'char' ? String.fromCharCode(v) : t === 'float' || typeof v === 'number' && !Number.isInteger(v) ? (+v).toFixed(typeof d === 'number' ? d : 2) : t === 'bool' ? (v ? '1' : '0') : String(v);
+  const BASE = { x: 16, d: 10, b: 2 };
+  const fmt = (v, t, d) => typeof d === 'string' && BASE[d] && typeof v === 'number' ? Math.trunc(v).toString(BASE[d]).toUpperCase() : t === 'char' ? String.fromCharCode(v) : t === 'float' || typeof v === 'number' && !Number.isInteger(v) ? (+v).toFixed(typeof d === 'number' ? d : 2) : t === 'bool' ? (v ? '1' : '0') : String(v);
   const printf = (f, a) => { let i = 0; return f.replace(/%(-?\d*)(?:\.(\d+))?l*([dufscxX%])/g, (_, w, d, c) => { if (c === '%') return '%'; const v = a[i++]; let s = c === 'f' ? (+v).toFixed(d === undefined ? 6 : +d) : c === 'c' ? String.fromCharCode(v) : c === 'x' ? Math.trunc(v).toString(16) : c === 's' ? String(v) : String(Math.trunc(v)); return s.padStart(+w || 0); }); };
   const stream = { // méthodes communes : Serial, Bluetooth…
     begin: { t: 'bool', f: () => 1 }, end: { t: 'void', f: () => 0 }, setTimeout: { t: 'void', f: () => 0 }, flush: { t: 'void', f: () => 0 },
@@ -362,16 +365,33 @@ function library(m, S, log) {                           // m : carte, S : circui
     DHT: { begin: V0(() => {}), readTemperature: { t: 'float', f: o => dht(o.n) ? Math.round(S.env.temp) : NaN }, readHumidity: { t: 'float', f: o => dht(o.n) ? Math.round(S.env.hum) : NaN } },
     HTTPClient: { begin: V0(() => {}), addHeader: V0(() => {}), end: V0(() => {}), POST: { t: 'int', g: function* (o, j) { yield* wait(120); m.posted = { body: j, n: (m.posted ? m.posted.n : 0) + 1 }; return 200; } } },
     WiFi: { begin: V0(() => { m.wifiAt = m.now + 900; }), status: { t: 'int', f: () => m.wifiAt !== undefined && m.now > m.wifiAt ? 3 : 6 }, localIP: { t: 'String', f: () => '192.168.1.42' }, mode: V0(() => {}), macAddress: { t: 'String', f: () => '24:6F:28:4A:1B:' + (m.id.length > 1 ? 'C' + m.id.length : '0C') } },
+    /* écran à deux lignes : 2 × 16 caractères */
+    LiquidCrystal_I2C: (() => { const montre = o => { if (!o.ok) return; m.lcd = { L: o.L.map(q => q.join('')), feu: o.feu }; act(B.i2c[0]); act(B.i2c[1]); }, poser = (o, s) => { for (const k of String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '')) { if (o.y >= 0 && o.y < o.r && o.x >= 0 && o.x < o.c) o.L[o.y][o.x] = k; o.x++; } montre(o); }, vide = o => { o.L = Array.from({ length: o.r }, () => new Array(o.c).fill(' ')); o.x = o.y = 0; }, ini = V0(o => { o.ok = 1; vide(o); montre(o); });
+      return { init: ini, begin: ini, backlight: V0(o => { o.feu = 1; montre(o); }), noBacklight: V0(o => { o.feu = 0; montre(o); }), clear: V0(o => { vide(o); montre(o); }), home: V0(o => { o.x = o.y = 0; }), setCursor: V0((o, a, b) => { o.x = a; o.y = b; }), print: V0((o, v, ...r) => { const ts = r.pop(); poser(o, fmt(v, ts[0], r[0])); }), write: V0((o, v) => poser(o, typeof v === 'string' ? v : String.fromCharCode(v))) }; })(),
+    /* horloge DS3231 : elle continue de compter grâce à sa pile */
+    RTC_DS3231: { begin: { t: 'bool', f: () => heure() ? 1 : 0 }, lostPower: { t: 'bool', f: () => 0 }, adjust: V0((o, d) => { const p = heure(); if (p && d && d.s) p.base = d.s - S.t; }), now: { t: 'DateTime', f: () => { const p = heure(); act(B.i2c[0]); act(B.i2c[1]); return { cls: 'DateTime', s: p ? Math.floor(p.s) : 0 }; } }, getTemperature: { t: 'float', f: () => heure() ? Math.round(S.env.temp * 4) / 4 : 0 } },
+    DateTime: { hour: { t: 'int', f: o => Math.floor(o.s / 3600) }, minute: { t: 'int', f: o => Math.floor(o.s / 60) % 60 }, second: { t: 'int', f: o => o.s % 60 }, day: { t: 'int', f: () => new Date().getDate() }, month: { t: 'int', f: () => new Date().getMonth() + 1 }, year: { t: 'int', f: () => new Date().getFullYear() }, dayOfTheWeek: { t: 'int', f: () => new Date().getDay() } },
+    /* récepteur infrarouge, bibliothèque IRremote */
+    IrReceiver: { begin: V0((o, n) => { o.n = n; o.attente = 0; }), decode: { t: 'bool', f: o => { const p = tele(o.n); if (!p) return 0; if (o.attente) return 1; if (!p.file.length) return 0; o.decodedIRData.command = p.file.shift(); o.attente = 1; act(o.n); return 1; } }, resume: V0(o => { o.attente = 0; }) },
+    /* lecteur de badges RC522 */
+    MFRC522: { PCD_Init: V0(o => { o.pret = 1; }), PICC_IsNewCardPresent: { t: 'bool', f: o => { const p = badge(o); return p && p.neuf ? 1 : 0; } }, PICC_ReadCardSerial: { t: 'bool', f: o => { const p = badge(o); if (!p || !p.neuf) return 0; p.neuf = 0; o.uid.size = 4; o.uid.uidByte = (S.env.badge === 1 ? [74, 27, 124, 34] : [147, 8, 210, 61]).slice(); [10, 11, 12, 13].forEach(act); return 1; } }, PICC_HaltA: V0(() => {}), PCD_StopCrypto1: V0(() => {}) },
+    SPI: { begin: V0(() => {}) },
     Wire: { begin: V0((o, a, b) => { if (typeof a === 'number' && typeof b === 'number') m.i2c = [a, b]; }) }, any: {}
   };
   const dht = n => { const d = S.modOn(m, n, 'dht', 'data'); return d && d.ok; };
+  const heure = () => Object.values(S.parts).find(p => p.type === 'rtc' && p.ok), tele = n => { const p = S.modOn(m, n, 'ir', 'out'); return p && p.ok ? p : null; };
+  const badge = o => { if (!o.pret) return null; const p = Object.values(S.parts).find(q => q.type === 'rfid' && q.ok), ou = (t, n) => { const q = S.pinAt(p.id, t); return q && q.mcu === m && q.pin === n; }; return p && ou('sda', o.ss) && ou('rst', o.rst) && ou('mosi', 11) && ou('miso', 12) && ou('sck', 13) ? p : null; };
+  /* registre à décalage : huit bits d'un coup, puis le front montant du verrou les affiche */
+  const registre = (t, n) => Object.values(S.parts).filter(p => p.type === 'ic595' && p.ok && (q => q && q.mcu === m && q.pin === n)(S.pinAt(p.id, t)));
   const serial = {}; ['Serial', 'Serial1', 'Serial2'].forEach(s => { serial[s] = uart(s); });
-  const objs = { Serial: 'Stream', Serial1: 'Stream', Serial2: 'Stream', WiFi: 'WiFi', Wire: 'Wire' };
+  const objs = { Serial: 'Stream', Serial1: 'Stream', Serial2: 'Stream', WiFi: 'WiFi', Wire: 'Wire', SPI: 'SPI', IrReceiver: 'IrReceiver' };
   const F = (t, f, o) => Object.assign({ t, f }, o), N1 = f => F('float', f);
   const toneOn = (n, f, d) => { n = Math.trunc(n); const q = pin(n); if (q.mode !== 'out') q.mode = 'out'; if (f > 0) m.tones[n] = { f, until: typeof d === 'number' ? m.now + d : 0 }; act(n); return 0; };
   const fn = {
     pinMode: F('void', (n, k) => { const q = pin(n); q.mode = k === 1 ? 'out' : k === 2 ? 'up' : 'in'; if (k !== 1) m.hold = true; return 0; }, { min: 2 }),
-    digitalWrite: F('void', (n, v) => { out(n, v ? 1 : 0); return 0; }, { min: 2 }), digitalRead: F('int', n => high(n), { min: 1 }),
+    digitalWrite: F('void', (n, v) => { const av = pin(n).duty || 0; out(n, v ? 1 : 0); if (v && !av) registre('st', n).forEach(p => { p.sortie = p.reg; }); return 0; }, { min: 2 }),
+    shiftOut: F('void', (d, c, o, v) => { act(d); act(c); registre('ds', d).filter(p => registre('sh', c).includes(p)).forEach(p => { let r = 0; for (let i = 0; i < 8; i++) if (v >> i & 1) r |= 1 << (o ? i : 7 - i); p.reg = r; }); return 0; }, { min: 4 }),
+    F: F('String', s => s, { min: 1 }), digitalRead: F('int', n => high(n), { min: 1 }),
     analogRead: F('int', n => { const v = S.pinV(m, typeof n === 'number' && n < 8 && B.A0 ? B.A0 + n : n); const mx = m.adc || B.adc; return v === null ? Math.floor(mx * (0.2 + 0.15 * Math.random())) : clamp(Math.round(v / B.v * mx), 0, mx); }, { min: 1 }),
     analogReadResolution: F('void', b => { m.adc = 2 ** b - 1; return 0; }),
     analogWrite: F('void', (n, v) => { const q = pin(n); q.mode = 'out'; q.duty = B.pwm && !B.pwm.includes(n) ? (v > 127 ? 1 : 0) : clamp(v, 0, 255) / 255; act(n); return 0; }, { min: 2 }),
@@ -392,7 +412,7 @@ function library(m, S, log) {                           // m : carte, S : circui
     esp_now_init: F('int', () => { m.now_on = true; return 0; }), esp_now_register_recv_cb: F('int', f => { m.recv = f; return 0; }), esp_now_add_peer: F('int', () => 0),
     esp_now_send: F('int', (to, data) => { m.sent = S.t; for (const id in S.parts) { const q = S.parts[id]; if (q !== m && q.m.mcu && q.recv) (q.cbs = q.cbs || []).push([0, (Array.isArray(data) ? data : [data]).slice()]); } return 0; })
   };
-  const konst = Object.assign({ HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, PI: Math.PI, LED_BUILTIN: B.led, SSD1306_WHITE: 1, SH110X_WHITE: 1, WHITE: 1, SSD1306_BLACK: 0, SH110X_BLACK: 0, BLACK: 0, SSD1306_SWITCHCAPVCC: 2, WL_CONNECTED: 3, WIFI_STA: 1, WIFI_AP: 2, NEO_GRB: 82, NEO_KHZ800: 0, SERIAL_8N1: 28, DHT11: 11, DHT22: 22, WiFi: {}, Wire: {} }, serial);
+  const konst = Object.assign({ HIGH: 1, LOW: 0, INPUT: 0, OUTPUT: 1, INPUT_PULLUP: 2, PI: Math.PI, LED_BUILTIN: B.led, SSD1306_WHITE: 1, SH110X_WHITE: 1, WHITE: 1, SSD1306_BLACK: 0, SH110X_BLACK: 0, BLACK: 0, SSD1306_SWITCHCAPVCC: 2, WL_CONNECTED: 3, WIFI_STA: 1, WIFI_AP: 2, NEO_GRB: 82, NEO_KHZ800: 0, SERIAL_8N1: 28, DHT11: 11, DHT22: 22, WiFi: {}, Wire: {}, SPI: {}, IrReceiver: { cls: 'IrReceiver', decodedIRData: { command: 0 } }, MSBFIRST: 1, LSBFIRST: 0, HEX: 'x', DEC: 'd', BIN: 'b', __DATE__: '', __TIME__: '' }, serial);
   if (B.A0) for (let i = 0; i < 16; i++) konst['A' + i] = B.A0 + i;
   if (B === HS.BOARDS.nodemcu) Object.assign(konst, { D0: 16, D1: 5, D2: 4, D3: 0, D4: 2, D5: 14, D6: 12, D7: 13, D8: 15, A0: 17 });
   if (B === HS.BOARDS.bluepill) ['A', 'B', 'C'].forEach(l => { for (let i = 0; i < 16; i++) konst['P' + l + i] = ' ABC'.indexOf(l) * 100 + i; });
@@ -405,6 +425,9 @@ function library(m, S, log) {                           // m : carte, S : circui
     if (c === 'SoftwareSerial') { const mod = (t, n) => { const b = S.modOn(m, n, 'bt', t); return b && b.ok; }; return { cls: c, rx: () => { if (!mod('tx', a[0])) m.bt.length = 0; return m.bt; }, send: s => { if (mod('rx', a[1])) { m.btOut = ((m.btOut || '') + s).slice(-400); act(a[1]); } } }; }
     if (c === 'Keypad') return { cls: c, map: a[0], r: a[1], c: a[2], last: -1 };
     if (c === 'DHT') return { cls: c, n: a[0] };
+    if (c === 'LiquidCrystal_I2C') return { cls: c, c: a[1] || 16, r: a[2] || 2, x: 0, y: 0, feu: 0, L: Array.from({ length: a[2] || 2 }, () => new Array(a[1] || 16).fill(' ')) };
+    if (c === 'MFRC522') return { cls: c, ss: a[0], rst: a[1], uid: { size: 0, uidByte: [0, 0, 0, 0] } };
+    if (c === 'DateTime') return { cls: c, s: a.length > 3 ? a[3] * 3600 + (a[4] || 0) * 60 + (a[5] || 0) : 0 };
     return { cls: c };
   };
   return { fn, konst, objs, make, method: (c, n) => (M[c === 'BluetoothSerial' || c === 'SoftwareSerial' ? 'Stream' : c] || M.any)[n] || (c === 'any' ? str[n] : null) };

@@ -3,22 +3,23 @@
    Adresses : #composants, #composants-lum (une famille), #composant-led (une fiche), #composant-led-cours (une partie de la fiche) */
 (function (root) {
 'use strict';
-const noeud = typeof require === 'function' && typeof module !== 'undefined' ? require : null, H = root.HUB_PIECES, SC = root.HubSchemas || noeud && noeud('./schemas.js'), FIG = root.HubFigures || noeud && noeud('./figures-2.js');
+const noeud = typeof require === 'function' && typeof module !== 'undefined' ? require : null, H = root.HUB_PIECES, SC = root.HubSchemas || noeud && noeud('./schemas.js'), FIG = root.HubFigures || noeud && noeud('./figures-3.js');
 
 /* caméra : chaque pièce se montre du côté où l'on voit le mieux ses pattes */
 const BAS = [0, 1.15, 0.7], PLAT = [0.12, 1, 0.8];
 const DIR = {
+  lcd: [0.1, 0.62, 1], rtc: [0.12, 0.9, 1], joy: [0.18, 0.7, 1], pir: [0.18, 0.7, 1], ir: [0.12, 0.42, 1], rfid: [0.08, 1.1, 0.8], ic595: PLAT, bar8: [0.1, 0.9, 1], lampe: [0.12, 0.4, 1],
   bread: BAS, opamp: PLAT, t555: PLAT, gate: PLAT, latch: PLAT, a4988: [0.1, 1.1, 0.85], shifter: [0.1, 1.1, 0.85], keypad: [0.1, 1, 0.8], seg7: [0.12, 1.25, 0.62], keys: [0.1, 0.95, 0.95], pads: [0.1, 1, 0.85], fsr: [0.25, 1.1, 0.75], signoboard: [0, 1.25, 0.62],
   uno: BAS, mega: BAS, nano: BAS, esp32: BAS, nodemcu: BAS, bluepill: BAS, pico: BAS, rpi: BAS, l298: [0.15, 0.95, 0.95], relay: [0.12, 0.95, 0.95], meter: [0.1, 1, 0.8], uln: [0.15, 0.75, 1], servo: [0.15, 0.62, 1], npn: [0.12, 0.45, 1], tmp36: [0.12, 0.45, 1],
   led: [0.12, 0.4, 1], rgb: [0.12, 0.4, 1], cap: [0.12, 0.42, 1], ldr: [0.12, 0.35, 1], ntc: [0.12, 0.35, 1], buzzer: [0.12, 0.5, 1], pot: [0.1, 0.7, 1], res: [0.05, 0.6, 1], diode: [0.05, 0.6, 1], reed: [0.05, 0.7, 1]
 };
 /* comment s'appellent les contacts : des pattes, des broches, des bornes, des fils… */
 const PATTES = ['Les pattes', 'الأطراف'], BROCHES = ['Les broches', 'الأطراف'], BORNES = ['Les deux bornes', 'الطرفان'], CARTE = ['Les broches et les prises', 'المنافذ والمقابس'];
-const NOMS = { battery: BORNES, switch: BORNES, motor: BORNES, psu12: BORNES, spdt: ['Les trois bornes', 'الأطراف الثلاثة'], meter: ['Les deux fils', 'السلكان'], servo: ['Les trois fils', 'الأسلاك الثلاثة'], bread: ['Les trous', 'الثقوب'], touch: ['Les deux pastilles', 'اللوحتان'], tank: ['Les branchements', 'التوصيلات'], signoboard: ['Les branchements', 'التوصيلات'] };
-['res', 'led', 'rgb', 'diode', 'cap', 'npn', 'button', 'pot', 'ldr', 'buzzer', 'ntc', 'fsr', 'tmp36', 'reed', 'seg7', 'opamp', 't555', 'gate', 'latch'].forEach(t => { NOMS[t] = PATTES; });
+const NOMS = { lampe: BORNES, battery: BORNES, switch: BORNES, motor: BORNES, psu12: BORNES, spdt: ['Les trois bornes', 'الأطراف الثلاثة'], meter: ['Les deux fils', 'السلكان'], servo: ['Les trois fils', 'الأسلاك الثلاثة'], bread: ['Les trous', 'الثقوب'], touch: ['Les deux pastilles', 'اللوحتان'], tank: ['Les branchements', 'التوصيلات'], signoboard: ['Les branchements', 'التوصيلات'] };
+['res', 'led', 'rgb', 'diode', 'cap', 'npn', 'button', 'pot', 'ldr', 'buzzer', 'ntc', 'fsr', 'tmp36', 'reed', 'seg7', 'opamp', 't555', 'gate', 'latch', 'ic595', 'ir'].forEach(t => { NOMS[t] = PATTES; });
 ['uno', 'nano', 'mega', 'esp32', 'nodemcu', 'bluepill', 'pico', 'rpi'].forEach(t => { NOMS[t] = CARTE; });
 /* les activités qui parlent vraiment de la pièce passent en premier */
-const EN_TETE = { res: ['M1-A03', 'M1-A01', 'M1-A04'], led: ['M1-A05', 'M1-A06'], diode: ['M1-A05', 'M1-A06'], rgb: ['M2-A05'], cap: ['M1-A07', 'M1-A08'], npn: ['M1-A11', 'M1-A12', 'M1-A13'], button: ['M1-A09'], switch: ['M1-A10'], pot: ['M2-A04', 'M1-A15'], ldr: ['M1-A13', 'M1-A16'], bread: ['M1-A02'], motor: ['M2-A10'], buzzer: ['M2-A08'], servo: ['M2-A12'], sonar: ['M2-A07'], battery: ['M1-A01'] };
+const EN_TETE = { res: ['M1-A03', 'M1-A01', 'M1-A04'], led: ['M1-A05', 'M1-A06'], diode: ['M1-A05', 'M1-A06'], rgb: ['M2-A05'], cap: ['M1-A07', 'M1-A08'], npn: ['M1-A11', 'M1-A12', 'M1-A13'], button: ['M1-A09'], switch: ['M1-A10'], pot: ['M2-A04', 'M1-A15'], ldr: ['M1-A13', 'M1-A16'], bread: ['M1-A02'], motor: ['M2-A10'], buzzer: ['M2-A08'], servo: ['M2-A12'], sonar: ['M2-A07'], battery: ['M1-A01'], lcd: ['M2-A27', 'M2-A29'], rtc: ['M2-A28', 'M2-A29'], joy: ['M2-A25'], pir: ['M2-A24'], ir: ['M2-A23'], rfid: ['M2-A30'], ic595: ['M2-A22'], bar8: ['M2-A22'], lampe: ['M2-A26'], relay: ['M2-A26', 'M3-A15'], uno: ['M2-A01', 'M2-A16'], meter: ['M2-A17', 'M1-A03'] };
 /* les trois outils : une figure qui a sa propre partie dans la fiche */
 const OUTILS = [['res', ['Lis les couleurs d’une résistance', 'اقرأ ألوان المقاومة']], ['led', ['Choisis la résistance d’une LED', 'اختر مقاومة LED']], ['npn', ['Ouvre un transistor', 'افتح ترانزستوراً']]];
 const PARTIES = ['pattes', 'outil', 'cours', 'brancher', 'quiz', 'activites', 'sources'];

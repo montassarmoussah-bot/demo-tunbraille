@@ -109,7 +109,7 @@ for (let n = 0; n <= 6; n++) {
   B['o_call' + n] = ['adv', 's', `%1 . %2 ( ${p(3)} )`, `%1 . %2 ( ${p(3)} )`, [T('O', 'objet'), T('N', 'begin'), ...A]]; B['o_val' + n] = ['adv', 'v', `%1 . %2 ( ${p(3)} )`, `%1 . %2 ( ${p(3)} )`, [T('O', 'objet'), T('N', 'read'), ...A]];
 }
 const CATS = { prog: ['Programme', 'البرنامج', '#95600F'], io: ['Broches', 'المنافذ', '#2D6CDF'], ctl: ['Contrôle', 'التحكّم', '#B4560F'], cap: ['Capteurs', 'الحسّاسات', '#14808C'], act: ['Son et moteurs', 'الصوت والمحرّكات', '#A63D8F'], msg: ['Messages et écran', 'الرسائل والشاشة', '#2E7D5B'], ops: ['Calcul et logique', 'الحساب والمنطق', '#4B7A1E'], var: ['Variables', 'المتغيّرات', '#B4452F'], fun: ['Fonctions', 'الدوال', '#7A4FC0'], adv: ['Code libre', 'برنامج حرّ', '#52646F'] };
-const LIB = { Servo: ['Servo.h'], DHT: ['DHT.h'], Adafruit_SSD1306: ['Wire.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h'], Adafruit_SH1106G: ['Wire.h', 'Adafruit_GFX.h', 'Adafruit_SH110X.h'], AccelStepper: ['AccelStepper.h'], Adafruit_NeoPixel: ['Adafruit_NeoPixel.h'], SoftwareSerial: ['SoftwareSerial.h'], Keypad: ['Keypad.h'], BluetoothSerial: ['BluetoothSerial.h'] };
+const LIB = { Servo: ['Servo.h'], LiquidCrystal_I2C: ['Wire.h', 'LiquidCrystal_I2C.h'], RTC_DS3231: ['Wire.h', 'RTClib.h'], MFRC522: ['SPI.h', 'MFRC522.h'], DHT: ['DHT.h'], Adafruit_SSD1306: ['Wire.h', 'Adafruit_GFX.h', 'Adafruit_SSD1306.h'], Adafruit_SH1106G: ['Wire.h', 'Adafruit_GFX.h', 'Adafruit_SH110X.h'], AccelStepper: ['AccelStepper.h'], Adafruit_NeoPixel: ['Adafruit_NeoPixel.h'], SoftwareSerial: ['SoftwareSerial.h'], Keypad: ['Keypad.h'], BluetoothSerial: ['BluetoothSerial.h'] };
 const KIND = { Adafruit_SSD1306: 'OLED', Adafruit_SH1106G: 'OLED' };
 /* aides : un seul bloc suffit, le code nécessaire s'ajoute tout seul */
 const HELP = {
@@ -135,7 +135,7 @@ function toCode(state) {
   const tpl = (b, s) => s.replace(/\{(\w+)\}/g, (_, n) => { const a = B[b.type][4].find(q => q.n === n); return a.k === 'v' ? get(b, n, 3, a.cond ? 'false' : a.sh === 'l_str' ? '""' : '0') : a.k === 't' && n !== 'V' && n !== 'P' && n !== 'A' ? ident(fld(b, n)) : fld(b, n); });
   function val(b) {
     const t = b.type, d = B[t]; if (!d) return ['0', 20];
-    if (t === 'l_num') { const v = fld(b, 'V').trim().replace(',', '.'); return /^-?(0x[0-9a-f]+|\d+\.?\d*|\.\d+)[uUlLfF]*$/i.test(v) ? [v, v[0] === '-' ? 17 : 20] : ['0', 20]; }
+    if (t === 'l_num') { const v = fld(b, 'V').trim().replace(',', '.'); return /^-?(0x[0-9a-f]+|0b[01]+|\d+\.?\d*|\.\d+)[uUlLfF]*$/i.test(v) ? [v, v[0] === '-' ? 17 : 20] : ['0', 20]; }
     if (t === 'l_str') return [`"${fld(b, 'V').replace(/(^|[^\\])"/g, '$1\\"')}"`, 20];
     if (t === 'l_chr') { const v = fld(b, 'V'); return [`'${v[0] === '\\' ? v.slice(0, 2) : v[0] === "'" ? "\\'" : v[0] || ' '}'`, 20]; }
     if (t === 'l_math' || t === 'l_cmp' || t === 'l_log' || t === 'l_bit') { const o = fld(b, 'O'), p = PR[o], z = t === 'l_log' ? 'false' : '0'; return [`${get(b, 'A', p, z)} ${o} ${get(b, 'B', p + 1, z)}`, p]; }
