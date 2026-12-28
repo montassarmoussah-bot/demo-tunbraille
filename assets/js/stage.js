@@ -5,6 +5,9 @@ const T = root.THREE; if (!T) return;
 const { build, mat } = root.HubParts, { COLORS } = root.HubLab, V3 = T.Vector3;
 const still = () => root.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.dataset.calm === '1';
 
+/* cadre arrondi posé à plat, pour montrer une zone */
+const cadre = (w, d, e = 0.075, r = 0.12) => { const f = (s, a, b, q) => { s.moveTo(-a + q, -b); s.lineTo(a - q, -b); s.quadraticCurveTo(a, -b, a, -b + q); s.lineTo(a, b - q); s.quadraticCurveTo(a, b, a - q, b); s.lineTo(-a + q, b); s.quadraticCurveTo(-a, b, -a, b - q); s.lineTo(-a, -b + q); s.quadraticCurveTo(-a, -b, -a + q, -b); return s; }, s = f(new T.Shape(), w / 2 + e, d / 2 + e, r + e); s.holes.push(f(new T.Path(), w / 2, d / 2, r)); return new T.ShapeGeometry(s, 8); };
+
 class Stage {
   constructor(el, on) {
     this.el = el; this.on = on || {}; this.lang = 'ar';
@@ -22,27 +25,32 @@ class Stage {
   }
   resize() { const w = this.el.clientWidth || 1, h = this.el.clientHeight || 1; this.r.setSize(w, h, false); this.cam.aspect = w / h; this.cam.updateProjectionMatrix(); if (this.box && !this.touched) { if (this.rv) this.rv.frame(); this.fit(true); } }
   clear() {
-    this.world.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; (Array.isArray(m) ? m : [m]).forEach(x => { if (x && x.map && x.map.cv && x.map !== root.HubParts.glowTex()) { x.map.dispose(); x.dispose(); } }); });
-    this.world.clear(); this.obj = {}; this.wires = []; this.hits = []; this.lab = null; this.rv = null; this.follow = true;
+    const G = []; this.world.traverse(o => { if (o.userData.garde) G.push(o); }); G.forEach(o => o.parent.remove(o));
+    this.world.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; (Array.isArray(m) ? m : [m]).forEach(x => { if (x && x.map && x.map.cv && !x.map.keep && x.map !== root.HubParts.glowTex()) { x.map.dispose(); x.dispose(); } }); });
+    this.world.clear(); this.rep = null; this.obj = {}; this.wires = []; this.hits = []; this.lab = null; this.rv = null; this.follow = true;
   }
   /* monte la scène d'une leçon */
   load(lab, lang, keep) {
     this.clear(); this.world.rotation.y = 0; this.world.updateMatrixWorld(true); this.lab = lab; this.lang = lang; const S = lab.S, box = new T.Box3(), pts = this.pts = [];
     if (lab.L.rv) { this.beads = null; this.rv = new root.HubRoverView(this, lab, lang); if (!keep || lab.L.rv === 'drive') { this.touched = false; this.fit(lab.L.rv === 'drive' && keep); } return; }
+    const HM = lab.L.bb && root.HubMontage; if ((HM || lab.fiche) && root.HubCarte) root.HubCarte.decor(this.r);
     for (const id in S.parts) {
-      const p = S.parts[id], [, pos] = lab.partsDef[id], c = build(p, S, lang, pos[2]); c.g.position.set(pos[0], 0, pos[1]); c.g.rotation.y = -(pos[2] || 0) * Math.PI / 180; this.world.add(c.g); c.g.updateMatrixWorld(true); this.obj[id] = c; this.hits.push(...c.hit);
+      const p = S.parts[id], pos = lab.partsDef[id][1] || [0, 0]; let c = HM && HM.piece(p, S, lang, lab); if (!c) { c = build(p, S, lang, pos[2]); c.g.position.set(pos[0], 0, pos[1]); c.g.rotation.y = -(pos[2] || 0) * Math.PI / 180; } this.world.add(c.g); c.g.updateMatrixWorld(true); this.obj[id] = c; this.hits.push(...c.hit);
       if (!c.nofit) { const b = new T.Box3(), q = new T.Box3(); c.g.traverse(o => { if (o.isMesh && !(o.material.depthWrite === false && !o.material.map)) { q.setFromObject(o); if (!q.isEmpty()) b.union(q); } }); (c.more || []).forEach(v => b.expandByPoint(v)); if (p.type === 'sonar' && !c.o.jsn && !c.o.ghost && !c.o.nu) b.expandByPoint(new V3(pos[0] + 5, 1, pos[1])); if (c.o.k === 'radar') { b.expandByPoint(new V3(pos[0] + 3, 1, pos[1] - 4)); b.expandByPoint(new V3(pos[0] - 3, 1, pos[1] - 4)); } box.union(b); for (let i = 0; i < 8; i++) pts.push(new V3(i & 1 ? b.max.x : b.min.x, i & 2 ? Math.min(b.max.y, 5.4) : 0, i & 4 ? b.max.z : b.min.z)); }
     }
     const geo = new T.SphereGeometry(0.115, 10, 8); this.beads = new T.InstancedMesh(geo, new T.MeshBasicMaterial({ color: '#FFFFFF' }), Math.max(1, S.wires.length * 14)); this.beads.frustumCulled = false; this.beads.setColorAt(0, new T.Color('#fff')); this.world.add(this.beads);
-    const used = {}; S.wires.forEach((w, k) => { if (w.c === '-') { this.wires.push(null); return; } const a = this.pt(w.a, used), b = this.pt(w.b, used); this.wires.push({ w, k, a, b, u: Math.random(), col: COLORS[w.c] || '#888' }); this.draw(this.wires[k]); });
+    const used = {}; S.wires.forEach((w, k) => { if (w.c === '-') { this.wires.push(null); return; } const h = lab.bouts ? lab.bouts[k] : {}, a = this.pt(w.a, used, h.a), b = this.pt(w.b, used, h.b); this.wires.push({ w, k, a, b, ...this.bout(w.a, 'a'), ...this.bout(w.b, 'b'), u: Math.random(), col: COLORS[w.c] || '#888' }); this.draw(this.wires[k]); });
     this.box = box; if (!keep) { this.touched = false; this.fit(); }
     this.focusRing = null;
   }
-  pt(e, used) {
-    const [id, t] = this.lab.S.split(e), c = this.obj[id]; let p = c.terms[t]; used[e] = (used[e] || 0) + 1; if (c.alt && c.alt[t] && used[e] > 1) p = c.alt[t];
+  /* sens de départ d'un fil, et bout nu quand il est soudé à la pièce */
+  bout(e, k) { const [id, t] = this.lab.S.split(e), c = this.obj[id]; const d = c.dirs && c.dirs[t] || c.sens; return { ['d' + k]: d && c.g.rotation.y ? d.clone().applyQuaternion(c.g.quaternion) : d, ['n' + k]: c.nu || c.nus && c.nus[t] }; }
+  pt(e, used, trou) {
+    const [id, t] = this.lab.S.split(e), c = this.obj[id]; if (trou) return root.HubCarte.trou(trou).applyMatrix4(c.g.matrixWorld); let p = c.terms[t]; used[e] = (used[e] || 0) + 1; if (c.alt && c.alt[t] && used[e] > 1) p = c.alt[t];
     p = p.clone(); if (used[e] > 1 && !c.alt) { const n = used[e] - 1, small = c.p.m.mcu; p.x += (n % 2 ? 1 : -1) * (small ? 0.05 : 0.1) * Math.ceil(n / 2); p.y += small ? 0.05 * n : 0.02 * n; } return p.applyMatrix4(c.g.matrixWorld);
   }
   draw(q) {
+    if (this.lab.L.bb && root.HubMontage) return root.HubMontage.fil(this, q);
     if (q.m) { this.world.remove(q.g); q.m.geometry.dispose(); }
     const { a } = q, off = !q.w.on, b = off ? q.b.clone().add(new V3(0.35, 1.15, 0.5)) : q.b, d = a.distanceTo(b), h = Math.max(a.y, b.y) + 0.55 + Math.min(2.2, d * 0.16) + (q.k % 5) * 0.1, m = a.clone().lerp(b, 0.5);
     const n = new V3(b.z - a.z, 0, a.x - b.x).normalize().multiplyScalar(((q.k % 3) - 1) * 0.16 * Math.min(1, d / 4));
@@ -66,18 +74,28 @@ class Stage {
     }
     const z = this.lab && this.lab.L.z ? 1 / this.lab.L.z * 0.82 : 1, to = c.clone().addScaledVector(dir, hi * z); this.sun.target.position.copy(c); if (now || still()) { this.cam.position.copy(to); this.ctl.target.copy(c); this.fly = null; } else { this.fly = { a: this.cam.position.lengthSq() < 1 ? to.clone().multiplyScalar(1.35) : c.clone().addScaledVector(new V3(0.75, 0.9, 0.8).normalize(), hi * 1.35), b: to, ta: this.ctl.target.clone(), tb: c, t: 0 }; }
   }
+  /* rapproche la vue de quelques points, sans changer l'angle ; null : tout revoir */
+  viser(P, marge = 1.5) {
+    if (!P) { this.touched = false; this.fit(); return; } const b = new T.Box3().setFromPoints(P), c = b.getCenter(new V3()), r = Math.max(1.1, b.getSize(new V3()).length() / 2) * marge, t = Math.tan(this.cam.fov * Math.PI / 360), d = Math.max(6, r / t / Math.min(1, this.cam.aspect)), dir = this.cam.position.clone().sub(this.ctl.target).normalize(); if (dir.y < 0.72) { dir.y = 0.95; dir.normalize(); }
+    const to = c.clone().addScaledVector(dir, d); this.touched = true; if (still()) { this.cam.position.copy(to); this.ctl.target.copy(c); this.fly = null; } else this.fly = { a: this.cam.position.clone(), b: to, ta: this.ctl.target.clone(), tb: c, t: 0 };
+  }
+  /* repères qui clignotent sur des trous ou des broches : [{ p, col, large }] */
+  reperes(L) {
+    if (this.rep) { this.world.remove(this.rep); this.rep.children.forEach(o => { o.geometry.dispose(); o.material.dispose(); }); this.rep = null; } if (!L || !L.length) return; const g = this.rep = new T.Group();
+    L.forEach(q => { const m = new T.MeshBasicMaterial({ color: q.col || '#1456A6', transparent: true, opacity: 0.9, depthTest: false, side: T.DoubleSide }), o = new T.Mesh(q.cadre ? cadre(q.cadre[0], q.cadre[1]) : q.large ? new T.PlaneGeometry(q.large[0], q.large[1]) : new T.RingGeometry(0.13, 0.2, 28), m); o.rotation.x = -Math.PI / 2; o.position.copy(q.p); o.position.y += 0.03; o.renderOrder = q.large ? 6 : 7; o.userData.large = q.large; o.userData.op = q.op; o.raycast = () => {}; g.add(o); if (!q.large && !q.fixe && !q.cadre) { const h = new T.Mesh(new T.RingGeometry(0.2, 0.26, 28), m.clone()); h.rotation.x = -Math.PI / 2; h.position.copy(o.position); h.renderOrder = 7; h.userData.onde = 1; h.raycast = () => {}; g.add(h); } }); this.world.add(g);
+  }
   view(top) { const c = this.ctl.target.clone(), d = this.cam.position.distanceTo(c); this.fly = { a: this.cam.position.clone(), b: c.clone().addScaledVector(top ? new V3(0, 1, 0.06).normalize() : new V3(0, 1.06, 0.9).normalize(), d), ta: this.ctl.target.clone(), tb: c, t: 0 }; this.touched = true; }
   zoom(k) { const o = this.cam.position.clone().sub(this.ctl.target).multiplyScalar(k); if (o.length() > 5 && o.length() < 70) { this.cam.position.copy(this.ctl.target).add(o); this.touched = true; } }
   turn(a) { const o = this.cam.position.clone().sub(this.ctl.target).applyAxisAngle(new V3(0, 1, 0), a); this.fly = { a: this.cam.position.clone(), b: this.ctl.target.clone().add(o), ta: this.ctl.target.clone(), tb: this.ctl.target.clone(), t: 0.2 }; this.touched = true; }
   pick(e) {
     const r = this.r.domElement.getBoundingClientRect(); this.ptr.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1); this.ray.setFromCamera(this.ptr, this.cam);
     const h = this.ray.intersectObject(this.world, true).filter(x => x.object.visible && !x.object.isInstancedMesh || x.object !== this.beads)[0]; if (!h) return null;
-    const u = h.object.userData; if (u.wire !== undefined && (!this.rv || this.rv.md === 'drive')) return { wire: u.wire }; if (this.rv && u.wire !== undefined) return null; if (this.hits.includes(h.object)) return { part: u.part, key: u.key, press: !u.boot, boot: u.boot }; let o = h.object; while (o && !o.userData.part) o = o.parent; return o ? { part: o.userData.part, pt: h.point } : null;
+    const u = h.object.userData; if (u.wire !== undefined && (!this.rv || this.rv.md === 'drive')) return { wire: u.wire }; if (this.rv && u.wire !== undefined) return null; if (this.hits.includes(h.object)) return { part: u.part, key: u.key, press: !u.boot, boot: u.boot }; let o = h.object, zone; while (o && !o.userData.part) { zone = zone || o.userData.zone; o = o.parent; } return o ? { part: o.userData.part, pt: h.point, zone } : null;
   }
   events() {
     const el = this.r.domElement; let down = null, held = null;
     el.addEventListener('pointerdown', e => { if (!this.lab) return; const p = this.pick(e); down = { x: e.clientX, y: e.clientY, p }; if (p && (p.press || p.boot)) { this.ctl.enabled = false; held = p; this.on.press && this.on.press(p, true); } }, true);
-    const up = e => { if (held) { this.on.press && this.on.press(held, false); held = null; this.ctl.enabled = true; } else if (down && e.type === 'pointerup' && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6 && down.p) this.on.click && this.on.click(down.p); down = null; };
+    const up = e => { if (held) { this.on.press && this.on.press(held, false); held = null; this.ctl.enabled = true; } else if (down && e.type === 'pointerup' && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6) { if (down.p) this.on.click && this.on.click(down.p); else this.on.vide && this.on.vide(); } down = null; };
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
     this.ctl.addEventListener('start', () => { this.touched = true; this.fly = null; });
     let tm = 0; el.addEventListener('pointermove', e => { if (down || !this.lab || e.pointerType === 'touch' || performance.now() - tm < 60) return; tm = performance.now(); const p = this.pick(e); el.style.cursor = p && (p.wire !== undefined || p.press || p.boot || this.rv && this.rv.md !== 'drive' && p.part) ? 'pointer' : 'grab'; this.hk = p && p.wire !== undefined ? p.wire : null; this.on.hover && this.on.hover(p, e); });
@@ -87,6 +105,7 @@ class Stage {
   frame(dt) {
     const L = this.lab; if (this.fly) { const f = this.fly; f.t = Math.min(1, f.t + dt / 1.1); const k = 1 - Math.pow(1 - f.t, 3); this.cam.position.lerpVectors(f.a, f.b, k); this.ctl.target.lerpVectors(f.ta, f.tb, k); if (f.t >= 1) this.fly = null; }
     this.ctl.update();
+    if (this.rep) { const c = still(), t = this.rt = ((this.rt || 0) + dt) % 1.4; this.rep.children.forEach(o => { if (o.userData.large) o.material.opacity = o.userData.op || 0.3; else if (o.userData.onde) { const k = t / 1.4; o.scale.setScalar(c ? 1.2 : 1 + k * 1.1); o.material.opacity = c ? 0.5 : 1 - k; } }); }
     if (L) {
       const S = L.S; if (this.rv) this.rv.up(dt); for (const id in this.obj) { const c = this.obj[id]; if (c.up) c.up(S.parts[id], S, dt); }
       const hasLight = L.L.c && L.L.c.some(c => c.e === 'light'), goal = L.L.dark ? L.L.dark : hasLight ? 0.2 + 0.8 * Math.pow(S.env.light, 0.8) : 1; this.lum += (goal - this.lum) * Math.min(1, dt * 6); this.hemi.intensity = 0.72 * this.lum; this.sun.intensity = 0.5 * this.lum; this.fill.intensity = 0.14 * this.lum; const dk = Math.max(0, Math.round((1 - this.lum) * 120) / 100).toFixed(2); if (dk !== this.dk) { this.dk = dk; this.el.style.setProperty('--dk', Math.min(1, dk)); }
@@ -100,8 +119,10 @@ class Stage {
       }
       this.beads.count = n; this.beads.instanceMatrix.needsUpdate = true; if (this.beads.instanceColor) this.beads.instanceColor.needsUpdate = true;
     }
-    this.r.render(this.s, this.cam);
+    this.r.render(this.s, this.cam); if (this.on.image) this.on.image();
   }
+  /* point 3D → place dans la scène, en pixels */
+  ecran(p) { const v = p.clone().project(this.cam); return [(v.x + 1) / 2 * this.el.clientWidth, (1 - v.y) / 2 * this.el.clientHeight, v.z < 1]; }
   /* fil de données : impulsions visibles quand la broche vient d'agir */
   sig(w, S) { for (const [e, d] of [[w.a, 1], [w.b, -1]]) { const [id, t] = S.split(e), p = S.parts[id]; if (!p.m.mcu) continue; const n = root.HubSim.pinNum(p.type, t); if (n === null) continue; if (S.t - (p.act[n] === undefined ? -9 : p.act[n]) < 0.25) return d; } return 0; }
 }

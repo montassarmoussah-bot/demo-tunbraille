@@ -2,8 +2,8 @@
    de vraies pattes, ses images, ses dessins et ses figures dans tous leurs états. · by TunBraille · Project STEM4ALL */
 const fs = require('fs');
 module.exports = (t, d, HUB) => {
-  const { C } = require(d('data/composants.js')); for (const f of ['pieces-1', 'pieces-2', 'pieces-3', 'pieces-img']) require(d(`data/${f}.js`));
-  const H = globalThis.HUB_PIECES, SC = require(d('js/schemas.js')), FG = require(d('js/figures-2.js')).F, PZ = require(d('js/pieces.js')), M = require(d('js/sim.js')).MODELS;
+  const { C } = require(d('data/composants.js')); for (const f of ['pieces-1', 'pieces-2', 'pieces-3', 'pieces-4', 'pieces-img']) require(d(`data/${f}.js`));
+  const H = globalThis.HUB_PIECES, SC = require(d('js/schemas.js')), FG = require(d('js/figures-3.js')).F, PZ = require(d('js/pieces.js')), M = require(d('js/sim.js')).MODELS;
   const AR = /[\u0600-\u06FF]/, paire = q => Array.isArray(q) && q.length === 2 && q.every(z => typeof z === 'string' && z.trim()), cassé = s => /NaN|undefined|null|Infinity|\[object/.exec(String(s).replace(/nulles?\b/g, ''));
   /* pièces qu'on ne montre pas, et pièces dont on nomme des groupes de broches au lieu des bornes du simulateur */
   const HORS = ['sun', 'phone'], GROUPES = ['uno', 'nano', 'mega', 'esp32', 'nodemcu', 'bluepill', 'pico', 'rpi', 'signoboard', 'tank', 'bread'], CONTACTS = { relay: ['com', 'no', 'nc'] };

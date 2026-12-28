@@ -29,7 +29,7 @@ const pinT = b => /^A/.test(b) ? b : 'D' + b;
 /* projet → montage au format des leçons (voir m1.js) */
 function build(pr, HUB) {
   const base = { a: { t: pr.n, i: '', l: [] }, y: [], q: null, own: 1 };
-  if (pr.m && HUB.L[pr.m]) { const L = HUB.L[pr.m], v = L.va ? L.va.v[L.va.d] : L; const o = Object.assign({}, L, v, base, { va: null, m: null }); if (L.rv) Object.assign(o, { goal: null, flow: [], edit: 1, ms: ['Arène libre : invente ta mission. Touche le plan pour poser une boîte.', 'ساحة حرّة: ابتكر مهمّتك. المس المخطّط لتضع صندوقاً.'] }); return o; }
+  if (pr.m && HUB.L[pr.m]) { const L = HUB.L[pr.m], v = L.va ? L.va.v[L.va.d] : L; const o = Object.assign({}, L, v, base, { va: null, m: null, ide: 0, carte: 0, trous: 0, px: null, df: null }); if (L.rv) Object.assign(o, { goal: null, flow: [], edit: 1, ms: ['Arène libre : invente ta mission. Touche le plan pour poser une boîte.', 'ساحة حرّة: ابتكر مهمّتك. المس المخطّط لتضع صندوقاً.'] }); return o; }
   const p = { uno: ['uno', [0, 0], {}] }, w = [], c = [], r = [], e = new Set(), back = [], front = []; let snd = 0;
   pr.p.forEach((q, i) => { const d = C[q.c]; if (d) (d.a ? front : back).push([q, d, 'c' + i]); });
   const place = (row, z, dz) => { for (let i = 0; i < row.length;) { let W = 0, n = 0; while (i + n < row.length && (n === 0 || W + row[i + n][1].w + 0.7 <= 19)) { W += row[i + n][1].w + 0.7; n++; } let x = -(W - 0.7) / 2; for (const [q, d, id] of row.slice(i, i + n)) { const X = +(x + d.w / 2).toFixed(2), o = Object.assign({}, q.o, d.a ? { back: 1 } : {}); if (q.b.length === 1) o.tag = pinT(q.b[0]); p[id] = [d.t, [X, z], o]; if (d.plus) p[id + 'm'] = [d.plus, [X, z - 4.6], { fan: 1 }]; x += d.w + 0.7; } if (row.slice(i, i + n).some(k => k[1].plus)) z += dz * 0.8; i += n; z += dz; } };

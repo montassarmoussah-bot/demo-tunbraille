@@ -56,6 +56,15 @@ const C = {
   shifter: ['Convertisseur de niveau', 'محوّل مستوى', 'puc', 'Traduit 5 V en 3,3 V, et l’inverse.', 'يترجم 5 V إلى 3,3 V والعكس.'],
   magnet: ['Électroaimant', 'مغناطيس كهربائي', 'lum', 'Attire la bille quand SIG est à HIGH.', 'يجذب الكرة عندما يكون SIG على HIGH.'],
   axis: ['Axe linéaire', 'محور خطّي', 'lum', 'Un moteur et une vis déplacent le chariot.', 'محرّك وبرغي يحرّكان العربة.'],
+  lcd: ['Écran LCD 16 × 2', 'شاشة LCD ‏16 × 2', 'lum', 'Affiche deux lignes de seize lettres, sur deux fils.', 'تعرض سطرين من ستّة عشر حرفاً بسلكين.'],
+  rtc: ['Horloge DS3231', 'ساعة DS3231', 'puc', 'Garde l’heure exacte, même quand la carte est débranchée.', 'تحفظ الوقت الدقيق حتى عندما تكون البطاقة منزوعة.'],
+  joy: ['Joystick', 'عصا التحكّم', 'cmd', 'Deux potentiomètres et un bouton sous un seul manche.', 'مقاومتان متغيّرتان وزر تحت عصا واحدة.'],
+  pir: ['Détecteur de mouvement', 'كاشف الحركة', 'cap', 'Donne HIGH quand un corps chaud bouge devant lui.', 'يعطي HIGH عندما يتحرّك جسم دافئ أمامه.'],
+  ir: ['Récepteur infrarouge', 'مستقبل الأشعّة تحت الحمراء', 'cap', 'Reçoit les ordres d’une télécommande.', 'يستقبل أوامر جهاز التحكّم عن بعد.'],
+  rfid: ['Lecteur RFID RC522', 'قارئ RFID ‏RC522', 'cap', 'Lit le numéro d’un badge sans le toucher.', 'يقرأ رقم الشارة دون أن يلمسها.'],
+  ic595: ['Puce 74HC595', 'شريحة 74HC595', 'puc', 'Commande huit sorties avec trois fils.', 'يتحكّم في ثمانية مخارج بثلاثة أسلاك.'],
+  bar8: ['Barrette de 8 LED', 'شريط 8 مصابيح', 'lum', 'Huit LED en ligne, avec leurs résistances déjà soudées.', 'ثمانية مصابيح في صفّ واحد ومقاوماتها ملحومة.'],
+  lampe: ['Ampoule', 'مصباح كهربائي', 'lum', 'Un filament chauffe et éclaire quand le courant le traverse.', 'يسخن السلك الرفيع ويضيء عندما يمرّ فيه التيار.'],
   phone: ['Téléphone', 'هاتف', 'cmd', 'Envoie des ordres par Wi-Fi ou Bluetooth.', 'يرسل الأوامر عبر Wi-Fi أو Bluetooth.'],
   sun: ['Soleil', 'الشمس', 'src', 'La source de lumière à suivre.', 'مصدر الضوء الذي نتبعه.'],
   uno: ['Arduino Uno', 'Arduino Uno', 'car', 'La carte des débuts : 14 broches numériques, 6 analogiques, 5 V.', 'بطاقة البداية: 14 منفذاً رقمياً و6 تماثلية، 5 V.'],
@@ -76,6 +85,7 @@ const T = {
   'spdt.hi': ['1 (+)', '1 (+)'], 'spdt.lo': ['0 (−)', '0 (−)'], 'spdt.out': ['sortie', 'الخرج'], 'bread.p': ['rail +', 'خط +'], 'bread.n': ['rail −', 'خط −'], 'bread.c8': ['colonne 8', 'العمود 8'], 'bread.c12': ['colonne 12', 'العمود 12'], 'bread.c13': ['colonne 13', 'العمود 13'],
   'servo.vcc': ['rouge (5 V)', 'أحمر (5 V)'], 'servo.gnd': ['marron (GND)', 'بنّي (GND)'], 'servo.sig': ['orange (signal)', 'برتقالي (إشارة)'], 'opamp.in+': ['entrée +', 'الدخل +'], 'opamp.in-': ['entrée −', 'الدخل −'], 'opamp.out': ['sortie', 'الخرج'],
   'l9110d.aia': ['A-IA', 'A-IA'], 'l9110d.aib': ['A-IB', 'A-IB'], 'l9110d.bia': ['B-IA', 'B-IA'], 'l9110d.bib': ['B-IB', 'B-IB'], 'l9110d.ma1': ['Motor A +', 'Motor A +'], 'l9110d.ma2': ['Motor A −', 'Motor A −'], 'l9110d.mb1': ['Motor B +', 'Motor B +'], 'l9110d.mb2': ['Motor B −', 'Motor B −'],
+  'joy.vcc': ['+5V', '+5V'], 'joy.x': ['VRx', 'VRx'], 'joy.y': ['VRy', 'VRy'], 'relay.com': ['COM', 'COM'], 'ir.out': ['signal', 'الإشارة'], 'rfid.vcc': ['3.3V', '3.3V'], 'lampe.+': ['vis 1', 'البرغي 1'], 'lampe.-': ['vis 2', 'البرغي 2'], ...Object.fromEntries('abcdefgh'.split('').map((l, i) => ['ic595.q' + l, ['Q' + i, 'Q' + i]])), 'ic595.q7s': ['Q7S', 'Q7S'], 'ic595.sh': ['SHCP', 'SHCP'], 'ic595.st': ['STCP', 'STCP'], ...Object.fromEntries([...Array(8)].map((_, i) => ['bar8.q' + i, ['LED ' + (i + 1), 'المصباح ' + (i + 1)]])),
   'l9110.ma': ['Motor A +', 'Motor A +'], 'l9110.mb': ['Motor A −', 'Motor A −'], 'axis.end': ['fin de course', 'قاطع نهاية الشوط']
 };
 /* lettre et couleur du module équivalent sur la SignoBoard */

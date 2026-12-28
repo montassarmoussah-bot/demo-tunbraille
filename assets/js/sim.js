@@ -137,7 +137,7 @@ def('oled', {
 def('tmp36', {           // le ventilateur refroidit le capteur : la température se régule
   t: ['vcc', 'out', 'gnd'], init: (p, S) => { p.T = S.env.temp; },
   el: p => [load('vcc', 'gnd', 1e5), V('out', 'gnd', p.ok ? 0.5 + p.T * 0.01 : 0, 100)],
-  tick(p, S, dt) { p.ok = pw(p, S); const f = p.o.fan ? clamp(S.parts[p.o.fan].w, 0, 1) * 0.75 : 0, goal = S.env.temp * (1 - f) + 22 * f; p.T += (goal - p.T) * Math.min(1, dt * 0.5); }
+  tick(p, S, dt) { p.ok = pw(p, S); const f = p.o.fan && S.parts[p.o.fan] ? clamp(S.parts[p.o.fan].w || 0, 0, 1) * 0.75 : 0, goal = S.env.temp * (1 - f) + 22 * f; p.T += (goal - p.T) * Math.min(1, dt * 0.5); }
 });
 def('soil', { t: ['gnd', 'vcc', 'out'], el: (p, S) => [load('vcc', 'gnd', 1000), V('out', 'gnd', p.ok ? (520 - 2.6 * S.env.water) / 1023 * 5 : 0, 1000)], tick(p, S) { p.ok = pw(p, S); } });
 def('uln', { t: ['in1', 'in2', 'in3', 'in4', '+', '-'], el: () => [load('+', '-', 200)], tick(p, S, dt) { stepTick(p, S, ['in1', 'in2', 'in3', 'in4'], pw(p, S, '+', '-', 4)); } });
@@ -186,7 +186,7 @@ def('l298', {
   el: p => [load('12v', 'gnd', 1000), load('5v', 'gnd', 1000), ...['ena', 'in1', 'in2', 'in3', 'in4', 'enb'].map(t => R(t, 'gnd', 1e5)), ...p.o4.map((v, i) => V('out' + (i + 1), 'gnd', v, 2))],
   tick(p, S) { const g = S.v(p.id, 'gnd'), h = t => clamp((S.v(p.id, t) - g) / 5, 0, 1), vm = S.v(p.id, '5v') - g > 4 ? Math.max(0, S.v(p.id, '12v') - g - 1) : 0; p.o4 = [1, 2, 3, 4].map(i => vm * (h('in' + i) > 0.5 ? 1 : 0) * h(i < 3 ? 'ena' : 'enb')); }
 });
-def('relay', { t: ['vcc', 'gnd', 'in'], el: () => [load('vcc', 'gnd', 400), R('in', 'gnd', 5000)], tick(p, S) { p.on = pw(p, S, 'vcc', 'gnd', 4) && S.v(p.id, 'in') - S.v(p.id, 'gnd') > 1.8; } });
+def('relay', { t: ['vcc', 'gnd', 'in', 'com', 'no', 'nc'], el: p => [load('vcc', 'gnd', 400), R('in', 'gnd', 5000), R('com', 'no', p.on ? 0.05 : OFF), R('com', 'nc', p.on ? OFF : 0.05)], tick(p, S) { p.on = pw(p, S, 'vcc', 'gnd', 4) && S.v(p.id, 'in') - S.v(p.id, 'gnd') > 1.8; } });
 def('tank', { t: [], init: p => { p.lv = 45; }, el: () => [], tick(p, S, dt) { const r = S.parts[p.o.relay]; p.fill = !!(r && r.on); p.lv = clamp(p.lv + (p.fill ? 11 : 0) * dt - S.env.use * 0.09 * dt, 0, 100); S.env.dist = 150 - 1.2 * p.lv; } });
 def('dht', { t: ['vcc', 'data', 'gnd'], el: () => [load('vcc', 'gnd', 5000)], tick(p, S) { p.ok = pw(p, S); } });
 def('shifter', { t: ['hv', 'hv1', 'hv2', 'gnd', 'lv', 'lv1', 'lv2'], el: () => [load('hv', 'gnd', 1e4), load('lv', 'gnd', 1e4)], tick(p, S) { p.ok = pw(p, S, 'hv', 'gnd', 4.2) && pw(p, S, 'lv', 'gnd', 2.7); } });
@@ -203,6 +203,29 @@ def('axis', {           // axe linéaire : position issue du pilote pas à pas
   }
 });
 ['phone', 'sun', 'deco'].forEach(n => def(n, { t: [], el: () => [] }));
+/* ------------------------------------------------------------ pièces des activités sur plaque d'essai */
+def('diode', { t: ['a', 'k'], el: () => [{ k: 'D', a: 'a', b: 'k', is: 1e-9, nvt: 1.8 * VT, rs: 0.1, id: 'i' }] });
+def('lampe', { t: ['+', '-'], el: () => [R('+', '-', 45, 'i')], tick(p) { const g = clamp(Math.abs(p.i.i || 0) / 0.19, 0, 1.1); p.on = (p.on || 0) + (g - (p.on || 0)) * 0.35; } });
+/* joystick : deux potentiomètres et un bouton vers GND */
+def('joy', { t: ['gnd', 'vcc', 'x', 'y', 'sw'], init: p => { p.o.x = p.o.x === undefined ? 0.5 : p.o.x; p.o.y = p.o.y === undefined ? 0.5 : p.o.y; }, el: p => [R('vcc', 'x', 20 + 1e4 * (1 - p.o.x)), R('x', 'gnd', 20 + 1e4 * p.o.x), R('vcc', 'y', 20 + 1e4 * (1 - p.o.y)), R('y', 'gnd', 20 + 1e4 * p.o.y), R('sw', 'gnd', p.down ? 1 : OFF)], press: 1 });
+/* détecteur de mouvement : sa sortie reste haute trois secondes après le dernier mouvement */
+def('pir', { t: ['vcc', 'out', 'gnd'], el: p => [load('vcc', 'gnd', 1e5), V('out', 'gnd', p.on ? 3.3 : 0, 1000)], tick(p, S, dt) { const x = S.env.pas, v = Math.abs(x - (p.x0 === undefined ? x : p.x0)) / Math.max(dt, 1e-3); p.x0 = x; if (v > 4 && Math.abs(x) < 90) p.vu = S.t; p.on = pw(p, S, 'vcc', 'gnd', 4.4) && p.vu !== undefined && S.t - p.vu < 3; } });
+/* récepteur infrarouge : la télécommande dépose le code de la touche */
+def('ir', { t: ['out', 'gnd', 'vcc'], init: p => { p.keys = {}; p.file = []; }, el: () => [load('vcc', 'gnd', 5000), R('vcc', 'out', 3e4)], tick(p, S) { p.ok = pw(p, S); const k = Object.keys(p.keys).find(q => p.keys[q]); if (k !== p.der) { if (k !== undefined && p.ok) { p.file.push(TELE[k]); p.vu = S.t; } p.der = k; } }, press: 21 });
+/* lecteur de badges : 3,3 V obligatoire ; S.env.badge = 0 rien, 1 le bon, 2 un autre */
+def('rfid', { t: ['sda', 'sck', 'mosi', 'miso', 'gnd', 'rst', 'vcc'], el: () => [load('vcc', 'gnd', 300)], tick(p, S) { const v = S.v(p.id, 'vcc') - S.v(p.id, 'gnd'); p.ok = v > 2.7 && v < 3.7; p.trop = v > 4; if (S.env.badge !== p.b0) { p.b0 = S.env.badge; p.neuf = S.env.badge ? 1 : 0; } } });
+/* écran 2 lignes et horloge : modules I2C, sur SDA et SCL */
+const i2cOn = (p, S, min = 4.4) => { const a = S.pinAt(p.id, 'sda'), b = S.pinAt(p.id, 'scl'), m = a && b && a.mcu === b.mcu ? a.mcu : null, i = m && (m.i2c || m.B.i2c); return m && pw(p, S, 'vcc', 'gnd', min) && i[0] === a.pin && i[1] === b.pin ? m : null; };
+def('lcd', { t: ['gnd', 'vcc', 'sda', 'scl'], el: () => [load('vcc', 'gnd', 250)], tick(p, S) { const m = i2cOn(p, S); p.src = m && m.lcd ? m.lcd : null; p.ok = pw(p, S, 'vcc', 'gnd', 4.4); } });
+def('rtc', { t: ['gnd', 'vcc', 'sda', 'scl'], init: (p, S) => { p.base = S.env.mn * 60; p.mn = S.env.mn; }, el: () => [load('vcc', 'gnd', 5000)], tick(p, S) { if (S.env.mn !== p.mn) { p.base = S.env.mn * 60 - S.t; p.mn = S.env.mn; } p.ok = !!i2cOn(p, S, 2.7); p.s = ((p.base + S.t) % 86400 + 86400) % 86400; } });
+/* 74HC595 : les bits entrent un par un, le verrou les montre ensemble */
+const Q8 = ['qa', 'qb', 'qc', 'qd', 'qe', 'qf', 'qg', 'qh'], BARRE = ['q0', 'q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7'];
+def('ic595', { t: ['qb', 'qc', 'qd', 'qe', 'qf', 'qg', 'qh', 'gnd', 'q7s', 'mr', 'sh', 'st', 'oe', 'ds', 'qa', 'vcc'], init: p => { p.reg = 0; p.sortie = 0; }, el: p => [load('vcc', 'gnd', 1e5), ...['mr', 'sh', 'st', 'oe', 'ds'].map(t => R(t, 'gnd', 1e6)), ...Q8.map((t, i) => p.vis ? V(t, 'gnd', p.sortie >> i & 1 ? p.vis : 0, 40) : R(t, 'gnd', OFF))], tick(p, S) { const g = S.v(p.id, 'gnd'), v = S.v(p.id, 'vcc') - g; p.ok = v > 2; p.vis = p.ok && S.v(p.id, 'oe') - g < v / 2 ? v : 0; if (p.ok && S.v(p.id, 'mr') - g < v / 2) p.reg = 0; } });
+def('bar8', { t: [...BARRE, 'gnd'], el: () => BARRE.map(s => ({ ...D_LED(s, 'gnd', 'red', s), rs: 470 })), tick(p) { p.seg = BARRE.map(s => clamp(Math.sqrt(Math.max(0, p.i[s] || 0) / 0.006), 0, 1)); } });
+/* code de chaque touche de la petite télécommande (norme NEC) */
+const TELE = [69, 70, 71, 68, 64, 67, 7, 21, 9, 22, 25, 13, 12, 24, 94, 8, 28, 90, 66, 82, 74];
+/* plaque d'essai d'un montage : ses bornes sont les colonnes et les rails vraiment utilisés (plaque.js) */
+def('bb', { t: null, el: () => [] });
 
 /* ------------------------------------------------------------------ cartes programmables */
 const rng = (a, b, f) => Array.from({ length: b - a + 1 }, (_, i) => f(a + i));
@@ -219,8 +242,8 @@ const BOARDS = {
 const NODE_D = { D0: 16, D1: 5, D2: 4, D3: 0, D4: 2, D5: 14, D6: 12, D7: 13, D8: 15 };
 /* nom imprimé sur la carte → numéro de broche du programme (null = alimentation) */
 function pinNum(type, t) {
-  if (/^(5V|3V3|GND\d?|VIN|VBUS|VSYS)$/.test(t)) return null;
-  const B = BOARDS[type];
+  if (/^(5V|3V3|GND\d?|VIN|VBUS|VSYS|RST|IOREF|AREF|NC)$/.test(t)) return null;
+  const B = BOARDS[type]; if (type === 'uno' && (t === 'SDA' || t === 'SCL')) return B.i2c[t === 'SDA' ? 0 : 1];      // les mêmes que A4 et A5
   if (type === 'nodemcu') return NODE_D[t] !== undefined ? NODE_D[t] : t;
   if (type === 'bluepill') { const m = /^P([ABC])(\d+)$/.exec(t); return m ? ' ABC'.indexOf(m[1]) * 100 + +m[2] : t; }      // PA0 → 100, PB9 → 209
   if (/^A\d+$/.test(t)) return B.A0 + +t.slice(1);
@@ -254,28 +277,30 @@ Object.keys(BOARDS).forEach(type => def(type, {
     if (p.B.v < 4) for (const t of p.terms) if (pinNum(type, t) !== null && S.v(p.id, t) - S.v(p.id, 'GND') > 3.7) p.hot = t;
   }
 }));
-function resetMcu(p) { p.pins = {}; p.tones = {}; p.servos = {}; p.steppers = []; p.neo = {}; p.screen = null; p.i2c = null; p.act = {}; p.rx = {}; p.now = 0; p.http = []; p.bt = []; p.led = 0; }
+function resetMcu(p) { p.pins = {}; p.tones = {}; p.servos = {}; p.steppers = []; p.neo = {}; p.screen = null; p.lcd = null; p.i2c = null; p.act = {}; p.rx = {}; p.now = 0; p.http = []; p.bt = []; p.led = 0; }
 
 /* ------------------------------------------------------------------ circuit */
 class Sim {
   /* parts : { id: [type, pos, options, …] } · wires : [[ 'a.x', 'b.y', couleur ], …] */
-  constructor(parts, wires, env) {
+  constructor(parts, wires, env, fond) {
     this.parts = {}; this.power = true; this.t = 0; this.msgs = [];
-    this.env = Object.assign({ light: 0.65, temp: 22, dist: 40, force: 0, water: 45, door: 0, car: 6, sun: 60, hum: 55, use: 40, objs: [] }, env);
+    this.env = Object.assign({ light: 0.65, temp: 22, dist: 40, force: 0, water: 45, door: 0, car: 6, sun: 60, hum: 55, use: 40, pas: -100, badge: 0, mn: 449, objs: [] }, env);
     this.wires = wires.map((w, k) => ({ k, a: w[0], b: w[1], c: w[2], on: true, i: 0 }));
     for (const id in parts) {
       const [type, , o] = parts[id], m = M[type];
       if (!m) throw new Error('composant inconnu : ' + type);
       const p = this.parts[id] = { id, type, m, o: Object.assign({}, o), i: {} };
-      p.terms = m.t ? m.t.slice() : ['5V', '3V3', 'GND'];
+      p.terms = m.t ? m.t.slice() : m.mcu ? ['5V', '3V3', 'GND'] : [];
     }
     for (const w of this.wires) for (const e of [w.a, w.b]) {
       const [id, t] = this.split(e), p = this.parts[id];
       if (!p) throw new Error('fil vers un composant absent : ' + e);
       if (!p.terms.includes(t)) { if (p.m.t) throw new Error('borne absente : ' + e); p.terms.push(t); }
     }
-    this.idx = {}; let n = 0;
-    for (const id in this.parts) for (const t of this.parts[id].terms) this.idx[id + '.' + t] = n++;
+    /* plaque d'essai : une patte et la colonne où elle est piquée ne font qu'un seul nœud (calcul bien plus court) */
+    const m = {}, pere = x => { while (m[x] !== undefined) x = m[x]; return x; }; if (fond) for (const w of this.wires) if (w.c === '-') { const a = pere(w.a), b = pere(w.b); if (a !== b) m[a] = b; }
+    this.idx = {}; let n = 0; const num = {};
+    for (const id in this.parts) for (const t of this.parts[id].terms) { const k = pere(id + '.' + t); this.idx[id + '.' + t] = num[k] === undefined ? num[k] = n++ : num[k]; }
     this.n = n; this.x = new Float64Array(n); this.avg = new Float64Array(n);
     for (const id in this.parts) { const p = this.parts[id]; if (p.m.init) p.m.init(p, this); }
     const src = Object.values(this.parts).find(p => p.terms.includes('GND') || p.terms.includes('-'));
@@ -284,13 +309,13 @@ class Sim {
   }
   split(e) { const k = e.indexOf('.'); return [e.slice(0, k), e.slice(k + 1)]; }
   v(id, t) { const k = this.idx[id + '.' + t]; return k === undefined ? 0 : this.avg[k]; }
-  at(e) { return this.avg[this.idx[e]] - this.avg[this.ref]; }
+  at(e) { const k = this.idx[e]; return k === undefined ? 0 : this.avg[k] - this.avg[this.ref]; }
   toggleWire(k, on) { const w = this.wires[k]; w.on = on === undefined ? !w.on : on; this.nets(); }
   /* ensembles de bornes reliées par des fils branchés */
   nets() {
     const f = Array.from({ length: this.n }, (_, i) => i), r = i => { while (f[i] !== i) i = f[i] = f[f[i]]; return i; };
     for (const w of this.wires) if (w.on) f[r(this.idx[w.a])] = r(this.idx[w.b]);
-    for (const id in this.parts) { const p = this.parts[id]; if (p.m.mcu) for (const t of p.terms) if (/^GND\d$/.test(t)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.GND']); }
+    for (const id in this.parts) { const p = this.parts[id]; if (p.m.mcu) for (const t of p.terms) { if (/^GND\d$/.test(t)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.GND']); const j = p.type === 'uno' && { SDA: 'A4', SCL: 'A5' }[t]; if (j && p.terms.includes(j)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.' + j]); } }
     this.net = f.map((_, i) => r(i));
   }
   sameNet(a, ta, b, tb) { return this.net[this.idx[a + '.' + ta]] === this.net[this.idx[b + '.' + tb]]; }
@@ -376,6 +401,6 @@ class Sim {
     return x;
   }
 }
-const api = { Sim, MODELS: M, BOARDS, pinNum, resetMcu, clamp };
+const api = { Sim, MODELS: M, BOARDS, pinNum, resetMcu, clamp, TELE };
 if (typeof module !== 'undefined') module.exports = api; else root.HubSim = api;
 })(typeof window !== 'undefined' ? window : globalThis);

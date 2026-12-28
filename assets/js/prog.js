@@ -1,5 +1,6 @@
 /* Hub STEM4ALL · programmer : blocs, code, départs, correction, partage ; réglages de l'éducateur · by TunBraille · Project STEM4ALL
-   Rien n'est envoyé sur internet : les programmes et les réglages restent dans le navigateur, ou voyagent dans un lien. */
+   Sans compte, rien n'est envoyé sur internet : les programmes et les réglages restent dans le navigateur, ou voyagent dans un lien.
+   Un élève entré avec sa carte garde ses programmes sur le serveur (compte.js), et les réglages viennent de son prof. */
 (function (root) {
 'use strict';
 const K = root.HubBlocs;
@@ -16,7 +17,7 @@ root.HubEduc = function (A) {
   const cfg = () => cls || (me.pin && me.here !== 0 && me.cfg) || DEF, code = (c, id) => String(1000 + hash(c.k + id) % 9000), keep = () => store.set('stem4all-educ', me);
   const clean = c => c && typeof c === 'object' && typeof c.k === 'string' ? { n: String(c.n || '').slice(0, 40), k: c.k.slice(0, 12), c: 'otl'.includes(c.c) ? c.c : 'o', d: 'vsp'.includes(c.d) ? c.d : 'v', v: ['bc', 'b', 'c'].includes(c.v) ? c.v : 'bc', a: Object.fromEntries(Object.entries(c.a || {}).filter(([i, v]) => HUB.L[i] && 'otl'.includes(v))) } : null;
   /* la correction est-elle ouverte ? o oui · t essaie d'abord · l demande le code */
-  const gate = (id, runs) => { if (!HUB.L[id] || on() || open[id]) return 'o'; const c = cfg(), p = c.a[id] || c.c; return p === 't' ? (runs ? 'o' : 't') : p; };
+  const gate = (id, runs) => { if (!HUB.L[id] || on() || A.adulte() || open[id]) return 'o'; const c = cfg(), p = c.a[id] || c.c; return p === 't' ? (runs ? 'o' : 't') : p; };
   const unlock = (id, v) => { if (v.trim() !== code(cfg(), id)) return false; open[id] = 1; store.set('stem4all-ouvert', open); return true; };
   const link = () => location.href.split('#')[0] + '#classe~' + pack(me.cfg);
   const P = { o: ['Visible', 'ظاهر'], t: ['Après un essai', 'بعد محاولة'], l: ['Fermée', 'مغلق'] }, LD = { v: ['Vierge', 'فارغ'], s: ['À compléter', 'للإكمال'], p: ['Code prêt', 'جاهز'] }, LV = { bc: ['Blocs et code', 'الكتل والبرنامج'], b: ['Blocs seulement', 'الكتل فقط'], c: ['Code seulement', 'البرنامج فقط'] };
@@ -32,7 +33,7 @@ root.HubEduc = function (A) {
     <section class="card esec"><h2>${x('Donner ces réglages aux jeunes', 'إعطاء هذه الإعدادات للشباب')}</h2><p>${x('Envoie ce lien. Le jeune l’ouvre une fois sur son appareil et rejoint la classe. Si tu changes un réglage, renvoie le lien.', 'أرسل هذا الرابط. يفتحه الشابّ مرّة على جهازه وينضمّ إلى القسم. إذا غيّرت إعداداً فأعد إرسال الرابط.')}</p><div class="bar2"><input id="elk" class="inp" readonly dir="ltr" value="${esc(link())}" aria-label="${x('Lien de la classe', 'رابط القسم')}"><button class="btn pri" data-ea="copy">${ic('copy')}${x('Copier le lien', 'انسخ الرابط')}</button></div><p class="calm">${x('Code pour quitter la classe', 'رمز مغادرة القسم')} : <span class="num" dir="ltr">${code(c, 'sortie')}</span></p>
     <label class="sw"><span>${x('Appliquer aussi sur cet appareil', 'طبّقها أيضاً على هذا الجهاز')}</span><input type="checkbox" data-eh ${me.here !== 0 ? 'checked' : ''}></label></section>
     <section class="esec2"><h2>${x('Corrections, activité par activité', 'التصحيحات، نشاطاً بنشاط')}</h2>${Object.keys(mods).filter(m => rows(m)).map(m => `<details class="card" data-em="${m}" ${opened === m ? 'open' : ''}><summary>${lx(mods[m].t)}</summary><ul class="elist">${rows(m)}</ul></details>`).join('')}</section>
-    <p class="calm">${x('Le Hub n’a pas encore de comptes : ces réglages guident la classe, mais un jeune qui sait fouiller dans le site peut retrouver une correction fermée.', 'لا توجد حسابات في المنصّة بعد: هذه الإعدادات تنظّم القسم، لكن من يعرف البحث داخل الموقع قد يجد تصحيحاً مغلقاً.')}</p></div>`;
+    <p class="calm">${x('Ces réglages guident la classe, mais un jeune qui sait fouiller dans le site peut retrouver une correction fermée.', 'هذه الإعدادات تنظّم القسم، لكن من يعرف البحث داخل الموقع قد يجد تصحيحاً مغلقاً.')} <a href="#connexion-adulte">${x('Avec un compte de prof, tu suis aussi chaque élève.', 'بحساب أستاذ يمكنك أيضاً متابعة كل تلميذ.')}</a></p></div>`;
   }
   /* rejoindre ou quitter une classe */
   function join(s) {
@@ -50,7 +51,7 @@ root.HubEduc = function (A) {
   document.addEventListener('change', e => { const D = e.target.dataset; if (D.es) { if (e.target.value) me.cfg.a[D.es] = e.target.value; else delete me.cfg.a[D.es]; keep(); $('#elk').value = link(); } else if ('eh' in D) { me.here = e.target.checked ? 1 : 0; keep(); } });
   document.addEventListener('input', e => { if (e.target.id === 'ecn') { me.cfg.n = e.target.value.trim(); keep(); $('#elk').value = link(); } });
   document.addEventListener('toggle', e => { if (e.target.dataset && e.target.dataset.em) { if (e.target.open) opened = e.target.dataset.em; else if (opened === e.target.dataset.em) opened = ''; } }, true);
-  return { page, join, act, gate, unlock, cfg, on, cls: () => cls };
+  return { page, join, act, gate, unlock, cfg, on, code, cls: () => cls, regle: c => { cls = clean(c); } };
 };
 
 /* ================================================================ onglet Programmer
@@ -78,7 +79,7 @@ root.HubProg = function (A, E) {
     ${many ? `<div class="bar2"><div class="seg" role="group" aria-label="${x('Programme de la carte', 'برنامج البطاقة')}">${f.map((q, i) => `<button data-code="${i}" aria-pressed="${i === k}" dir="ltr">${esc(q.n.replace(/\s*\(.*/, '') || 'Code ' + (i + 1))}</button>`).join('')}</div><span class="calm">${x('Une carte que tu n’as pas programmée garde le programme de démonstration.', 'البطاقة التي لم تبرمجها تحتفظ ببرنامج المثال.')}</span></div>` : ''}
     ${py() ? '' : `<div class="bar2 b3">${p ? `<button class="btn" data-ps="v">${x('Repartir de zéro', 'ابدأ من جديد')}</button>` : `<div class="ctl in"><span id="l-st">${x('Départ', 'البداية')}</span><div class="seg" role="group" aria-labelledby="l-st">${['v', 's', 'p'].map(q => `<button data-ps="${q}" aria-pressed="${rec().s === q}">${q === 'p' ? `<span data-lk>${g !== 'o' ? ic('lock') : ''}</span>` : ''}${x(...SN[q])}</button>`).join('')}</div></div><button class="btn" data-pa="sol"><span data-lk="c">${ic(g === 'o' ? 'check' : 'lock')}</span>${x('Correction', 'التصحيح')}</button>`}<span class="sp"></span><button class="btn ic" data-pa="undo" ${v === 'c' && !undo ? 'disabled' : ''} aria-label="${x('Annuler', 'تراجع')}" title="${x('Annuler', 'تراجع')}">${ic('undo', 'flip')}</button><button class="btn ic" data-pa="open" aria-label="${x('Ouvrir un fichier .ino', 'افتح ملف .ino')}" title="${x('Ouvrir un fichier .ino', 'افتح ملف .ino')}">${ic('folder')}</button><button class="btn ic" data-pa="save" aria-label="${x('Télécharger en .ino', 'نزّل بصيغة .ino')}" title="${x('Télécharger en .ino', 'نزّل بصيغة .ino')}">${ic('down')}</button><button class="btn ic" data-pa="share" aria-label="${x('Partager par un lien', 'شارك برابط')}" title="${x('Partager par un lien', 'شارك برابط')}">${ic('share')}</button><button class="btn ic" data-pa="big" aria-pressed="${big}" aria-label="${x('Agrandir', 'تكبير')}" title="${x('Agrandir', 'تكبير')}">${ic('big')}</button></div>`}
     <div class="pe" ${hide ? 'hidden' : ''}>${v === 'c' ? '' : `<div class="bx" id="bx"><p class="calm">${x('Les blocs arrivent…', 'الكتل قادمة…')}</p></div>`}${v === 'b' ? '' : `<div class="ed" id="ed"><div class="in"><div class="cur" id="cl" hidden></div><div class="ln" aria-hidden="true"></div><pre aria-hidden="true"></pre><textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" ${py() || v === 'm' ? 'readonly' : ''} aria-label="${v === 'm' ? x('Code écrit par les blocs', 'البرنامج الذي تكتبه الكتل') : x('Mon programme', 'برنامجي')}"></textarea></div></div>`}</div>${v === 'c' ? '' : `<p class="calm tipb">${x('Touche un bloc pour l’ajouter à la suite, ou glisse-le où tu veux.', 'المس كتلة لتُضاف في مكانها، أو اسحبها إلى حيث تريد.')}</p>`}<div id="cerr" role="alert"></div>
-    ${v === 'c' ? '' : `<details class="say" id="plist"><summary>${x('Mon programme en phrases', 'برنامجي في جمل')}</summary><div id="pl"></div></details>`}
+    ${v === 'c' ? '' : `<details class="say" id="plist"><summary>${x('Mon programme en phrases', 'برنامجي في جمل')}</summary><div id="pl"></div></details>`}${g === 'o' && A.explique ? A.explique() : ''}
     <div class="ser"><header><span>${x('Moniteur série', 'الشاشة التسلسلية')}</span><button id="clr">${x('Effacer', 'مسح')}</button></header><pre id="ser" tabindex="0" aria-label="${x('Messages de la carte', 'رسائل البطاقة')}"></pre></div>${c && !p ? `<p class="calm"><a href="#classe">${x('Classe', 'القسم')} <bdi>${esc(c.n || '')}</bdi></a></p>` : ''}`;
     if ($('#src')) $('#src').value = py() ? (hide ? '' : sol()) : rec().c; A.logs(); draw(); err(); if (shown) show();
   }

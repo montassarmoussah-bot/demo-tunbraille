@@ -15,7 +15,7 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 
 | Page | Lien |
 |---|---|
-| Le Hub : 80 activités Fondamentaux en 3D (électronique, Arduino, ESP32, robotique, projet robot NOQTA), programmées en blocs ou en code, 62 fiches de composants avec leur cours, atelier libre, espace éducateur et SignoBot | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Le Hub : 95 activités Fondamentaux en 3D (électronique, Arduino sur plaque d’essai, ESP32, robotique, projet robot NOQTA), programmées en blocs ou en code, 71 fiches de composants avec leur cours, atelier libre et SignoBot. Quatre espaces en mode essai : élève, prof, école, administration | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
 | Atelier SignoBot : la SignoBoard en 3D, 15 activités, et 3 niveaux sur breadboard | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
 | Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
@@ -28,7 +28,7 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 
 ## En bref
 
-**Hub numérique STEM4ALL.** Une plateforme web, avec une application PC qui marche sans internet. On y apprend la robotique, l’électronique et la programmation pas à pas : leçon lue à voix haute, câblage guidé, blocs ou code Arduino, simulation, envoi à la carte par USB, quiz. Les éducateurs y suivent leurs classes. Arabe par défaut et français, accessible au lecteur d’écran, au clavier et au contacteur.
+**Hub numérique STEM4ALL.** Une plateforme web, avec une application PC qui marche sans internet. On y apprend la robotique, l’électronique et la programmation pas à pas : leçon lue à voix haute, câblage guidé, blocs ou code Arduino, simulation, envoi à la carte par USB, quiz. Les profs et les écoles y suivent leurs classes. Arabe par défaut et français, accessible au lecteur d’écran, au clavier et au contacteur.
 
 **Kit SignoBot.** Une carte de 15 modules, la SignoBoard, sans microcontrôleur, qu’on relie à l’Arduino ou à l’ESP32 du club. Chaque module a une lettre-code en braille, reprise au-dessus de ses broches : un jeune aveugle peut câbler seul. Plaque tactile imprimée en 3D, retour par la lumière, le son et la vibration, pilote L298N pour faire rouler un robot.
 
@@ -38,6 +38,7 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 index.html, assets/      le Hub               (vient de hub-web)
 signobot/index.html      atelier SignoBot     (vient de hub-web)
 outils/                  tests et génération  (vient de hub-web)
+serveur/                 comptes des écoles   (vient de hub-web, à héberger à part)
 scenario/index.html      scénario du Hub      (vient de hub-web)
 signoboard/index.html    carte SignoBoard     (vient de signobot)
 docs/                    documentation PDF
