@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<!-- Source de docs/Hub-STEM4ALL-Documentation.pdf · by TunBraille · Project STEM4ALL
+     Pour refaire le PDF : ouvrir cette page dans Edge ou Chrome, imprimer en PDF, format A4, sans en-tête du navigateur. -->
+<html lang="fr"><head><meta charset="utf-8"><title>Hub numérique STEM4ALL · Documentation</title>
+<style>
+@page { size: A4; margin: 19mm 17mm 20mm; @bottom-left { content: "by TunBraille · Project STEM4ALL"; font: 700 8pt "Segoe UI", sans-serif; color: #14202E; } @bottom-center { content: "Hub numérique STEM4ALL · Documentation"; font: 8pt "Segoe UI", sans-serif; color: #5E6E77; } @bottom-right { content: counter(page) " / " counter(pages); font: 8pt "Segoe UI", sans-serif; color: #5E6E77; } }
+* { box-sizing: border-box; } body { margin: 0; font: 10pt/1.5 "Segoe UI", sans-serif; color: #14202E; } :root { --a: #A5531E; --l: #C9D4D6; --m: #5E6E77; }
+.sur { margin: 0; font-weight: 700; font-size: 9.5pt; color: var(--a); } h1 { margin: 4pt 0 2pt; font: 600 27pt/1.2 "Segoe UI", sans-serif; } .sous { margin: 0 0 10pt; font-size: 13pt; color: var(--m); } .de { margin: 0 0 12pt; padding-bottom: 14pt; border-bottom: 1pt solid var(--l); color: var(--m); } .de b { color: #14202E; }
+h2 { margin: 16pt 0 8pt; padding-bottom: 4pt; border-bottom: 2pt solid var(--a); font: 600 17pt/1.2 "Segoe UI", sans-serif; break-after: avoid; } h3 { margin: 12pt 0 3pt; font: 600 12pt/1.3 "Segoe UI", sans-serif; break-after: avoid; } p { margin: 0 0 6pt; } .fort { font-size: 12pt; font-weight: 600; line-height: 1.45; }
+a { color: var(--a); text-decoration: none; } .cadre { padding: 10pt 14pt; border: 1pt solid var(--l); border-radius: 8pt; background: #FAFCFB; break-inside: avoid; } .cadre h3 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; break-inside: avoid; } th, td { padding: 4.5pt 8pt 4.5pt 0; text-align: left; vertical-align: top; border-bottom: .75pt solid var(--l); } tr:last-child > * { border-bottom: 0; } thead th { color: var(--m); font-size: 9pt; } tbody th { width: 31%; font-weight: 600; } .n { width: 15%; }
+ul { margin: 0 0 4pt; padding-left: 14pt; } li { margin: 2pt 0; } li::marker { color: var(--a); } ol { margin: 0; padding: 0; list-style: none; counter-reset: e; } ol li { position: relative; margin: 4pt 0; padding-left: 21pt; counter-increment: e; } ol li::before { content: counter(e); position: absolute; left: 0; top: 1pt; width: 13pt; height: 13pt; border-radius: 50%; background: var(--a); color: #fff; font: 700 8pt/13pt "Segoe UI", sans-serif; text-align: center; }
+.tuiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6pt; margin: 6pt 0 10pt; break-inside: avoid; } .tuiles div { padding: 6pt 4pt; border: 1pt solid var(--l); border-radius: 8pt; text-align: center; color: var(--m); font-size: 8.5pt; line-height: 1.3; } .tuiles b { display: block; color: #14202E; font-size: 17pt; } .deux { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20pt; } section { break-inside: avoid; }
+</style></head><body>
+<p class="sur">Projet STEM4ALL · janvier 2027</p><h1>Hub numérique STEM4ALL</h1><p class="sous">Documentation : la plateforme web, ses utilisateurs et son état</p><p class="de"><b>by TunBraille · Project STEM4ALL</b> · Version du 1er janvier 2027</p>
+<p>Le Hub numérique est la partie logicielle du projet. Les jeunes y apprennent l’électronique, la programmation et la robotique, puis programment leur kit SignoBot. Les profs et les écoles y suivent leurs classes.</p>
+<div class="cadre"><h3>Liens</h3><table><tbody>
+<tr><th>Le Hub</th><td>113 activités en 3D, blocs et code, simulation, quiz<br><a href="https://montassarmoussah-bot.github.io/demo-tunbraille/">https://montassarmoussah-bot.github.io/demo-tunbraille/</a></td></tr>
+<tr><th>Les quatre espaces</th><td>Élève, prof, école et administration, en mode essai<br><a href="https://montassarmoussah-bot.github.io/demo-tunbraille/#connexion">https://montassarmoussah-bot.github.io/demo-tunbraille/#connexion</a></td></tr>
+<tr><th>Scénario du Hub</th><td>Profils, scénarios d’usage, maquettes, cahier des charges et recette<br><a href="https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/">https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/</a></td></tr>
+<tr><th>Kit SignoBot</th><td>La carte que le Hub programme<br><a href="https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/">https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/</a></td></tr>
+<tr><th>Projet complet</th><td>Code, tests et mode d’emploi<br><a href="https://github.com/montassarmoussah-bot/demo-tunbraille">https://github.com/montassarmoussah-bot/demo-tunbraille</a></td></tr>
+</tbody></table></div>
+<h2>Le Hub numérique</h2>
+<p class="fort">Chaque activité se fait dans un atelier en 3D : l’élève monte le circuit, écrit son programme et le voit marcher, sans matériel.</p>
+<section><h3>Ce qu’on y apprend</h3><table><thead><tr><th>Partie</th><th class="n">Activités</th><th>Contenu</th></tr></thead><tbody>
+<tr><th>Électronique de base</th><td>20</td><td>courant, résistance, LED, condensateur, transistor, minuteur 555, portes logiques</td></tr>
+<tr><th>Programmer avec Arduino</th><td>30</td><td>carte et plaque, lumière, boutons et sons, moteurs, capteurs, temps et projets</td></tr>
+<tr><th>Objets connectés avec ESP32</th><td>19</td><td>Wi-Fi, Bluetooth, écran OLED, radar, serrure, suiveur solaire</td></tr>
+<tr><th>Laboratoire robotique</th><td>11</td><td>huit cartes, liaisons entre cartes, robot à deux roues</td></tr>
+<tr><th>Rover NOQTA</th><td>15</td><td>6 activités pour construire le robot, 9 missions pour le conduire</td></tr>
+<tr><th>SignoBot</th><td>18</td><td>15 sur la carte SignoBoard, 3 sur plaque d’essai</td></tr>
+</tbody></table></section>
+<p>83 activités se montent sur une plaque d’essai dessinée à l’échelle. Le Hub a aussi 71 fiches de composants, avec un cours et un quiz, et un atelier libre où le jeune invente ses projets.</p>
+<section><h3>Le parcours du jeune</h3><ol>
+<li><b>Comprendre :</b> la leçon, lue à voix haute, et le montage terminé en 3D.</li>
+<li><b>Monter :</b> pièce par pièce, trou par trou. Le Hub guide l’élève et explique chaque erreur.</li>
+<li><b>Programmer :</b> avec des blocs, en code Arduino, ou avec les deux côte à côte.</li>
+<li><b>Tester :</b> la simulation montre les LED, le son, les moteurs et les capteurs.</li>
+<li><b>Valider :</b> un quiz, et l’activité est comptée dans son avancement.</li></ol></section>
+<section><h3>Quatre espaces</h3><table><thead><tr><th>Espace</th><th>Comment on entre</th><th>Ce qu’on y fait</th></tr></thead><tbody>
+<tr><th>Élève</th><td>le numéro de la classe et son ID, ou le QR de sa carte</td><td>reprend où il s’est arrêté, sur tout appareil</td></tr>
+<tr><th>Prof</th><td>e-mail et mot de passe</td><td>crée sa classe, donne les ID, ouvre les activités, suit la classe en direct</td></tr>
+<tr><th>École</th><td>e-mail et mot de passe</td><td>invite les profs, voit toutes ses classes, déplace un élève</td></tr>
+<tr><th>Administration</th><td>e-mail et mot de passe</td><td>crée les écoles, corrige ou cache une activité, voit des nombres, jamais un nom d’élève</td></tr>
+</tbody></table></section>
+<section><h3>Accessibilité</h3><ul><li>Objectif WCAG 2.1 niveau AA, en arabe (de droite à gauche) et en français.</li><li>Tout se fait au clavier, avec des textes prévus pour les lecteurs d’écran et une lecture à voix haute.</li><li>Réglages d’affichage : taille, contraste, espacement, grands boutons, mode calme.</li></ul></section>
+<h2>Utiliser le Hub</h2>
+<section><table><thead><tr><th>Façon, toujours gratuite</th><th>Comptes et base de données</th><th>Pour qui</th></tr></thead><tbody>
+<tr><th>Mode essai, sur GitHub</th><td>une école inventée, gardée dans le navigateur</td><td>montrer le Hub</td></tr>
+<tr><th>En ligne, chez Cloudflare</th><td>de vrais comptes, avec une base SQLite en Europe et 30 jours d’histoire</td><td>toutes les écoles</td></tr>
+<tr><th>Sur un PC du club</th><td>de vrais comptes, avec une base SQLite sur le PC</td><td>une salle, même sans internet</td></tr>
+</tbody></table></section>
+<p>La mise en ligne se fait avec <b>serveur/Mettre-en-ligne.cmd</b>, et la version PC avec <b>serveur/Demarrer-le-Hub.cmd</b>. Le mode d’emploi est dans <b>serveur/LISEZMOI.md</b>.</p>
+<section><h3>Ce que la base garde</h3><div class="deux"><ul><li>De l’élève : prénom, ID, avancement, programmes et réglages d’affichage.</li><li>De l’adulte : nom, e-mail et mot de passe transformé, que personne ne peut lire.</li></ul><ul><li>Jamais le nom de famille, l’adresse, le téléphone ou la photo d’un élève.</li><li>Une école arrêtée garde ses données, mais personne ne peut y entrer.</li></ul></div></section>
+<section><h3>Technique</h3><ul><li>Pages en HTML, CSS et JavaScript, sans étape de fabrication. Three.js pour la 3D, Blockly pour les blocs.</li><li>Les mêmes règles de comptes partout, sur un PC comme en ligne.</li><li>Pensé pour les PC modestes des clubs : Windows 10, 4 Go de mémoire.</li></ul></section>
+<section><h3>Où en est le projet</h3><div class="tuiles"><div><b>113</b>activités</div><div><b>83</b>montages sur plaque d’essai</div><div><b>71</b>fiches de composants</div><div><b>4</b>espaces avec comptes</div><div><b>4 461</b>vérifications automatiques</div></div>
+<p>Le dossier pour les prestataires est prêt : 7 profils, 7 scénarios d’usage, 11 écrans maquettés, 61 exigences et 10 tests de recette.</p>
+<p><b>Il reste à faire :</b> des essais dans une vraie classe, sur un vrai téléphone et avec un vrai lecteur d’écran ; la relecture de l’arabe par un enseignant ; l’envoi du programme à la carte par USB, qui est encore simulé ; l’application PC pour travailler sans internet avec la carte.</p></section>
+</body></html>
