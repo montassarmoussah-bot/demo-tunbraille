@@ -57,24 +57,39 @@ async function page(req, env, u) {
 }
 
 /* ================================================================ la base
-   L'offre gratuite compte les lignes lues et écrites. La mémoire évite de relire ce qui n'a pas changé, et d'écrire chaque « je suis là ». */
+   L'offre gratuite compte les lignes lues et écrites. La mémoire évite de relire ce qui n'a pas changé, et de réécrire un élève à chaque
+   « je suis là » ou à chaque envoi de son travail : sa présence, son dernier passage et le poids de ses programmes attendent ici, trois
+   minutes au plus. Si l'objet s'endort avant, rien d'important n'est perdu. */
+const ATTEND = { direct: ['v'], eleve: ['vu', 'poids'] };      // le premier champ est une heure
 export function avecMemoire(b) {
-  const vu = { avance: new Map(), eleve: new Map(), classe: new Map() }, direct = new Map(), vide = t => { if (vu[t]) vu[t].clear(); };
-  const copie = l => ({ ...l });
+  const copie = l => ({ ...l }), nul = v => v === undefined ? null : v, pareil = (a, l, sauf) => Object.keys({ ...a, ...l }).every(k => sauf.includes(k) || nul(a[k]) === nul(l[k]));
+  const listes = { avance: new Map(), eleve: new Map(), classe: new Map() };      // listes déjà lues : une classe, ses élèves, leurs activités
+  const lignes = { direct: new Map(), eleve: new Map() };                         // lignes à jour : { l, la ligne ; v, l'heure de sa dernière écriture }
+  const heure = (t, l) => l && l[ATTEND[t][0]] || 0, range = () => { for (const t in lignes) for (const e of lignes[t].values()) if (heure(t, e.l) > e.v) { b.mets(t, e.l); e.v = heure(t, e.l); } };
+  let avant = null; const note = (t, id) => { if (avant) { const e = lignes[t].get(id); avant.push([t, id, e && copie(e)]); } };
   /* les totaux de l'administration relisent toutes les activités de tous les élèves : ils servent cinq minutes */
   const totaux = new Map(), recent = (k, f) => { const o = totaux.get(k), t = Date.now(); if (o && t - o.t < 5 * MIN) return o.v; const v = f(); totaux.set(k, { t, v }); return v; };
   return {
-    ...b,
+    ...b, range,
     groupe: (t, ...q) => copie(recent([t, ...q].join('|'), () => b.groupe(t, ...q))), nombre: (t, c, v) => c === 'fait' || c === 'k' ? recent(`${t}|${c}|${v}`, () => b.nombre(t, c, v)) : b.nombre(t, c, v),
-    un: (t, id) => { if (t !== 'direct') return b.un(t, id); if (!direct.has(id)) { const l = b.un(t, id); direct.set(id, { l, v: l ? l.v : 0 }); } const d = direct.get(id); return d.l ? copie(d.l) : null; },
-    par: (t, c, v) => { const M = vu[t]; if (!M) return b.par(t, c, v); const k = `${c}|${v}`; if (!M.has(k)) { if (M.size > 2000) M.clear(); M.set(k, b.par(t, c, v)); } return M.get(k).map(copie); },
-    mets: (t, l) => {
-      if (t === 'direct') { const o = direct.get(l.id), e = !o || !o.l || ['a', 'e', 'f', 'd'].some(k => o.l[k] !== l[k]) || l.v - o.v > 3 * MIN; if (e) b.mets(t, l); direct.set(l.id, { l: copie(l), v: e ? l.v : o.v }); return; }
-      if (t === 'avance') vu.avance.delete(`eleve|${l.eleve}`); else vide(t); b.mets(t, l);
+    tout: t => { if (lignes[t]) range(); return b.tout(t); },
+    un: (t, id) => {
+      const M = lignes[t]; if (!M) return b.un(t, id); let e = M.get(id);
+      if (!e) { if (M.size > 3000 && !avant) { range(); M.clear(); } const l = b.un(t, id); M.set(id, e = { l, v: heure(t, l) }); } return e.l ? copie(e.l) : null;
     },
-    ote: (t, c, v) => { if (t === 'direct') { if (c === 'id') direct.delete(v); else direct.clear(); } vide(t); b.ote(t, c, v); },
-    perime: (t, c, v) => { if (t === 'direct') direct.clear(); vide(t); b.perime(t, c, v); },
-    tx: f => { try { return b.tx(f); } catch (e) { Object.keys(vu).forEach(vide); direct.clear(); throw e; } }      // tout est annulé : la mémoire aussi
+    par: (t, c, v) => {
+      const M = listes[t], k = `${c}|${v}`; if (!M) return b.par(t, c, v); if (!M.has(k)) { if (M.size > 2000) M.clear(); M.set(k, b.par(t, c, v)); }
+      return M.get(k).map(l => { const e = lignes[t] && lignes[t].get(l.id); return copie(e && e.l || l); });
+    },
+    mets: (t, l) => {
+      const M = lignes[t]; if (!M) { if (t === 'avance') listes.avance.delete(`eleve|${l.eleve}`); else if (listes[t]) listes[t].clear(); b.mets(t, l); return; }
+      const e = M.get(l.id); note(t, l.id); if (e && e.l && heure(t, l) - e.v < 3 * MIN && pareil(e.l, l, ATTEND[t])) { e.l = copie(l); return; }
+      b.mets(t, l); M.set(l.id, { l: copie(l), v: heure(t, l) }); if (listes[t]) listes[t].clear();
+    },
+    ote: (t, c, v) => { if (lignes[t]) { if (c === 'id') { note(t, v); lignes[t].delete(v); } else { range(); lignes[t].clear(); } } if (listes[t]) listes[t].clear(); b.ote(t, c, v); },
+    perime: (t, c, v) => { if (lignes[t]) { range(); lignes[t].clear(); } if (listes[t]) listes[t].clear(); b.perime(t, c, v); },
+    /* si tout est annulé dans la base, la mémoire revient en arrière aussi */
+    tx: f => { if (avant) return f(); avant = []; try { return b.tx(f); } catch (e) { avant.reverse().forEach(([t, id, o]) => { if (o) lignes[t].set(id, o); else lignes[t].delete(id); }); Object.values(listes).forEach(M => M.clear()); throw e; } finally { avant = null; } }
   };
 }
 
@@ -89,7 +104,8 @@ export class Base {
     /* mot de passe perdu par toute l'équipe : HUB_SECOURS contient l'e-mail du compte ; un nouveau lien sort une seule fois dans le journal */
     this.aide = env.HUB_SECOURS && lis('secours') !== env.HUB_SECOURS ? env.HUB_SECOURS : ''; this.aidee = () => garde('secours', env.HUB_SECOURS); if (!env.HUB_SECOURS && lis('secours')) garde('secours', '');
     const t = Date.now(), freins = sql('SELECT k, v, fin FROM reste WHERE fin > ?', [t]).map(l => [l.k.slice(6), { n: Number(l.v), fin: l.fin }]); if (sql('SELECT COUNT(*) n FROM reste WHERE fin <= ?', [t])[0].n) sql('DELETE FROM reste WHERE fin <= ?', [t]);
-    this.noyau = Noyau(avecMemoire(b), {
+    const memoire = avecMemoire(b); this.range = memoire.range;
+    this.noyau = Noyau(memoire, {
       hache: async x => hex(await sha(x)),
       /* le navigateur a déjà transformé le mot de passe 600 000 fois (compte.js) : ici, une empreinte suffit, et le temps de calcul gratuit aussi */
       derive: async (x, sel) => hex(await sha(`hub|${sel}|${x}`)),
@@ -100,8 +116,8 @@ export class Base {
     });
   }
   async fetch(req) {
-    /* sans demande pendant 10 secondes, la mémoire s'efface ; ce minuteur vide la garde deux minutes, le temps d'une séance calme */
-    clearTimeout(this.veille); this.veille = setTimeout(() => {}, 2 * MIN);
+    /* sans demande pendant 10 secondes, l'objet s'endort et oublie tout ; ce minuteur le garde éveillé une minute, puis écrit ce qui attend */
+    clearTimeout(this.veille); this.veille = setTimeout(() => { try { this.range(); } catch (e) { console.error('rangement', e && e.message); } }, MIN);
     const chemin = new URL(req.url).pathname.slice(1);
     try {
       let q = {}; if (req.method !== 'GET') { const t = await req.text(); if (t) try { q = JSON.parse(t); } catch (e) { throw new Refus(400, 'json'); } }

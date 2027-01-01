@@ -221,6 +221,7 @@ function Noyau(base, O) {
     const sel = nid() + nid(), cle = await O.derive(secret(c.q.passe, a.mail), sel); base.tx(() => { base.mets('compte', { ...base.un('compte', a.id), sel, cle }); base.par('session', 'sujet', a.id).forEach(s => { if (s.id !== c.qui.session) base.ote('session', 'id', s.id); }); }); return {};
   });
   route('POST', 'moi/images', 'eleve', async c => { const e = c.qui.e, k = 'img:' + e.id; frein(k, 5); if (!egal(await O.hache(e.sel + ':' + troisImages(c.q.anciennes)), e.images)) { rate(k); non(401, 'images', {}); } const sel = nid() + nid(), h = await O.hache(sel + ':' + troisImages(c.q.images)); base.mets('eleve', { ...base.un('eleve', e.id), sel, images: h }); return {}; });
+  const consignes = c => ({ regle: JSON.parse(c.qui.c.regle), classe: c.qui.c.nom, numero: c.qui.c.numero });
   route('PUT', 'moi/travail', 'eleve', c => base.tx(() => {
     const e = base.un('eleve', c.qui.id), t = now(); let n = base.nombre('travail', 'eleve', e.id), pris = 0;
     for (const x of (Array.isArray(c.q.e) ? c.q.e : []).slice(0, 600)) {
@@ -229,14 +230,16 @@ function Noyau(base, O) {
       if (!Object.prototype.hasOwnProperty.call(CLES, k) || !/^[\w/-]{0,40}$/.test(i)) continue; const v = x.v == null ? null : JSON.stringify(k === 'affichage' ? affichage(x.v) : x.v); if (v && v.length > CLES[k]) { c.gros = true; continue; }
       const id = `${e.id}|${k}|${i}`, o = base.un('travail', id); if (o && o.m > m) continue; if (!o && ++n > MAX.entrees) non(413, 'plein'); e.poids = Math.max(0, (e.poids || 0) + (v ? v.length : 0) - (o && o.v ? o.v.length : 0)); if (e.poids > MAX.poids) non(413, 'plein'); base.mets('travail', { id, eleve: e.id, k, i, v, m }); pris++;      // la version la plus récente gagne
     }
-    base.mets('eleve', { ...e, vu: t }); return { pris, gros: !!c.gros, faites: e.faites || 0 };
+    /* un envoi de travail vaut un « je suis là » : même présence, même réponse */
+    const d = base.un('direct', e.id); if (d) base.mets('direct', { ...d, v: t });
+    base.mets('eleve', { ...e, vu: t }); return { pris, gros: !!c.gros, faites: e.faites || 0, ...consignes(c) };
   }));
   /* « je suis là, sur telle activité, à telle étape » : c'est ce que le prof voit en direct ; la réponse rapporte ses réglages */
   route('POST', 'moi/signal', 'eleve', c => base.tx(() => {
     const e = c.qui.e, t = now(), a = ACT.test(c.q.a) ? c.q.a : '', p = /^[a-z]$/.test(c.q.e) ? c.q.e : '', d = base.un('direct', e.id), id = `${e.id}|${a}`, av = a && base.un('avance', id), suite = d && d.a === a && d.e === p && t - d.v < 2 * ABSENT;
     base.mets('direct', { id: e.id, a, e: p, f: av && av.fait ? 1 : 0, d: suite ? d.d : t, v: t });
     if (a && !av) base.mets('avance', { id, eleve: e.id, activite: a, fait: 0, etape: p, note: '{}', debut: t, vu: t }); else if (a && av.etape !== p) base.mets('avance', { ...av, etape: p, vu: t });
-    if (t - (e.vu || 0) > 5 * MIN || a && e.dernier !== a) base.mets('eleve', { ...base.un('eleve', e.id), vu: t, dernier: a || e.dernier }); return { regle: JSON.parse(c.qui.c.regle), classe: c.qui.c.nom, numero: c.qui.c.numero };
+    if (t - (e.vu || 0) > 5 * MIN || a && e.dernier !== a) base.mets('eleve', { ...base.un('eleve', e.id), vu: t, dernier: a || e.dernier }); return consignes(c);
   }));
 
   /* --- le prof et l'école : classes et élèves */
