@@ -10,7 +10,7 @@
 'use strict';
 { const [a, b] = process.versions.node.split('.').map(Number); if (a < 22 || a === 22 && b < 13) { console.error(`Il faut Node.js 24 (ici : ${process.versions.node}). Installe-le depuis https://nodejs.org`); process.exit(1); } }
 const http = require('node:http'), fs = require('node:fs'), path = require('node:path'), os = require('node:os'), crypto = require('node:crypto'), zlib = require('node:zlib');
-const { Noyau, Refus, TABLES } = require('../assets/js/noyau.js'), ouvreBase = require('./base.js');
+const { Noyau, Refus, TABLES } = require('../assets/js/noyau.js'), ouvreBase = require('./base.js'), { scripts, regle } = require('./securite.js');
 const RACINE = path.join(__dirname, '..'), PUBLIC = ['assets', 'scenario', 'signobot', 'docs'];      // jamais serveur/, outils/ ni .git
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.json': 'application/json; charset=utf-8', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.woff2': 'font/woff2', '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8' };
 const MAX = 1e6;
@@ -59,11 +59,7 @@ function cree(o = {}) {
     if (c === '/' || c === '/index.html') return path.join(RACINE, 'index.html'); const a = c.split('/').filter(Boolean); if (!PUBLIC.includes(a[0])) return null;
     const f = path.join(RACINE, ...a); return f.startsWith(RACINE + path.sep) ? f : null;
   }
-  const securite = html => {
-    /* seuls les scripts écrits dans la page passent : on calcule leur empreinte */
-    const h = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m => m[1]).concat([...html.matchAll(/\son\w+="([^"]*)"/g)].map(m => m[1])).map(s => `'sha256-${crypto.createHash('sha256').update(s.replace(/\r\n?/g, '\n')).digest('base64')}'`);      // le navigateur lit toujours les fins de ligne en \n
-    return `default-src 'self'; script-src 'self' https://cdn.jsdelivr.net${h.length ? " 'unsafe-hashes' " + h.join(' ') : ''}; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.jsdelivr.net; media-src 'self' https://cdn.jsdelivr.net; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'`;
-  };
+  const securite = html => regle(scripts(html).map(s => crypto.createHash('sha256').update(s).digest('base64')));
   function charge(f, st) {
     const cle = f + st.mtimeMs, d = cache.get(cle); if (d) return d; let b = fs.readFileSync(f); const ext = path.extname(f).toLowerCase(), h = { 'Content-Type': TYPES[ext] || 'application/octet-stream' };
     if (ext === '.html') { let s = b.toString('utf8'); if (f === path.join(RACINE, 'index.html')) s = s.replace('<html ', '<html data-serveur="1" '); b = Buffer.from(s); h['Content-Security-Policy'] = securite(s); h['X-Frame-Options'] = 'DENY'; }

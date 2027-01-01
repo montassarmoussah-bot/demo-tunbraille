@@ -20,6 +20,18 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 | Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
 
+## Utiliser le Hub
+
+Trois façons, toutes gratuites :
+
+| Façon | Comment | Comptes |
+|---|---|---|
+| Essayer | ouvrir https://montassarmoussah-bot.github.io/demo-tunbraille/ | une école inventée |
+| En ligne, pour toutes les écoles | un compte gratuit Cloudflare, puis double-cliquer sur `serveur/Mettre-en-ligne.cmd` | de vrais comptes, avec une base SQLite chez Cloudflare |
+| Sur un PC du club, même sans internet | double-cliquer sur `serveur/Demarrer-le-Hub.cmd` | de vrais comptes, avec une base SQLite sur le PC |
+
+Pour tout récupérer : bouton vert « Code », puis « Download ZIP ». Le mode d’emploi complet est dans [serveur/LISEZMOI.md](serveur/LISEZMOI.md).
+
 ## Documentation
 
 - [Les deux projets](docs/SignoBot-Hub-STEM4ALL-Documentation.pdf)
@@ -38,7 +50,7 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 index.html, assets/      le Hub               (vient de hub-web)
 signobot/index.html      atelier SignoBot     (vient de hub-web)
 outils/                  tests et génération  (vient de hub-web)
-serveur/                 comptes des écoles   (vient de hub-web, à héberger à part)
+serveur/, wrangler.jsonc comptes et base      (vient de hub-web)
 scenario/index.html      scénario du Hub      (vient de hub-web)
 signoboard/index.html    carte SignoBoard     (vient de signobot)
 docs/                    documentation PDF
