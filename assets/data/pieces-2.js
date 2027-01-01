@@ -502,8 +502,8 @@ tmp36: {
   ],
   e: ['Monté à l’envers, il devient brûlant en quelques secondes. Coupe l’alimentation avant de le toucher.',
     'إذا وُصّل بالمقلوب يصبح حارقاً خلال ثوانٍ. اقطع التغذية قبل لمسه.'],
-  t: ['Une demi-lune avec trois pattes, la même forme que le transistor. Range-les dans deux boîtes différentes avec une étiquette en braille.',
-    'نصف قمر بثلاث سيقان، بشكل الترانزستور نفسه. احفظهما في علبتين مختلفتين عليهما بطاقة برايل.'],
+  t: ['Une demi-lune avec trois pattes, la même forme que le transistor. Range-les dans deux boîtes différentes avec une étiquette en relief.',
+    'نصف قمر بثلاث سيقان، بشكل الترانزستور نفسه. احفظهما في علبتين مختلفتين عليهما بطاقة بارزة.'],
   z: [
     [['La sortie donne 700 mV. Il fait :', 'الخرج يعطي 700 mV. الحرارة:'], ['7 °C', '20 °C', '70 °C'], 1, ['{(700 − 500) ÷ 10 = 20 °C}', '{(700 − 500) ÷ 10 = 20 °C}']],
     [['Combien de millivolts en plus par degré ?', 'كم ميلي فولت إضافياً لكل درجة؟'], ['1 mV', '10 mV', '500 mV'], 1, ['10 mV par degré. Les 500 mV sont le point de départ, à 0 °C.', '10 mV لكل درجة. أما 500 mV فهي نقطة البداية عند 0 °C.']]

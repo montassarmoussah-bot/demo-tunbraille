@@ -6,7 +6,7 @@
 'use strict';
 const MIN = 6e4, HEURE = 36e5, JOUR = 864e5;
 const ABSENT = 90e3, BLOQUE = 10 * MIN;          // sans signal : absent · même étape plus longtemps : bloqué
-const ESSAIS = 5, PAUSE = 10 * MIN;              // images fausses avant que la carte se repose
+const ESSAIS = 5, PAUSE = 10 * MIN;              // images fausses avant que l'ID se repose
 const MAX = { eleves: 60, classes: 40, entrees: 900, poids: 6e6 };
 
 /* tables ; l'identifiant est toujours « id » · index : ! veut dire unique */
@@ -14,8 +14,8 @@ const TABLES = {
   ecole: { champs: 'nom ville actif cree', index: '' },
   compte: { champs: 'role ecole nom mail sel cle actif cree vu', index: 'mail! ecole role' },
   invite: { champs: 'compte sorte fin', index: 'compte' },
-  classe: { champs: 'ecole prof nom salle regle filles garcons ages cree', index: 'salle! ecole prof' },
-  eleve: { champs: 'classe ecole nom carte qr sel images essais bloque faites poids dernier cree vu', index: 'carte! classe ecole' },
+  classe: { champs: 'ecole prof nom numero regle filles garcons ages cree', index: 'numero! ecole prof' },
+  eleve: { champs: 'classe ecole nom ident qr sel images essais bloque faites poids dernier cree vu', index: 'ident! classe ecole' },
   avance: { champs: 'eleve activite fait etape note debut vu', index: 'eleve activite' },
   direct: { champs: 'a e f d v', index: '' },
   travail: { champs: 'eleve k i v m', index: 'eleve' },
@@ -24,23 +24,15 @@ const TABLES = {
   journal: { champs: 'quand qui quoi sur', index: '' }
 };
 
-/* ---------------------------------------------------------------- codes de salle et de carte
-   Une lettre, un chiffre, une lettre, un chiffre : K7M4. Pas de lettre de A à J, car en braille elles ressemblent aux chiffres.
-   On accepte aussi ce qui sort d'un clavier arabe, ou des touches é " ' ( - è _ ç quand on oublie la majuscule. */
-const LETTRES = 'KLMNPRSTVXY', CHIFFRES = '23456789', ARABE = '٠١٢٣٤٥٦٧٨٩';
-const CLAVIER = { 'ن': 'K', 'م': 'L', 'ة': 'M', 'ك': 'M', 'ى': 'N', 'ح': 'P', 'ق': 'R', 'س': 'S', 'ف': 'T', 'ر': 'V', 'ء': 'X', 'غ': 'Y' };
-const RANGEE = { '&': '1', 'É': '2', '"': '3', "'": '4', '’': '4', '(': '5', '-': '6', 'È': '7', '_': '8', 'Ç': '9', 'À': '0' };
+/* ---------------------------------------------------------------- les deux numéros de l'élève
+   4 chiffres pour la classe, écrits au tableau ; 6 chiffres pour son ID, donné par le prof, qui ne change pas.
+   On accepte les chiffres arabes, et les touches é " ' ( - è _ ç à quand on oublie la majuscule sur un clavier français. */
+const CLASSE = 4, IDENT = 6, ARABES = '٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹', RANGEE = { '&': '1', 'é': '2', '"': '3', "'": '4', '’': '4', '(': '5', '-': '6', 'è': '7', '_': '8', 'ç': '9', 'à': '0' };
 function lis(s) {
-  let r = '';
-  for (let c of String(s == null ? '' : s).slice(0, 40).toUpperCase()) {
-    if (ARABE.includes(c)) c = String(ARABE.indexOf(c));
-    if (r.length % 2) c = RANGEE[c] || { S: '5', Z: '2', B: '8', G: '6' }[c] || c;
-    else c = CLAVIER[c] || { 5: 'S', 1: 'L', I: 'L' }[c] || c;
-    if (/[A-Z0-9]/.test(c)) r += c;
-  }
-  return r;
+  const t = String(s == null ? '' : s).slice(0, 40).toLowerCase().replace(/[٠-٩۰-۹]/g, c => ARABES.indexOf(c) % 10), d = /\d/.test(t);
+  return [...t].map(c => /\d/.test(c) ? c : c === '-' && d ? '' : RANGEE[c] || '').join('');      // dans « 204-817 », le tiret n'est pas un 6
 }
-const joli = c => String(c).replace(/(..)(?=.)/g, '$1 ');
+const joli = n => String(n).replace(/^(\d{3})(\d{3})$/, '$1 $2');
 
 /* ---------------------------------------------------------------- vérifier ce qui arrive */
 class Refus extends Error { constructor(statut, quoi, plus) { super(quoi); this.statut = statut; this.quoi = quoi; this.plus = plus || {}; } }
@@ -59,14 +51,14 @@ const ACT = /^(M\d{1,2}-A\d{2}|SB-\d{2})$/, MODULE = /^(M\d{1,2}|SB)$/;
 const troisImages = v => { const a = Array.isArray(v) ? [...new Set(v.map(Number))].sort() : []; if (a.length !== 3 || a.some(n => !Number.isInteger(n) || n < 0 || n > 8)) non(400, 'saisie', { champ: 'images' }); return a.join(','); };
 const egal = (a, b) => { a = String(a); b = String(b); let d = a.length ^ b.length; for (let i = 0; i < a.length; i++) d |= a.charCodeAt(i) ^ b.charCodeAt(i % (b.length || 1)); return d === 0; };
 
-/* réglages d'une classe · d départ · c correction · v vues · a correction par activité · f fermé (1) ou ouvert (0), par module ou par activité */
+/* réglages d'une classe · d départ · c correction · v vues · i 3 images secrètes en plus de l'ID · a correction par activité · f fermé (1) ou ouvert (0), par module ou par activité */
 function reglage(r, k) {
   const o = r && typeof r === 'object' ? r : {}, trie = (s, ok) => Object.fromEntries(Object.entries(s && typeof s === 'object' ? s : {}).filter(([i, v]) => ok(i, v)).slice(0, 400));
-  return { k, d: ['v', 's', 'p'].includes(o.d) ? o.d : 'v', c: ['o', 't', 'l'].includes(o.c) ? o.c : 'o', v: ['bc', 'b', 'c'].includes(o.v) ? o.v : 'bc', a: trie(o.a, (i, v) => ACT.test(i) && ['o', 't', 'l'].includes(v)), f: trie(o.f, (i, v) => (ACT.test(i) || MODULE.test(i)) && (v === 0 || v === 1)) };
+  return { k, d: ['v', 's', 'p'].includes(o.d) ? o.d : 'v', c: ['o', 't', 'l'].includes(o.c) ? o.c : 'o', v: ['bc', 'b', 'c'].includes(o.v) ? o.v : 'bc', i: o.i === 1 ? 1 : 0, a: trie(o.a, (i, v) => ACT.test(i) && ['o', 't', 'l'].includes(v)), f: trie(o.f, (i, v) => (ACT.test(i) || MODULE.test(i)) && (v === 0 || v === 1)) };
 }
 const ferme = (r, id) => { const f = r && r.f || {}; return !!(f[id] !== undefined ? f[id] : f[id.split('-')[0]]); };
 
-/* affichage gardé avec la carte : des réglages, jamais le nom d'un profil, qui dirait quelque chose de la santé de l'élève */
+/* affichage gardé avec l'ID : des réglages, jamais le nom d'un profil, qui dirait quelque chose de la santé de l'élève */
 const AFF = { fs: v => [16, 18, 20, 23, 26].includes(v), color: v => ['auto', 'light', 'dark', 'contrast', 'gray', 'soft'].includes(v), rate: v => [0.75, 1, 1.25].includes(v) };
 ['tts', 'spacing', 'dys', 'links', 'tap', 'cursor', 'guide', 'mask', 'focus', 'calm'].forEach(k => { AFF[k] = v => v === 0 || v === 1; });
 const affichage = v => Object.fromEntries(Object.entries(v && typeof v === 'object' ? v : {}).filter(([k, x]) => AFF[k] && AFF[k](x)));
@@ -102,12 +94,13 @@ function Noyau(base, O) {
   const now = () => O.maintenant ? O.maintenant() : Date.now();
   const tire = s => { const max = 256 - 256 % s.length; for (;;) { const b = O.hasard(1)[0]; if (b < max) return s[b % s.length]; } }, mot = (n, s) => Array.from({ length: n }, () => tire(s)).join('');
   const nid = (n = 12) => mot(n, 'abcdefghijkmnpqrstuvwxyz23456789'), jeton = () => mot(40, 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789');
-  function code(paires, t, champ) { for (let e = 0; ; e++) { const n = paires + (e > 200 ? 1 : 0); let c = ''; for (let i = 0; i < n; i++) c += tire(LETTRES) + tire(CHIFFRES); if (!base.par(t, champ, c).length) return c; } }
+  /* un numéro libre, sans 1111 ni 1234 ; un chiffre de plus si la place manque */
+  function numero(n, t, champ) { for (let e = 0; ; e++) { let c = tire('123456789'); while (c.length < n + (e > 300 ? 1 : 0)) c += tire('0123456789'); if (!/^(\d)\1+$/.test(c) && !'0123456789876543210'.includes(c) && !base.par(t, champ, c).length) return c; } }
 
   /* --- freins : trop d'erreurs de suite, on fait attendre */
   const freins = new Map();
-  function frein(cle, max) { const f = freins.get(cle), t = now(); if (f && f.fin > t && f.n >= max) non(429, 'trop', { attente: Math.ceil((f.fin - t) / 1000) }); }
-  function rate(cle) { const f = freins.get(cle), t = now(); if (!f || f.fin <= t) freins.set(cle, { n: 1, fin: t + PAUSE }); else f.n++; if (freins.size > 5000) for (const [k, v] of freins) if (v.fin <= t) freins.delete(k); }
+  function frein(cle, max, quoi) { const f = freins.get(cle), t = now(); if (f && f.fin > t && f.n >= max) non(429, quoi || 'trop', quoi ? {} : { attente: Math.ceil((f.fin - t) / 1000) }); }
+  function rate(cle, duree = PAUSE) { const f = freins.get(cle), t = now(); if (!f || f.fin <= t) freins.set(cle, { n: 1, fin: t + duree }); else f.n++; if (freins.size > 5000) for (const [k, v] of freins) if (v.fin <= t) freins.delete(k); }
 
   /* --- qui demande ? */
   async function qui(j) {
@@ -119,7 +112,7 @@ function Noyau(base, O) {
   }
   function identite(q) {
     if (q.role !== 'eleve') return { role: q.role, id: q.id, nom: q.a.nom, mail: q.a.mail, ecole: q.k ? { id: q.k.id, nom: q.k.nom } : null };
-    const p = q.c.prof && base.un('compte', q.c.prof); return { role: 'eleve', id: q.id, nom: q.e.nom, classe: { nom: q.c.nom, salle: q.c.salle }, ecole: { nom: q.k.nom }, prof: p ? p.nom : '', regle: JSON.parse(q.c.regle), faites: q.e.faites };
+    const p = q.c.prof && base.un('compte', q.c.prof); return { role: 'eleve', id: q.id, nom: q.e.nom, classe: { nom: q.c.nom, numero: q.c.numero }, ecole: { nom: q.k.nom }, prof: p ? p.nom : '', regle: JSON.parse(q.c.regle), faites: q.e.faites };
   }
   let menage = 0;
   async function ouvre(c, sorte, sujet) {
@@ -162,15 +155,15 @@ function Noyau(base, O) {
 
   /* --- la classe vue par le prof et par l'école */
   const nomProf = id => { const p = id && base.un('compte', id); return p ? { id: p.id, nom: p.nom } : null; };
-  function resume(l, t) { const E = base.par('eleve', 'classe', l.id), S = E.map(e => etat(base.un('direct', e.id), t)); return { id: l.id, nom: l.nom, salle: l.salle, prof: nomProf(l.prof), eleves: E.length, faites: E.reduce((n, e) => n + (e.faites || 0), 0), presents: S.filter(s => s !== 'absent').length, bloques: S.filter(s => s === 'bloque').length }; }
+  function resume(l, t) { const E = base.par('eleve', 'classe', l.id), S = E.map(e => etat(base.un('direct', e.id), t)); return { id: l.id, nom: l.nom, numero: l.numero, prof: nomProf(l.prof), eleves: E.length, faites: E.reduce((n, e) => n + (e.faites || 0), 0), presents: S.filter(s => s !== 'absent').length, bloques: S.filter(s => s === 'bloque').length }; }
   const parNom = (a, b) => a.nom.localeCompare(b.nom, 'fr', { numeric: true });
   function classe(l) {
-    const t = now(), E = base.par('eleve', 'classe', l.id).sort(parNom).map(e => { const d = base.un('direct', e.id), av = {}; base.par('avance', 'eleve', e.id).forEach(a => { av[a.activite] = a.fait ? 2 : 1; }); return { id: e.id, nom: e.nom, carte: e.carte, qr: e.qr, images: !!e.images, repos: e.bloque > t, faites: e.faites || 0, dernier: e.dernier || '', vu: e.vu || 0, etat: etat(d, t), a: d ? d.a : '', e: d ? d.e : '', d: d ? d.d : 0, av }; });
-    return { id: l.id, nom: l.nom, salle: l.salle, prof: nomProf(l.prof), regle: JSON.parse(l.regle), filles: l.filles || 0, garcons: l.garcons || 0, ages: l.ages || '', eleves: E, t };
+    const t = now(), E = base.par('eleve', 'classe', l.id).sort(parNom).map(e => { const d = base.un('direct', e.id), av = {}; base.par('avance', 'eleve', e.id).forEach(a => { av[a.activite] = a.fait ? 2 : 1; }); return { id: e.id, nom: e.nom, ident: e.ident, qr: e.qr, images: !!e.images, repos: e.bloque > t, faites: e.faites || 0, dernier: e.dernier || '', vu: e.vu || 0, etat: etat(d, t), a: d ? d.a : '', e: d ? d.e : '', d: d ? d.d : 0, av }; });
+    return { id: l.id, nom: l.nom, numero: l.numero, prof: nomProf(l.prof), regle: JSON.parse(l.regle), filles: l.filles || 0, garcons: l.garcons || 0, ages: l.ages || '', eleves: E, t };
   }
   const ajoute = (l, noms) => {
     const L = (Array.isArray(noms) ? noms : []).map(n => String(n == null ? '' : n).trim()).filter(Boolean).map(n => texte(n, 'noms', 40)), t = now(); if (base.nombre('eleve', 'classe', l.id) + L.length > MAX.eleves) non(400, 'complet', { max: MAX.eleves });
-    L.forEach(nom => base.mets('eleve', { id: nid(), classe: l.id, ecole: l.ecole, nom, carte: code(3, 'eleve', 'carte'), qr: nid(10), sel: '', images: '', essais: 0, bloque: 0, faites: 0, dernier: '', cree: t, vu: 0 }));
+    L.forEach(nom => base.mets('eleve', { id: nid(), classe: l.id, ecole: l.ecole, nom, ident: numero(IDENT, 'eleve', 'ident'), qr: nid(10), sel: '', images: '', essais: 0, bloque: 0, faites: 0, dernier: '', cree: t, vu: 0 }));
   };
 
   /* ------------------------------------------------ les demandes : méthode, adresse, qui a le droit, réponse */
@@ -197,19 +190,22 @@ function Noyau(base, O) {
     base.tx(() => { if (!base.un('invite', i.id)) non(404, 'lien'); base.ote('invite', 'compte', a.id); base.ote('session', 'sujet', a.id); base.mets('compte', { ...a, nom, sel, cle, actif: 1 }); }); return ouvre(c, 'compte', a.id);
   });
 
-  /* --- l'élève entre : code de la salle, carte, trois images */
-  const salle = c => { const k = 'code:' + c.ip; frein(k, 80); const l = base.par('classe', 'salle', lis(c.q.salle))[0], e = l && base.un('ecole', l.ecole); if (!e || !e.actif) { rate(k); non(404, 'salle'); } return l; };
-  /* au clavier : code de la salle et code de la carte ; avec le QR : la carte seule, car il porte une clé plus longue, et il marche encore si l'élève change de classe */
-  const carte = c => {
-    const k = 'code:' + c.ip, par = c.q.qr !== undefined; frein(k, 80); const l = par ? null : salle(c), e = base.par('eleve', 'carte', lis(c.q.carte))[0], bon = e && (par ? egal(c.q.qr, e.qr) && (base.un('ecole', e.ecole) || {}).actif : e.classe === l.id);
-    if (!bon) { rate(k); non(404, 'carte'); } if (e.bloque > now()) non(429, 'repos', { attente: Math.ceil((e.bloque - now()) / 1000) }); return e;
-  };
-  route('POST', 'salle', '', c => { const l = salle(c); return { salle: l.salle, nom: l.nom }; });
-  route('POST', 'carte', '', c => { const e = carte(c), a = base.un('travail', `${e.id}|affichage|`); return { nom: e.nom, classe: base.un('classe', e.classe).nom, premiere: !e.images, affichage: a && a.v ? JSON.parse(a.v) : null }; });
+  /* --- l'élève entre : le numéro de sa classe et son ID. Avec le QR de sa carte : son ID et une clé plus longue ; il marche encore s'il change de classe.
+     Freins : 200 erreurs en 10 minutes pour un même réseau (toute une école) ; 300 en 6 heures pour un numéro de classe, d'où qu'elles viennent.
+     Un ID a 900 000 valeurs possibles : en deviner un prendrait des semaines. Un nouveau numéro de classe lève le frein tout de suite. */
+  function reconnais(c) {
+    const ici = 'eleve:' + c.ip, par = c.q.qr !== undefined; frein(ici, 200); let l = null, k = '';
+    if (!par) { l = base.par('classe', 'numero', lis(c.q.numero))[0]; if (!l || !(base.un('ecole', l.ecole) || {}).actif) { rate(ici); non(404, 'numero'); } k = 'classe:' + l.numero; frein(k, 300, 'classe'); }
+    const e = base.par('eleve', 'ident', lis(c.q.ident))[0], bon = e && (par ? egal(c.q.qr, e.qr) && (base.un('ecole', e.ecole) || {}).actif : e.classe === l.id);
+    if (!bon) { rate(ici); if (k) rate(k, 6 * HEURE); non(404, 'ident'); } return e;
+  }
+  /* si le prof l'a demandé pour sa classe, l'élève touche aussi ses 3 images secrètes : sans elles, la réponse les demande et n'ouvre rien */
   route('POST', 'entrer', '', async c => {
-    const e = carte(c), im = troisImages(c.q.images), sel = e.images ? e.sel : nid() + nid(), h = await O.hache(sel + ':' + im);
+    const e = reconnais(c), l = base.un('classe', e.classe); if (!JSON.parse(l.regle).i) return ouvre(c, 'eleve', e.id); if (e.bloque > now()) non(429, 'repos', { attente: Math.ceil((e.bloque - now()) / 1000) });
+    if (c.q.images === undefined) { const a = base.un('travail', `${e.id}|affichage|`); return { images: 1, nom: e.nom, premiere: !e.images, affichage: a && a.v ? JSON.parse(a.v) : null }; }
+    const im = troisImages(c.q.images), sel = e.images ? e.sel : nid() + nid(), h = await O.hache(sel + ':' + im);
     const ok = base.tx(() => {
-      const x = base.un('eleve', e.id); if (!x) non(404, 'carte');
+      const x = base.un('eleve', e.id); if (!x) non(404, 'ident');
       if (!x.images) { base.mets('eleve', { ...x, sel, images: h, essais: 0, bloque: 0 }); return true; }           // première fois : le choix est gardé
       if (x.sel === sel && egal(h, x.images)) { if (x.essais) base.mets('eleve', { ...x, essais: 0, bloque: 0 }); return true; }
       const n = (x.essais || 0) + 1; base.mets('eleve', { ...x, essais: n >= ESSAIS ? 0 : n, bloque: n >= ESSAIS ? now() + PAUSE : 0 }); c.reste = ESSAIS - n; return false;
@@ -239,7 +235,7 @@ function Noyau(base, O) {
     const e = c.qui.e, t = now(), a = ACT.test(c.q.a) ? c.q.a : '', p = /^[a-z]$/.test(c.q.e) ? c.q.e : '', d = base.un('direct', e.id), id = `${e.id}|${a}`, av = a && base.un('avance', id), suite = d && d.a === a && d.e === p && t - d.v < 2 * ABSENT;
     base.mets('direct', { id: e.id, a, e: p, f: av && av.fait ? 1 : 0, d: suite ? d.d : t, v: t });
     if (a && !av) base.mets('avance', { id, eleve: e.id, activite: a, fait: 0, etape: p, note: '{}', debut: t, vu: t }); else if (a && av.etape !== p) base.mets('avance', { ...av, etape: p, vu: t });
-    if (t - (e.vu || 0) > 5 * MIN || a && e.dernier !== a) base.mets('eleve', { ...base.un('eleve', e.id), vu: t, dernier: a || e.dernier }); return { regle: JSON.parse(c.qui.c.regle), classe: c.qui.c.nom, salle: c.qui.c.salle };
+    if (t - (e.vu || 0) > 5 * MIN || a && e.dernier !== a) base.mets('eleve', { ...base.un('eleve', e.id), vu: t, dernier: a || e.dernier }); return { regle: JSON.parse(c.qui.c.regle), classe: c.qui.c.nom, numero: c.qui.c.numero };
   }));
 
   /* --- le prof et l'école : classes et élèves */
@@ -247,7 +243,7 @@ function Noyau(base, O) {
   route('GET', 'classes', 'prof ecole', c => { const t = now(); return { classes: mesClasses(c).map(l => resume(l, t)).sort(parNom) }; });
   route('POST', 'classes', 'prof ecole', c => base.tx(() => {
     if (mesClasses(c).length >= (c.qui.role === 'prof' ? MAX.classes : 400)) non(400, 'complet', { max: MAX.classes }); const prof = c.qui.role === 'prof' ? c.qui.id : c.q.prof ? monProf(c, c.q.prof).id : '';
-    const l = { id: nid(), ecole: c.qui.a.ecole, prof, nom: texte(c.q.nom, 'nom', 40), salle: code(2, 'classe', 'salle'), regle: JSON.stringify(reglage(c.q.regle, nid().slice(0, 8))), filles: 0, garcons: 0, ages: '', cree: now() }; base.mets('classe', l); ajoute(l, c.q.eleves); return classe(l);
+    const l = { id: nid(), ecole: c.qui.a.ecole, prof, nom: texte(c.q.nom, 'nom', 40), numero: numero(CLASSE, 'classe', 'numero'), regle: JSON.stringify(reglage(c.q.regle, nid().slice(0, 8))), filles: 0, garcons: 0, ages: '', cree: now() }; base.mets('classe', l); ajoute(l, c.q.eleves); return classe(l);
   }));
   route('GET', 'classes/:id', 'prof ecole', c => classe(maClasse(c, c.id)));
   route('PATCH', 'classes/:id', 'prof ecole', c => base.tx(() => {
@@ -255,7 +251,7 @@ function Noyau(base, O) {
     if (c.q.filles !== undefined) l.filles = effectif(c.q.filles, 'filles'); if (c.q.garcons !== undefined) l.garcons = effectif(c.q.garcons, 'garcons'); if (c.q.ages !== undefined) l.ages = AGES.includes(c.q.ages) ? c.q.ages : '';
     if (c.q.prof !== undefined) { if (c.qui.role !== 'ecole') non(403, 'interdit'); l.prof = c.q.prof ? monProf(c, c.q.prof).id : ''; } base.mets('classe', l); return classe(l);
   }));
-  route('POST', 'classes/:id/salle', 'prof ecole', c => base.tx(() => { const l = maClasse(c, c.id); l.salle = code(2, 'classe', 'salle'); base.mets('classe', l); return classe(l); }));
+  route('POST', 'classes/:id/numero', 'prof ecole', c => base.tx(() => { const l = maClasse(c, c.id); l.numero = numero(CLASSE, 'classe', 'numero'); base.mets('classe', l); return classe(l); }));
   route('POST', 'classes/:id/eleves', 'prof ecole', c => base.tx(() => { const l = maClasse(c, c.id); ajoute(l, c.q.noms); return classe(l); }));
   /* une classe avec des élèves appartient à l'école : seul son responsable peut l'effacer */
   route('DELETE', 'classes/:id', 'prof ecole', c => base.tx(() => { const l = maClasse(c, c.id), E = base.par('eleve', 'classe', l.id); if (E.length && c.qui.role !== 'ecole') non(403, 'pleine'); E.forEach(e => effaceEleve(e.id)); base.ote('classe', 'id', l.id); return {}; }));
@@ -264,7 +260,7 @@ function Noyau(base, O) {
     const e = monEleve(c, c.id); if (c.q.nom !== undefined) e.nom = texte(c.q.nom, 'nom', 40);
     if (c.q.classe !== undefined) { if (c.qui.role !== 'ecole') non(403, 'interdit'); const l = maClasse(c, c.q.classe); if (l.id !== e.classe && base.nombre('eleve', 'classe', l.id) >= MAX.eleves) non(400, 'complet', { max: MAX.eleves }); e.classe = l.id; } base.mets('eleve', e); return {};
   }));
-  route('POST', 'eleves/:id/carte', 'prof ecole', c => base.tx(() => { const e = monEleve(c, c.id); e.carte = code(3, 'eleve', 'carte'); e.qr = nid(10); base.ote('session', 'sujet', e.id); base.mets('eleve', e); return { carte: e.carte }; }));
+  route('POST', 'eleves/:id/ident', 'prof ecole', c => base.tx(() => { const e = monEleve(c, c.id); e.ident = numero(IDENT, 'eleve', 'ident'); e.qr = nid(10); base.ote('session', 'sujet', e.id); base.mets('eleve', e); return { ident: e.ident }; }));
   route('POST', 'eleves/:id/images', 'prof ecole', c => base.tx(() => { const e = monEleve(c, c.id); base.mets('eleve', { ...e, images: '', sel: '', essais: 0, bloque: 0 }); return {}; }));
   route('DELETE', 'eleves/:id', 'prof ecole', c => base.tx(() => { effaceEleve(monEleve(c, c.id).id); return {}; }));
 
@@ -289,6 +285,9 @@ function Noyau(base, O) {
   route('POST', 'comptes/:id/lien', 'admin', async c => ({ jeton: await lien(parAdmin(c, c.id).id) }));
   route('DELETE', 'comptes/:id', 'admin', c => base.tx(() => { const a = parAdmin(c, c.id); if (a.id === c.qui.id) non(400, 'soi'); effaceCompte(a.id); ecris(c, 'compte-', a.nom); return {}; }));
   route('POST', 'equipe', 'admin', async c => { const nom = texte(c.q.nom, 'nom', 60), r = await inviter('admin', '', nom, adresse(c.q.mail), () => ecris(c, 'equipe+', nom)); return { jeton: r.jeton }; });
+  /* la base, en clair : combien de lignes, quelle place, où en sont les copies ; jamais un nom d'élève */
+  route('GET', 'donnees', 'admin', () => ({ compte: { ecole: base.nombre('ecole'), adulte: base.nombre('compte'), classe: base.nombre('classe'), eleve: base.nombre('eleve'), fait: base.nombre('avance', 'fait', 1), programme: base.nombre('travail', 'k', 'code') }, base: O.etatBase ? O.etatBase() : null }));
+  route('POST', 'donnees/copie', 'admin', c => { if (!O.copie) non(404, 'introuvable'); O.copie(); ecris(c, 'copie'); return { base: O.etatBase() }; });
   /* textes et visibilité d'une activité : l'arabe et le français vont toujours ensemble */
   route('PUT', 'activites/:id', 'admin', c => base.tx(() => {
     if (!ACT.test(c.id)) non(404, 'introuvable'); const v = (k, max) => texte(c.q[k], k, max, 0), a = { id: c.id, cachee: c.q.cachee ? 1 : 0, tf: v('tf', 90), ta: v('ta', 90), df: v('df', 700), da: v('da', 700) }; if (!a.tf !== !a.ta) non(400, 'langue', { champ: a.tf ? 'ta' : 'tf' }); if (!a.df !== !a.da) non(400, 'langue', { champ: a.df ? 'da' : 'df' });
@@ -304,9 +303,11 @@ function Noyau(base, O) {
   }
   /* mot de passe perdu par toute l'équipe : la commande du serveur donne un lien */
   async function secours(mail) { const a = base.par('compte', 'mail', adresse(mail))[0]; if (!a) non(404, 'introuvable'); return lien(a.id); }
-  return { traite, secours, routes: R };
+  /* une base d'une version plus ancienne : un numéro pour chaque classe, un ID pour chaque élève qui n'en a pas */
+  const complete = () => base.tx(() => { base.tout('classe').forEach(l => { if (!l.numero) base.mets('classe', { ...l, numero: numero(CLASSE, 'classe', 'numero') }); }); base.tout('eleve').forEach(e => { if (!e.ident) base.mets('eleve', { ...e, ident: numero(IDENT, 'eleve', 'ident') }); }); });
+  return { traite, secours, complete, routes: R };
 }
 
-const api = { Noyau, Memoire, Refus, TABLES, AGES, lis, joli, etat, ferme, reglage, affichage, LETTRES, CHIFFRES, ACT };
+const api = { Noyau, Memoire, Refus, TABLES, AGES, CLASSE, IDENT, lis, joli, etat, ferme, reglage, affichage, ACT };
 if (typeof module !== 'undefined') module.exports = api; else root.HubNoyau = api;
 })(typeof window !== 'undefined' ? window : globalThis);

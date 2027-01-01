@@ -53,7 +53,7 @@ class Lab {
   }
   /* (re)démarre tous les programmes ; une erreur de saisie est renvoyée avec son numéro de ligne */
   run() {
-    this.sk = {}; this.error = null; if (this.W) { this.W.reset(); this.win = false; this.lit = false; this.pc = 0; } for (const id in this.L.cd || {}) this.start(id);
+    this.sk = {}; this.error = null; if (this.W) { this.W.reset(); this.win = false; this.lit = false; this.pc = 0; } for (const id in this.L.cd || {}) if (this.S.parts[id]) this.start(id);   // une carte enfichée peut manquer pendant le montage
   }
   start(id) {
     const m = this.S.parts[id], k = this.L.cd[id], log = t => this.log(t, id); delete this.sk[id];
@@ -73,7 +73,7 @@ class Lab {
   /* rover, câblage : branche les fils de la broche demandée */
   plug(pin) { const s = this.L.ask[this.k]; if (!s || s[0] !== pin) return false; s[1].forEach(k => this.S.toggleWire(k, true)); this.k++; this.win = this.k >= this.L.ask.length; return true; }
   found(id) { const s = this.L.ask[this.k]; if (!s || s[0] !== id) return false; this.k++; this.win = this.k >= this.L.ask.length; return true; }
-  bt(c) { const m = Object.values(this.S.parts).find(p => p.m.mcu); m.bt.push(...[...c].map(x => x.charCodeAt(0))); }
+  bt(c) { const m = Object.values(this.S.parts).find(p => p.m.mcu); if (m) m.bt.push(...[...c].map(x => x.charCodeAt(0))); }
   request(path, done) { const m = Object.values(this.S.parts).find(p => p.server); if (!m || !this.S.power) return false; m.http.push({ path, done }); return true; }
 }
 const api = { Lab, COLORS, parseWires };

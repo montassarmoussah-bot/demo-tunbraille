@@ -160,7 +160,7 @@ function Pieces(A) {
 
   return {
     page(h, avant, suite) {
-      const l = /^composants(?:-(\w+))?$/.exec(h), q = /^composant-([a-z0-9]+)(?:-(\w+))?$/.exec(h); if (l) return liste(l[1], /^composant-/.test(avant || '')); return fiche(q[1], q[2], suite);
+      const l = /^composants(?:-(\w+))?$/.exec(h), q = /^composant-([a-z0-9]+)(?:-(\w+))?$/.exec(h); if (l || !q) return liste(l ? l[1] : undefined, /^composant-/.test(avant || '')); return fiche(q[1], q[2], suite);
     },
     act(b) {
       const d = b.dataset, st = A.stage();

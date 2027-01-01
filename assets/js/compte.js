@@ -1,7 +1,7 @@
 /* Hub STEM4ALL · compte : qui est là, où va son travail, et ce que son prof voit en direct · by TunBraille · Project STEM4ALL
    Trois cas :
    - personne n'est entré : comme toujours, l'appareil garde tout (avec le serveur, c'est une visite : rien n'est gardé après) ;
-   - un élève est entré : son travail est gardé avec sa carte, sur le serveur, et le suit sur tous les appareils ;
+   - un élève est entré : son travail est gardé avec son ID, sur le serveur, et le suit sur tous les appareils ;
    - un adulte est entré : ses essais restent dans ce navigateur.
    Sans internet, le travail attend ici et part tout seul quand le réseau revient. */
 (function (root) {
@@ -72,11 +72,11 @@ const releve = () => { for (const k in NOMS) su[k] = empreintes(morceaux(k, lis(
 /* ---------------------------------------------------------------- entrer, sortir */
 const CHEZ = { eleve: '#moi', prof: '#prof', ecole: '#ecole', admin: '#admin' }, recharge = h => { if (h) history.replaceState(null, '', h); location.reload(); };
 function vide(id) { for (const b of [L, S]) try { Object.keys(b).filter(k => k.startsWith(`hub:${id}:`) || k.startsWith('visite:')).forEach(k => b.removeItem(k)); } catch (e) {} }
-function installe(d) { if (moi && moi.id !== d.moi.id) vide(moi.id); ote(ICI, 'hub-geste'); moi = d.moi; ecris(ICI, 'hub-moi', moi); if (eleve()) { attente = lis(ICI, attend(), {}); range(d.travail || {}); } }
+function installe(d) { if (moi && moi.id !== d.moi.id) vide(moi.id); ote(ICI, 'hub-geste'); moi = d.moi; ecris(ICI, 'hub-moi', moi); if (eleve()) { ecris(L, 'hub-classe', moi.classe); attente = lis(ICI, attend(), {}); range(d.travail || {}); } }      // la prochaine fois, le numéro de la classe est déjà écrit
 function entre(d) { installe(d); recharge(CHEZ[moi.role]); }
 async function sors() { const e = eleve(), id = moi && moi.id; if (e) { clearTimeout(minuteur); await envoie(); } const reste = Object.keys(attente).length; try { await appel('POST', 'sortir', {}); } catch (x) {} if (id) vide(id); if (e && !reste) ote(ICI, attend()); ote(ICI, 'hub-moi'); moi = null; recharge('#connexion'); }
 /* essai : l'école inventée revient comme au premier jour */
-async function recommence() { if (SERVEUR) return; if (moi) vide(moi.id); await root.HubEssai.efface(); ['hub-moi', 'hub-geste'].forEach(k => ote(ICI, k)); ['hub-infos', 'hub-salle'].forEach(k => ote(L, k)); moi = null; recharge('#connexion'); }
+async function recommence() { if (SERVEUR) return; if (moi) vide(moi.id); await root.HubEssai.efface(); ['hub-moi', 'hub-geste'].forEach(k => ote(ICI, k)); ['hub-infos', 'hub-classe'].forEach(k => ote(L, k)); moi = null; recharge('#connexion'); }
 /* la connexion est finie côté serveur : le travail qui attend reste ici, pour la prochaine fois */
 function finie() { if (!moi) return; const h = eleve() ? '#connexion' : '#connexion-adulte'; vide(moi.id); ote(ICI, 'hub-moi'); moi = null; ecris(S, 'hub-fin', 1); recharge(h); }
 async function verifie() {
@@ -93,7 +93,7 @@ let ou = { a: '', e: '' }, geste = Date.now(), bientot = 0; const LONG = 20 * MI
 function etape(a, e) { if (!eleve()) return; a = N.ACT.test(a || '') ? a : ''; if (ou.a === a && ou.e === (e || '')) return; ou = { a, e: a ? e || '' : '' }; clearTimeout(bientot); bientot = setTimeout(signale, 600); }
 async function signale() {
   if (!eleve() || document.hidden || Date.now() - geste > 10 * MIN) return; ecris(ICI, 'hub-geste', geste);      // plus aucun geste : l'élève n'est plus là
-  try { const r = await appel('POST', 'moi/signal', ou); reseau(true); if (!moi) return; const c = JSON.stringify([moi.regle, moi.classe]); moi.regle = r.regle; moi.classe = { nom: r.classe, salle: r.salle }; if (JSON.stringify([moi.regle, moi.classe]) !== c) { ecris(ICI, 'hub-moi', moi); dis('regle', classe()); } }
+  try { const r = await appel('POST', 'moi/signal', ou); reseau(true); if (!moi) return; const c = JSON.stringify([moi.regle, moi.classe]); moi.regle = r.regle; moi.classe = { nom: r.classe, numero: r.numero }; if (JSON.stringify([moi.regle, moi.classe]) !== c) { ecris(ICI, 'hub-moi', moi); dis('regle', classe()); } }
   catch (e) { if (e.quoi === 'reseau') reseau(false); }
 }
 
@@ -114,7 +114,7 @@ if (eleve()) {
 }
 root.HubCompte = {
   SERVEUR, N, store, appel, entre, sors, recommence, verifie, etape, signale, ferme, informe, applique, origine: id => origine[id], get moi() { return SERVEUR || !moi ? moi : root.HubEssai.traduis(moi, document.documentElement.lang === 'ar'); }, get infos() { return infos; }, eleve, adulte: () => !!moi && !eleve(), coupe: () => coupe,
-  sur: (q, f) => ecoute[q].push(f), finie: () => { const v = lis(S, 'hub-fin', 0); ote(S, 'hub-fin'); return !!v; }, salle: v => v === undefined ? lis(L, 'hub-salle', null) : v ? ecris(L, 'hub-salle', v) : ote(L, 'hub-salle'),
+  sur: (q, f) => ecoute[q].push(f), finie: () => { const v = lis(S, 'hub-fin', 0); ote(S, 'hub-fin'); return !!v; }, classe: () => { const c = lis(L, 'hub-classe', null); return c && c.numero ? c : null; },
   adresse: () => (infos.adresse || location.origin + location.pathname).replace(/index\.html$/, '')
 };
 })(window);

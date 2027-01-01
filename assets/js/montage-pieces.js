@@ -19,6 +19,8 @@ const temoin = (g, x, y, z, col, r = 0.09) => { const m = new T.MeshStandardMate
 /* barrette de broches coudées vers l'avant : { nom: x } ; les bornes sont à la racine, les connecteurs femelles s'y enfoncent */
 const broches = (c, g, N, x0, y, z, sens = [0, 0, 1]) => { const d = new V3(...sens), cote = Math.abs(d.x) > 0.5, L = N.length * PAS; box(g, cote ? 0.3 : L, 0.3, cote ? L : 0.3, NOIR(), x0, y, z); N.forEach((n, i) => { const e = (i - (N.length - 1) / 2) * PAS, x = cote ? x0 : x0 + e, w = cote ? z + e : z; tige(g, 0.04, 0.9, OR(), x + d.x * 0.5, y + 0.15, w + d.z * 0.5, cote ? 'x' : 'z', 8); if (n) c.terms[n] = new V3(x + d.x * 0.17, y + 0.15, w + d.z * 0.17).applyMatrix4((g.updateWorldMatrix(true, false), g.matrixWorld)); }); c.sens = d; };
 
+HM.outils = { doux, BLEU, VERT, CREME, grp, tube, tige, face, halo, anneaux, milieu, temoin, broches };
+
 /* ------------------------------------------------------------ sur la plaque */
 /* bouton de 12 mm : à cheval sur le sillon, quatre pattes */
 POSE.button = (c, H) => {
@@ -46,7 +48,7 @@ POSE.buzzer = (c, H) => {
 /* transistor : grand boîtier à semelle (TIP120) ou petit boîtier noir */
 POSE.npn = (c, H) => {
   const g = c.g, m = milieu(H.b, H.c, H.e), z = m.z, y = HB + 0.62; if (c.o.tip) { pave(g, mm(10.2), mm(9), mm(4.5), NOIR(), m.x, y, z, 0.04); const s = new T.Shape(), a = mm(5.1), b = mm(6.4); s.moveTo(-a, 0); s.lineTo(a, 0); s.lineTo(a, b - 0.1); s.lineTo(a - 0.1, b); s.lineTo(-a + 0.1, b); s.lineTo(-a, b - 0.1); s.closePath(); const o = new T.Path(); o.absarc(0, b * 0.56, mm(1.9), 0, PI * 2, true); s.holes.push(o); mk(g, new T.ExtrudeGeometry(s, { depth: mm(1.3), bevelEnabled: false, curveSegments: 20 }), ALU(), m.x, y + mm(9), z - mm(2.2)); face(g, 1.1, 0.8, m.x, y + 0.56, z + mm(2.27), k => { ecrit(k, 'TIP120', 0, -0.1, 0.26, '#D5DCE3'); ecrit(k, 'B  C  E', 0, 0.26, 0.17, '#98A3AE'); }); c.haut = new V3(m.x, y + mm(15.6), z); }
-  else to92(c, g, m, y, ['PN', '2222A']);
+  else to92(c, g, m, y, ['BC', '547']);
   ['b', 'c', 'e'].forEach(n => patte(g, [[H[n].x, y + 0.04, z], [H[n].x, HB - 0.2, H[n].z]], 0.04));
 };
 function to92(c, g, m, y, nom, mt) { const s = new T.Shape(), a = 0.42, r = 0.4; s.absarc(0, 0, r, -a, PI + a, false); s.closePath(); const e = new T.ExtrudeGeometry(s, { depth: 0.66, bevelEnabled: false, curveSegments: 26 }); e.rotateX(-PI / 2); mk(g, e, mt || NOIR(), m.x, y, m.z); const zf = m.z + Math.sin(a) * r; face(g, 0.7, 0.6, m.x, y + 0.34, zf + 0.006, k => nom.forEach((n, i) => ecrit(k, n, 0, (i - (nom.length - 1) / 2) * 0.2, 0.17, '#D5DCE3')), 220); c.haut = new V3(m.x, y + 0.75, m.z); }
@@ -89,8 +91,8 @@ POSE.fsr = (c, H) => {
 /* huit petits boutons à cheval sur le sillon ; des cavaliers noirs relient leur autre patte au rail − */
 const ARC = ['#E23B3B', '#F2842B', '#F4C430', '#1FA35C', '#2F7DF0', '#EC6EA8', '#8B5CF6', '#E8EDF3'];
 POSE.keys = (c, H) => {
-  const g = c.g, az = HC.trou('a1').z, K = []; for (let i = 0; i < (c.o.n || 8); i++) { const x = H['k' + i].x + PAS, y = HB + 0.02; pave(g, 0.76, 0.4, 0.76, NOIR(), x, y, 0, 0.03); box(g, 0.68, 0.015, 0.68, M('#9AA4AF', 0.4, 0.7, 0.8), x, y + 0.395, 0); [-1, 1].forEach(a => [-1, 1].forEach(b => patte(g, [[x + a * PAS, y + 0.12, b * 0.36], [x + a * PAS, y + 0.12, b * 0.48], [x + a * PAS, HB - 0.2, b * 0.48]], 0.034))); const k = cyl(g, 0.27, 0.34, new T.MeshStandardMaterial({ color: ARC[i], roughness: 0.35 }), x, y + 0.4, 0, 0.25, 30); k.userData.y = k.position.y; c.press(k, i); K.push(k); const X = x + PAS, r = HC.trou(c.trous["gnd'r" + i] || '-b1'), mx = (X + r.x) / 2; tube(g, [[X, HB - 0.1, az], [X, HB + 0.22, az], [mx, HB + 0.42, (az + r.z) / 2], [r.x, HB + 0.22, r.z], [r.x, HB - 0.1, r.z]], 0.05, M('#2B3442', 0.5), 30); }
-  c.haut = new V3((H.k0.x + H.k7.x) / 2 + PAS, HB + 0.9, 0); c.up = (p, S, dt) => K.forEach((k, i) => { k.position.y = doux(k.position.y, k.userData.y - (p.keys[i] ? 0.13 : 0), dt, 30); });
+  const g = c.g, az = HC.trou('a1').z, K = []; for (let i = 0; i < (c.o.n || 8); i++) { const x = H['k' + i].x + PAS, y = HB + 0.02; pave(g, 0.76, 0.4, 0.76, NOIR(), x, y, 0, 0.03); box(g, 0.68, 0.015, 0.68, M('#9AA4AF', 0.4, 0.7, 0.8), x, y + 0.395, 0); [-1, 1].forEach(a => [-1, 1].forEach(b => patte(g, [[x + a * PAS, y + 0.12, b * 0.36], [x + a * PAS, y + 0.12, b * 0.48], [x + a * PAS, HB - 0.2, b * 0.48]], 0.034))); const k = cyl(g, 0.27, 0.34, new T.MeshStandardMaterial({ color: (c.o.cols || ARC)[i], roughness: 0.35 }), x, y + 0.4, 0, 0.25, 30); k.userData.y = k.position.y; c.press(k, i); K.push(k); const X = x + PAS, r = HC.trou(c.trous["gnd'r" + i] || '-b1'), mx = (X + r.x) / 2; tube(g, [[X, HB - 0.1, az], [X, HB + 0.22, az], [mx, HB + 0.42, (az + r.z) / 2], [r.x, HB + 0.22, r.z], [r.x, HB - 0.1, r.z]], 0.05, M('#2B3442', 0.5), 30); }
+  c.haut = new V3((H.k0.x + H['k' + (K.length - 1)].x) / 2 + PAS, HB + 0.9, 0); c.up = (p, S, dt) => K.forEach((k, i) => { k.position.y = doux(k.position.y, k.userData.y - (p.keys[i] ? 0.13 : 0), dt, 30); });
 };
 
 /* ------------------------------------------------------------ posées à côté */

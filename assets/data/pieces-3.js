@@ -88,8 +88,8 @@ t555: {
   ],
   e: ['Un NE555 classique ne marche pas avec deux piles : il lui faut au moins 4,5 V. Avec 3 V, prends un TLC555.',
     'NE555 العادي لا يعمل ببطاريتين: يحتاج إلى 4,5 V على الأقلّ. مع 3 V استعمل TLC555.'],
-  t: ['Huit pattes, comme l’ampli-op. Colle une étiquette en braille sur la boîte pour ne pas les confondre. Remplace la LED par un buzzer : tu entends la durée.',
-    'ثماني سيقان مثل مضخّم العمليات. ضع بطاقة برايل على العلبة حتى لا تخلط بينهما. عوّض LED بطنّان: تسمع المدّة.'],
+  t: ['Huit pattes, comme l’ampli-op. Colle une étiquette en relief sur la boîte pour ne pas les confondre. Remplace la LED par un buzzer : tu entends la durée.',
+    'ثماني سيقان مثل مضخّم العمليات. ضع بطاقة بارزة على العلبة حتى لا تخلط بينهما. عوّض LED بطنّان: تسمع المدّة.'],
   z: [
     [['On double la résistance. La durée :', 'نضاعف المقاومة. المدّة:'], [['double', 'تتضاعف'], ['reste pareille', 'تبقى نفسها'], ['est divisée par deux', 'تصبح نصفها']], 0, ['{t = 1,1 × R × C}. Si R double, t double.', '{t = 1,1 × R × C}. إذا تضاعفت R تضاعفت t.']],
     [['Quel montage fait clignoter la lampe sans fin ?', 'أي تركيب يجعل المصباح يومض بلا نهاية؟'], [['le monostable', 'أحادي الاستقرار'], ['l’astable', 'غير المستقرّ'], ['aucun des deux', 'لا هذا ولا ذاك']], 1, ['Le condensateur se remplit et se vide en boucle.', 'يمتلئ المكثّف ويفرغ باستمرار.']]
@@ -129,8 +129,8 @@ gate: {
   ],
   e: ['Une entrée reliée à rien lit 0 ou 1 au hasard et la puce consomme plus. Relie toujours chaque entrée au + ou au −.',
     'المدخل غير الموصول بشيء يقرأ 0 أو 1 عشوائياً وتستهلك الشريحة أكثر. صل دائماً كل مدخل بـ + أو −.'],
-  t: ['Une puce noire à 14 pattes, sept de chaque côté. Creux en haut, la patte 1 est en haut à gauche et la patte 14 est juste en face. Toutes ces puces ont la même forme : range-les avec une étiquette en braille.',
-    'شريحة سوداء بـ 14 ساقاً، سبع من كل جهة. والفجوة في الأعلى تكون الساق 1 أعلى اليسار والساق 14 مقابلها. كل هذه الشرائح لها الشكل نفسه: احفظها مع بطاقة برايل.'],
+  t: ['Une puce noire à 14 pattes, sept de chaque côté. Creux en haut, la patte 1 est en haut à gauche et la patte 14 est juste en face. Toutes ces puces ont la même forme : range-les avec une étiquette en relief.',
+    'شريحة سوداء بـ 14 ساقاً، سبع من كل جهة. والفجوة في الأعلى تكون الساق 1 أعلى اليسار والساق 14 مقابلها. كل هذه الشرائح لها الشكل نفسه: احفظها مع بطاقة بارزة.'],
   z: [
     [['A = 1 et B = 0. La porte ET donne :', 'A = 1 وB = 0. بوابة «و» تعطي:'], ['0', '1', '10'], 0, ['Il faut deux 1 pour que ET donne 1.', 'تحتاج «و» إلى 1 مرّتين لتعطي 1.']],
     [['Quelle porte donne 1 seulement si A et B sont différents ?', 'أي بوابة تعطي 1 فقط إذا كان A وB مختلفين؟'], [['ET', 'و'], ['OU', 'أو'], ['OU exclusif', 'أو الحصرية']], 2, ['Exclusif veut dire : l’un ou l’autre, pas les deux.', 'الحصرية تعني: هذا أو ذاك، وليس الاثنين معاً.']]
@@ -454,8 +454,8 @@ signoboard: {
   ],
   e: ['Vérifie le cavalier NIVEAU avant de brancher : 5 V avec une Arduino, 3,3 V avec une ESP32.',
     'تحقّق من الوصلة NIVEAU قبل التوصيل: 5 V مع Arduino و3,3 V مع ESP32.'],
-  t: ['Chaque zone a sa lettre en relief et en braille sur le cadre. La même lettre se retrouve au-dessus de ses broches.',
-    'لكل منطقة حرفها البارز وبطريقة برايل على الإطار. ونجد الحرف نفسه فوق منافذها.'],
+  t: ['Chaque zone a sa lettre en relief sur le cadre. La même lettre se retrouve au-dessus de ses broches.',
+    'لكل منطقة حرفها البارز على الإطار. ونجد الحرف نفسه فوق منافذها.'],
   z: [
     [['Où se trouve le programme ?', 'أين يوجد البرنامج؟'], [['Dans la carte Arduino ou ESP32', 'في بطاقة Arduino أو ESP32'], ['Dans SignoBoard', 'في SignoBoard'], ['Dans le câble', 'في السلك']], 0, ['SignoBoard n’a pas de microcontrôleur.', 'لا يوجد متحكّم على SignoBoard.']],
     [['Que faut-il relier en plus du signal ?', 'ماذا نصل زيادة على الإشارة؟'], [['Rien', 'لا شيء'], ['Le GND', 'GND'], ['Un deuxième ordinateur', 'حاسوباً ثانياً']], 1, ['Sans masse commune, une tension n’a pas de sens pour l’autre carte.', 'بدون أرضي مشترك لا معنى للجهد عند البطاقة الأخرى.']]

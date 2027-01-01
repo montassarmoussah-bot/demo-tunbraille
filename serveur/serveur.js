@@ -27,7 +27,7 @@ function cree(o = {}) {
   /* ce dossier contient des prénoms d'élèves : git l'ignore toujours */
   const gi = path.join(dossier, '.gitignore'); if (!fs.existsSync(gi)) fs.writeFileSync(gi, '*\n');
   const base = ouvreBase(path.join(dossier, 'hub.db'), TABLES), installer = o.installer || crypto.randomBytes(5).toString('hex').toUpperCase().replace(/(.{5})(?=.)/, '$1-');
-  const noyau = Noyau(base, { ...outils, ...(o.outils || {}), installer }), cache = new Map(), nom = o.https ? '__Host-hub' : 'hub';
+  const noyau = Noyau(base, { ...outils, ...(o.outils || {}), installer, etatBase, copie: () => copie(true) }), cache = new Map(), nom = o.https ? '__Host-hub' : 'hub'; noyau.complete();
 
   /* ------------------------------------------------ demandes de l'application : /api/… */
   const lire = req => new Promise((ok, ko) => { let n = 0; const t = []; req.on('data', d => { n += d.length; if (n > MAX) { ko(new Refus(413, 'gros')); req.destroy(); } else t.push(d); }); req.on('end', () => ok(Buffer.concat(t).toString('utf8'))); req.on('error', ko); });
@@ -82,8 +82,15 @@ function cree(o = {}) {
     if (u.pathname.startsWith('/api/')) api(req, res, u.pathname.slice(5)); else page(req, res, u);
   });
 
-  /* une copie de la base par jour, les 14 dernières sont gardées */
-  function copie() { try { const d = path.join(dossier, 'sauvegardes'), f = path.join(d, `hub-${new Date().toISOString().slice(0, 10)}.db`); if (!fs.existsSync(f)) base.sauve(f); fs.readdirSync(d).filter(n => /^hub-[\d-]+\.db$/.test(n)).sort().slice(0, -14).forEach(n => fs.unlinkSync(path.join(d, n))); } catch (e) { console.error('La copie de la base a échoué :', e.message); } }
+  /* une copie de la base par jour, les 14 dernières sont gardées ; en plus, les 10 dernières demandées par l'administration */
+  function copie(voulue) {
+    const d = path.join(dossier, 'sauvegardes'), j = new Date(), z = n => String(n).padStart(2, '0'), jour = `hub-${j.getFullYear()}-${z(j.getMonth() + 1)}-${z(j.getDate())}`, f = path.join(d, voulue === true ? `${jour}-${z(j.getHours())}${z(j.getMinutes())}${z(j.getSeconds())}.db` : jour + '.db');
+    try { if (!fs.existsSync(f)) base.sauve(f); [[/^hub-\d{4}-\d\d-\d\d\.db$/, 14], [/^hub-\d{4}-\d\d-\d\d-\d{6}\.db$/, 10]].forEach(([m, n]) => fs.readdirSync(d).filter(q => m.test(q)).sort().slice(0, -n).forEach(q => fs.unlinkSync(path.join(d, q)))); } catch (e) { console.error('La copie de la base a échoué :', e.message); if (voulue === true) throw e; }
+  }
+  function etatBase() {
+    const t = f => { try { return fs.statSync(f); } catch (e) { return { size: 0, mtimeMs: 0 }; } }, d = path.join(dossier, 'sauvegardes'), C = fs.readdirSync(d).filter(n => /^hub-[\d-]+\.db$/.test(n)).map(n => t(path.join(d, n)).mtimeMs);
+    return { taille: ['hub.db', 'hub.db-wal'].reduce((n, f) => n + t(path.join(dossier, f)).size, 0), copies: C.length, derniere: Math.round(Math.max(0, ...C)) };
+  }
   const chaque = setInterval(copie, 6 * 36e5); chaque.unref();
   return { serveur, noyau, base, installer, dossier, copie, ferme: () => new Promise(ok => { clearInterval(chaque); serveur.close(() => { base.ferme(); ok(); }); serveur.closeAllConnections(); }) };
 }

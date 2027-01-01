@@ -1,8 +1,9 @@
 /* Tests sans navigateur : node outils/test.js — chaque leçon est montée, exécutée et vérifiée. */
 globalThis.HUB = undefined;
 const path = require('path'), d = f => path.join(__dirname, '../assets', f);
+globalThis.HUB_FICHES = require(d('data/fiches.js'));      // comme dans index.html : les fiches d'abord, puis les modules qui les complètent
 for (const m of ['m1', 'm2', 'm3', 'm4', 'm5', 'sb']) require(d(`data/${m}.js`));
-const HUB = globalThis.HUB, F = Object.assign(require(d('data/fiches.js')), globalThis.HUB_FICHES), { Lab } = require(d('js/lab.js'));
+const HUB = globalThis.HUB, F = globalThis.HUB_FICHES, { Lab } = require(d('js/lab.js'));
 HUB.x = fr => fr;
 let ok = 0, ko = 0; const t = (id, n, c, v) => { if (c) ok++; else { ko++; console.log('ÉCHEC', id, n, v); } };
 const near = (a, b, p = 0.12) => Math.abs(a - b) <= Math.abs(b) * p;
