@@ -63,7 +63,7 @@ const prevois = ms => { clearTimeout(minuteur); minuteur = setTimeout(envoie, ms
 async function envoie(vite) {
   if (!eleve() || vol) return; const lot = []; let n = 0; for (const x of Object.values(attente)) { n += JSON.stringify(x).length; if (lot.length && n > (vite ? 5e4 : 4e5)) break; lot.push(x); } if (!lot.length) return; vol = true;
   try {
-    const r = await appel('PUT', 'moi/travail', { e: lot }, vite ? { keepalive: true } : undefined); lot.forEach(x => { const q = attente[`${x.k}|${x.i}`]; if (q && q.m === x.m) delete attente[`${x.k}|${x.i}`]; }); ecris(ICI, attend(), attente); echecs = 0; reseau(true); if (moi) moi.faites = r.faites;
+    const r = await appel('PUT', 'moi/travail', { e: lot }, vite ? { keepalive: true } : undefined); lot.forEach(x => { const q = attente[`${x.k}|${x.i}`]; if (q && q.m === x.m) delete attente[`${x.k}|${x.i}`]; }); ecris(ICI, attend(), attente); echecs = 0; reseau(true); if (moi) { moi.faites = r.faites; if (r.regle) { prochain(); recu(r); } }
   } catch (e) { echecs++; if (e.statut === 401) return; if (e.quoi === 'reseau') reseau(false); else if (e.statut === 413 || e.statut === 400) lot.forEach(x => delete attente[`${x.k}|${x.i}`]); }
   finally { vol = false; } if (Object.keys(attente).length) prevois(Math.min(MIN, 2000 * 2 ** echecs));
 }
@@ -99,9 +99,13 @@ async function verifie() {
 let ou = { a: '', e: '' }, geste = Date.now(), bientot = 0; const LONG = 20 * MIN, dernier = lis(ICI, 'hub-geste', 0);      // après une longue pause sur un PC partagé, on demande si c'est toujours le même élève
 ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(n => addEventListener(n, () => { const t = Date.now(), g = geste; geste = t; if (eleve() && t - g > LONG) dis('retour'); }, { passive: true, capture: true }));
 function etape(a, e) { if (!eleve()) return; a = N.ACT.test(a || '') ? a : ''; if (ou.a === a && ou.e === (e || '')) return; ou = { a, e: a ? e || '' : '' }; clearTimeout(bientot); bientot = setTimeout(signale, 600); }
+/* le prochain signal part une fois le délai passé depuis la dernière réponse du serveur, signal ou envoi de travail */
+let tic = 0; const prochain = () => { clearTimeout(tic); tic = setTimeout(signale, RYTHME.signal); };
+/* la réponse rapporte les réglages de la classe */
+function recu(r) { if (!moi) return; const c = JSON.stringify([moi.regle, moi.classe]); moi.regle = r.regle; moi.classe = { nom: r.classe, numero: r.numero }; if (JSON.stringify([moi.regle, moi.classe]) !== c) { ecris(ICI, 'hub-moi', moi); dis('regle', classe()); } }
 async function signale() {
-  if (!eleve() || document.hidden || Date.now() - geste > 10 * MIN) return; ecris(ICI, 'hub-geste', geste);      // plus aucun geste : l'élève n'est plus là
-  try { const r = await appel('POST', 'moi/signal', ou); reseau(true); if (!moi) return; const c = JSON.stringify([moi.regle, moi.classe]); moi.regle = r.regle; moi.classe = { nom: r.classe, numero: r.numero }; if (JSON.stringify([moi.regle, moi.classe]) !== c) { ecris(ICI, 'hub-moi', moi); dis('regle', classe()); } }
+  prochain(); if (!eleve() || document.hidden || Date.now() - geste > 10 * MIN) return; ecris(ICI, 'hub-geste', geste);      // plus aucun geste : l'élève n'est plus là
+  try { const r = await appel('POST', 'moi/signal', ou); reseau(true); recu(r); }
   catch (e) { if (e.quoi === 'reseau') reseau(false); }
 }
 
@@ -118,7 +122,7 @@ async function informe() { if (!SERVEUR && !root.HubEssai.commence()) return nul
 const ferme = id => cachees.has(id) && !(moi && moi.role === 'admin') ? 'admin' : eleve() && N.ferme(moi.regle, id) ? 'prof' : '';
 
 if (eleve()) {
-  attente = lis(ICI, attend(), {}); releve(); if (Object.keys(attente).length) prevois(500); bientot = setTimeout(signale, 800); setInterval(signale, RYTHME.signal); addEventListener('online', () => { echecs = 0; envoie(); signale(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) envoie(true); else signale(); }); addEventListener('pagehide', () => envoie(true));
+  attente = lis(ICI, attend(), {}); releve(); if (Object.keys(attente).length) prevois(500); bientot = setTimeout(signale, 800); addEventListener('online', () => { echecs = 0; envoie(); signale(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) envoie(true); else signale(); }); addEventListener('pagehide', () => envoie(true));
 }
 root.HubCompte = {
   SERVEUR, NUAGE, RYTHME, N, store, appel, entre, sors, recommence, verifie, etape, signale, ferme, informe, applique, origine: id => origine[id], get moi() { return SERVEUR || !moi ? moi : root.HubEssai.traduis(moi, document.documentElement.lang === 'ar'); }, get infos() { return infos; }, eleve, adulte: () => !!moi && !eleve(), coupe: () => coupe,

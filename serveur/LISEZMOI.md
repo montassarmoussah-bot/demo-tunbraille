@@ -30,7 +30,7 @@ Ouvre ensuite `https://hub-stem4all.ton-nom.workers.dev/#installer` et écris ce
 
 Pour mettre à jour le Hub, récupère la dernière version du projet et relance `npx wrangler deploy`. La base ne change pas.
 
-**Ce que l’offre gratuite permet.** 100 000 demandes par jour, soit environ 35 heures de classe de 20 élèves chaque jour, d’après nos mesures. La base peut aller jusqu’à 1 Go. Si la limite du jour est dépassée, Cloudflare refuse les demandes jusqu’à 1 h du matin en Tunisie (minuit UTC), sans rien facturer. Le travail des élèves attend sur leur appareil et part ensuite tout seul.
+**Ce que l’offre gratuite permet.** 100 000 demandes et 100 000 lignes écrites par jour. D’après nos mesures, cela fait environ 35 heures de classe de 20 élèves, ou 25 heures de classe de 30 élèves, chaque jour. La base peut aller jusqu’à 1 Go. Si la limite du jour est dépassée, Cloudflare refuse les demandes jusqu’à 1 h du matin en Tunisie (minuit UTC), sans rien facturer. Le travail des élèves attend sur leur appareil et part ensuite tout seul.
 
 **Revenir en arrière.** Cloudflare garde 30 jours d’histoire de la base. L’administration peut la remettre à une heure passée, dans « Base de données ».
 
