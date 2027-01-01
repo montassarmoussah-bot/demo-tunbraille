@@ -1,0 +1,14 @@
+# en ligne (Cloudflare) : ces fichiers portent leur version dans index.html (?v=), le navigateur peut les garder
+/assets/js/*
+  Cache-Control: public, max-age=604800
+/assets/data/*
+  Cache-Control: public, max-age=604800
+/assets/hub.css
+  Cache-Control: public, max-age=604800
+/assets/espaces.css
+  Cache-Control: public, max-age=604800
+/assets/img/*
+  Cache-Control: public, max-age=86400
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

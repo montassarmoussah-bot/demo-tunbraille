@@ -6,7 +6,9 @@
    Sans internet, le travail attend ici et part tout seul quand le réseau revient. */
 (function (root) {
 'use strict';
-const N = root.HubNoyau, HUB = root.HUB, F = root.HUB_FICHES, SERVEUR = document.documentElement.dataset.serveur === '1', MIN = 6e4;
+const N = root.HubNoyau, HUB = root.HUB, F = root.HUB_FICHES, SERVEUR = document.documentElement.dataset.serveur === '1', NUAGE = document.documentElement.dataset.nuage === '1', MIN = 6e4;
+/* en ligne, l'offre gratuite compte les demandes : on parle un peu moins souvent au serveur (signal de l'élève, envoi de son travail, suivi du prof) */
+const RYTHME = NUAGE ? { signal: 55e3, envoi: 1e4, suivi: 12e3 } : { signal: 25e3, envoi: 2000, suivi: 5000 };
 const boite = n => { try { return root[n]; } catch (e) { return null; } }, L = boite('localStorage'), S = boite('sessionStorage'), ICI = SERVEUR ? L : S;      // en essai, chaque onglet peut être une autre personne
 const lis = (b, k, d) => { try { const v = b.getItem(k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } }, ecris = (b, k, v) => { try { b.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, ote = (b, k) => { try { b.removeItem(k); } catch (e) {} };
 const CLES = { 'stem4all-fond': 'fond', 'stem4all-code': 'code', 'stem4all-projets': 'projets', 'stem4all-pieces': 'pieces', 'stem4all-vue': 'vue', 'stem4all-ouvert': 'ouvert', 'stem4all-affichage': 'affichage' }, NOMS = Object.fromEntries(Object.entries(CLES).map(([a, b]) => [b, a]));
@@ -14,11 +16,17 @@ let moi = lis(ICI, 'hub-moi', null); const eleve = () => !!moi && moi.role === '
 
 /* ---------------------------------------------------------------- parler au serveur, ou à l'essai */
 class Panne extends Error { constructor(statut, d) { super(d.quoi || 'panne'); Object.assign(this, d, { statut, quoi: d.quoi || 'panne' }); } }
-async function appel(m, chemin, q, plus) { try { return await demande(m, chemin, q, plus); } catch (e) { if (e.statut === 401 && e.quoi === 'connexion') finie(); throw e; } }      // session finie, compte retiré ou école arrêtée : retour à l'entrée
+/* en ligne, un mot de passe ne part jamais tel quel : il est d'abord transformé ici, 600 000 fois. Le serveur ne garde que l'empreinte du résultat. */
+async function fort(p, mail) { const s = root.crypto.subtle, o = t => new TextEncoder().encode(t), k = await s.importKey('raw', o(String(p || '').normalize('NFKC')), 'PBKDF2', false, ['deriveBits']); return 'h1.' + [...new Uint8Array(await s.deriveBits({ name: 'PBKDF2', hash: 'SHA-256', salt: o('hub-stem4all|' + mail), iterations: 6e5 }, k, 256))].map(b => b.toString(16).padStart(2, '0')).join(''); }
+async function masque(chemin, q) {
+  const mail = String(q.mail || moi && moi.mail || '').trim().toLowerCase(), r = { ...q }; if (chemin !== 'connexion') try { N.secret(q.passe, mail); } catch (e) { throw new Panne(e.statut, { quoi: e.quoi, ...e.plus }); }
+  for (const c of ['passe', 'ancien']) if (q[c] !== undefined) r[c] = await fort(q[c], mail); return r;
+}
+async function appel(m, chemin, q, plus) { try { return await demande(m, chemin, NUAGE && q && q.passe !== undefined ? await masque(chemin, q) : q, plus); } catch (e) { if (e.statut === 401 && e.quoi === 'connexion') finie(); throw e; } }      // session finie, compte retiré ou école arrêtée : retour à l'entrée
 async function demande(m, chemin, q, plus) {
   if (!SERVEUR) { try { return await root.HubEssai.traite(m, chemin, q, document.documentElement.lang === 'ar'); } catch (e) { if (e.statut) throw new Panne(e.statut, { quoi: e.quoi, ...e.plus }); throw e; } }
   let r; try { r = await fetch('api/' + chemin, { method: m, credentials: 'same-origin', cache: 'no-store', headers: q ? { 'Content-Type': 'application/json' } : {}, body: q ? JSON.stringify(q) : undefined, ...plus }); } catch (e) { throw new Panne(0, { quoi: 'reseau' }); }
-  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Panne(r.status, d); return d;
+  const d = await r.json().catch(() => ({})); if (!r.ok) throw new Panne(r.status, NUAGE && r.status === 429 && !d.quoi ? { quoi: 'limite' } : d); return d;      // 429 sans explication : la limite du jour de l'offre gratuite
 }
 
 /* ---------------------------------------------------------------- le rangement : une place par personne
@@ -49,7 +57,7 @@ function note(k, v) {
   const M = morceaux(k, v), n = empreintes(M), a = su[k] || {}, m = Date.now(); let c = false;
   for (const i in n) if (n[i] !== a[i]) { attente[`${k}|${i}`] = { k, i, v: JSON.parse(JSON.stringify(M[i])), m }; c = true; }
   if (k !== 'fond') for (const i in a) if (!(i in n)) { attente[`${k}|${i}`] = { k, i, v: null, m }; c = true; }
-  su[k] = n; if (c) { ecris(ICI, attend(), attente); prevois(2000); }
+  su[k] = n; if (c) { ecris(ICI, attend(), attente); prevois(RYTHME.envoi); }
 }
 const prevois = ms => { clearTimeout(minuteur); minuteur = setTimeout(envoie, ms); };
 async function envoie(vite) {
@@ -110,10 +118,10 @@ async function informe() { if (!SERVEUR && !root.HubEssai.commence()) return nul
 const ferme = id => cachees.has(id) && !(moi && moi.role === 'admin') ? 'admin' : eleve() && N.ferme(moi.regle, id) ? 'prof' : '';
 
 if (eleve()) {
-  attente = lis(ICI, attend(), {}); releve(); if (Object.keys(attente).length) prevois(500); bientot = setTimeout(signale, 800); setInterval(signale, 25e3); addEventListener('online', () => { echecs = 0; envoie(); signale(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) envoie(true); else signale(); }); addEventListener('pagehide', () => envoie(true));
+  attente = lis(ICI, attend(), {}); releve(); if (Object.keys(attente).length) prevois(500); bientot = setTimeout(signale, 800); setInterval(signale, RYTHME.signal); addEventListener('online', () => { echecs = 0; envoie(); signale(); }); document.addEventListener('visibilitychange', () => { if (document.hidden) envoie(true); else signale(); }); addEventListener('pagehide', () => envoie(true));
 }
 root.HubCompte = {
-  SERVEUR, N, store, appel, entre, sors, recommence, verifie, etape, signale, ferme, informe, applique, origine: id => origine[id], get moi() { return SERVEUR || !moi ? moi : root.HubEssai.traduis(moi, document.documentElement.lang === 'ar'); }, get infos() { return infos; }, eleve, adulte: () => !!moi && !eleve(), coupe: () => coupe,
+  SERVEUR, NUAGE, RYTHME, N, store, appel, entre, sors, recommence, verifie, etape, signale, ferme, informe, applique, origine: id => origine[id], get moi() { return SERVEUR || !moi ? moi : root.HubEssai.traduis(moi, document.documentElement.lang === 'ar'); }, get infos() { return infos; }, eleve, adulte: () => !!moi && !eleve(), coupe: () => coupe,
   sur: (q, f) => ecoute[q].push(f), finie: () => { const v = lis(S, 'hub-fin', 0); ote(S, 'hub-fin'); return !!v; }, classe: () => { const c = lis(L, 'hub-classe', null); return c && c.numero ? c : null; },
   adresse: () => (infos.adresse || location.origin + location.pathname).replace(/index\.html$/, '')
 };

@@ -1,0 +1,2 @@
+# les fichiers à double-cliquer de Windows gardent leurs fins de ligne, même dans le ZIP de GitHub
+*.cmd text eol=crlf

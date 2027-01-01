@@ -59,11 +59,23 @@ Chaque activité se fait dans l’atelier 3D, en quatre onglets : Comprendre, C�
 | École | e-mail et mot de passe | invite les profs, voit toutes ses classes, déplace un élève, remplace un prof |
 | Administration | e-mail et mot de passe | crée les écoles, montre, cache ou corrige une activité, voit seulement des nombres et l’état de la base de données |
 
-> Sur GitHub Pages, les quatre espaces marchent en mode essai, avec une école inventée gardée dans le navigateur. Avec le serveur du dossier `serveur/`, les comptes sont réels : voir [serveur/LISEZMOI.md](serveur/LISEZMOI.md).
+> Sur GitHub Pages, les quatre espaces marchent en mode essai, avec une école inventée gardée dans le navigateur. Pour de vrais comptes, voir « Utiliser le Hub » plus bas.
 
 **Classe sans compte** (`#educateur`) : l’éducateur choisit le départ des activités, les vues permises (blocs, code ou les deux) et l’ouverture de la correction : visible, après un essai, ou fermée. Une correction fermée s’ouvre avec un code à 4 chiffres, différent pour chaque activité. Un lien donne ces réglages à toute la classe.
 
 > Sans compte, ces réglages restent dans le navigateur ou voyagent dans le lien. Ils organisent la classe, mais ne protègent pas les corrections contre un jeune qui fouille dans les fichiers du site.
+
+## Utiliser le Hub
+
+Trois façons, toutes gratuites :
+
+| Façon | Comment | Comptes |
+|---|---|---|
+| Essayer | ouvrir https://montassarmoussah-bot.github.io/demo-tunbraille/ | une école inventée |
+| En ligne, pour toutes les écoles | un compte gratuit Cloudflare, puis double-cliquer sur `serveur/Mettre-en-ligne.cmd` | de vrais comptes, avec une base SQLite chez Cloudflare |
+| Sur un PC du club, même sans internet | double-cliquer sur `serveur/Demarrer-le-Hub.cmd` | de vrais comptes, avec une base SQLite sur le PC |
+
+Le mode d’emploi complet est dans [serveur/LISEZMOI.md](serveur/LISEZMOI.md).
 
 ## Pour qui
 
@@ -121,8 +133,9 @@ Chaque activité se fait dans l’atelier 3D, en quatre onglets : Comprendre, C�
 | `assets/js/noyau.js` | règles des comptes : qui a le droit de faire quoi, codes, blocages |
 | `assets/js/compte.js`, `essai.js` | connexion, sauvegarde du travail et suivi en direct ; école inventée quand il n’y a pas de serveur |
 | `assets/js/espaces.js`, `cartes.js`, `assets/espaces.css` | pages des quatre espaces ; QR et cartes à imprimer |
-| `serveur/` | serveur des comptes (Node 24, SQLite, rien d’autre à installer) |
-| `outils/test-comptes.js` | vérifie les règles, les droits de chaque rôle et le serveur : `node outils/test-comptes.js` |
+| `serveur/` | les comptes et leur base SQLite : sur un PC (`serveur.js`, Node 24) ou en ligne (`nuage.mjs`, Cloudflare) |
+| `wrangler.jsonc`, `.assetsignore`, `_headers` | réglages de la mise en ligne chez Cloudflare |
+| `outils/test-comptes.js` | vérifie les règles, les droits de chaque rôle, et les deux serveurs : `node outils/test-comptes.js` |
 | `assets/js/libre.js` | atelier libre : projets, composants, placement et câblage automatiques sur la plaque |
 | `assets/js/parts3d.js`, `signoboard3d.js`, `stage.js` | composants, SignoBoard et établi en 3D |
 | `assets/js/rover.js`, `rover3d.js`, `rover-ui.js` | rover : déplacement et capteur, modèle 3D et arène, interface |
@@ -143,7 +156,7 @@ La présentation sur plaque d’essai s’inspire du site [Learn Arduino](https:
 
 ```
 index.html, assets/                le Hub : Fondamentaux, SignoBot, atelier libre, quatre espaces
-serveur/                           serveur des comptes (facultatif)
+serveur/, wrangler.jsonc           comptes et base de données, sur un PC ou en ligne
 signobot/index.html                renvoi des anciens liens vers le Hub
 outils/                            tests et génération des fiches
 scenario/index.html                scénario, maquettes UX/UI et cahier des charges

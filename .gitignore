@@ -1,0 +1,5 @@
+# outils de Cloudflare et secrets : jamais sur GitHub
+.wrangler/
+.dev.vars*
+.env*
+node_modules/

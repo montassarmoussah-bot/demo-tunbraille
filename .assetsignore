@@ -1,0 +1,9 @@
+# ce que le site en ligne ne donne jamais
+.*
+_*
+node_modules
+outils
+serveur
+wrangler.jsonc
+*.md
+*.cmd

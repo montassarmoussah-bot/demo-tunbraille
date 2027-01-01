@@ -1,6 +1,6 @@
 /* Hub STEM4ALL · comptes : écoles, profs, classes, élèves et avancement · by TunBraille · Project STEM4ALL
-   Toutes les règles sont dans ce fichier. Il sert deux fois : au serveur (serveur/serveur.js, base SQLite) et à l'essai
-   dans le navigateur (essai.js), quand le Hub est posé sur un simple hébergement de pages.
+   Toutes les règles sont dans ce fichier. Il sert trois fois : au serveur d'un PC (serveur/serveur.js), au Hub en ligne (serveur/nuage.mjs)
+   et à l'essai dans le navigateur (essai.js), quand le Hub est posé sur un simple hébergement de pages.
    Qui voit quoi : l'administration voit des nombres, l'école ses classes, le prof les siennes, l'élève son travail. */
 (function (root) {
 'use strict';
@@ -67,7 +67,7 @@ const affichage = v => Object.fromEntries(Object.entries(v && typeof v === 'obje
 const etat = (s, t) => !s || t - s.v > ABSENT ? 'absent' : s.f ? 'fini' : s.a && t - s.d >= BLOQUE ? 'bloque' : 'avance';
 
 /* ---------------------------------------------------------------- base en mémoire (essai et tests)
-   La base du serveur a les mêmes fonctions : serveur/base.js */
+   La base du serveur a les mêmes fonctions : serveur/base-commune.js */
 function Memoire(T = {}) {
   for (const t in TABLES) T[t] = T[t] || {};
   const unique = Object.fromEntries(Object.entries(TABLES).map(([t, q]) => [t, q.index.split(' ').filter(i => i.endsWith('!')).map(i => i.slice(0, -1))]));
@@ -89,6 +89,7 @@ function Memoire(T = {}) {
 
 /* ================================================================ les règles
    O : { hache(texte), derive(secret, sel), hasard(n), maintenant(), installer }. Les trois premières changent entre serveur et navigateur.
+   En ligne, la mémoire du serveur peut s'effacer entre deux demandes : O.freins rend les freins gardés, O.garde(cle, frein) en garde un.
    Une fonction prépare d'abord ce qui est lent (hacher), puis change la base d'un seul coup dans base.tx(). */
 function Noyau(base, O) {
   const now = () => O.maintenant ? O.maintenant() : Date.now();
@@ -98,9 +99,9 @@ function Noyau(base, O) {
   function numero(n, t, champ) { for (let e = 0; ; e++) { let c = tire('123456789'); while (c.length < n + (e > 300 ? 1 : 0)) c += tire('0123456789'); if (!/^(\d)\1+$/.test(c) && !'0123456789876543210'.includes(c) && !base.par(t, champ, c).length) return c; } }
 
   /* --- freins : trop d'erreurs de suite, on fait attendre */
-  const freins = new Map();
+  const freins = new Map(O.freins || []);
   function frein(cle, max, quoi) { const f = freins.get(cle), t = now(); if (f && f.fin > t && f.n >= max) non(429, quoi || 'trop', quoi ? {} : { attente: Math.ceil((f.fin - t) / 1000) }); }
-  function rate(cle, duree = PAUSE) { const f = freins.get(cle), t = now(); if (!f || f.fin <= t) freins.set(cle, { n: 1, fin: t + duree }); else f.n++; if (freins.size > 5000) for (const [k, v] of freins) if (v.fin <= t) freins.delete(k); }
+  function rate(cle, duree = PAUSE) { const t = now(); let f = freins.get(cle); if (!f || f.fin <= t) freins.set(cle, f = { n: 1, fin: t + duree }); else f.n++; if (O.garde && (cle.startsWith('classe:') || f.n % 8 === 0)) O.garde(cle, f); if (freins.size > 5000) for (const [k, v] of freins) if (v.fin <= t) freins.delete(k); }
 
   /* --- qui demande ? */
   async function qui(j) {
@@ -288,6 +289,8 @@ function Noyau(base, O) {
   /* la base, en clair : combien de lignes, quelle place, où en sont les copies ; jamais un nom d'élève */
   route('GET', 'donnees', 'admin', () => ({ compte: { ecole: base.nombre('ecole'), adulte: base.nombre('compte'), classe: base.nombre('classe'), eleve: base.nombre('eleve'), fait: base.nombre('avance', 'fait', 1), programme: base.nombre('travail', 'k', 'code') }, base: O.etatBase ? O.etatBase() : null }));
   route('POST', 'donnees/copie', 'admin', c => { if (!O.copie) non(404, 'introuvable'); O.copie(); ecris(c, 'copie'); return { base: O.etatBase() }; });
+  /* en ligne seulement : toute la base revient à une heure passée */
+  route('POST', 'donnees/retour', 'admin', async c => { if (!O.retour) non(404, 'introuvable'); const t = Number(c.q.quand); if (!(t > now() - 30 * JOUR && t < now() - MIN)) non(400, 'saisie', { champ: 'quand' }); await O.retour(t); return {}; });
   /* textes et visibilité d'une activité : l'arabe et le français vont toujours ensemble */
   route('PUT', 'activites/:id', 'admin', c => base.tx(() => {
     if (!ACT.test(c.id)) non(404, 'introuvable'); const v = (k, max) => texte(c.q[k], k, max, 0), a = { id: c.id, cachee: c.q.cachee ? 1 : 0, tf: v('tf', 90), ta: v('ta', 90), df: v('df', 700), da: v('da', 700) }; if (!a.tf !== !a.ta) non(400, 'langue', { champ: a.tf ? 'ta' : 'tf' }); if (!a.df !== !a.da) non(400, 'langue', { champ: a.df ? 'da' : 'df' });
@@ -308,6 +311,6 @@ function Noyau(base, O) {
   return { traite, secours, complete, routes: R };
 }
 
-const api = { Noyau, Memoire, Refus, TABLES, AGES, CLASSE, IDENT, lis, joli, etat, ferme, reglage, affichage, ACT };
+const api = { Noyau, Memoire, Refus, TABLES, AGES, CLASSE, IDENT, lis, joli, secret, etat, ferme, reglage, affichage, ACT };
 if (typeof module !== 'undefined') module.exports = api; else root.HubNoyau = api;
 })(typeof window !== 'undefined' ? window : globalThis);

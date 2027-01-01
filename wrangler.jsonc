@@ -1,0 +1,15 @@
+{
+  // Hub STEM4ALL en ligne, avec sa base de données, sur l'offre gratuite de Cloudflare · by TunBraille · Project STEM4ALL
+  // Mettre en ligne :  npx wrangler deploy      Mode d'emploi : serveur/LISEZMOI.md
+  "name": "hub-stem4all",
+  "main": "serveur/nuage.mjs",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  // Les pages du Hub. Ce qui ne doit pas être mis en ligne est dans .assetsignore.
+  "assets": { "directory": "./", "binding": "PAGES", "run_worker_first": ["/", "/index.html", "/scenario/*", "/signobot/*", "/api/*"] },
+  // La base : un seul objet durable, avec SQLite.
+  "durable_objects": { "bindings": [{ "name": "BASE", "class_name": "Base" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Base"] }],
+  // Le journal garde les messages du Hub, jamais l'adresse des demandes : un lien d'invitation est un secret.
+  "observability": { "enabled": true, "logs": { "invocation_logs": false } }
+}
