@@ -15,8 +15,8 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 
 | Page | Lien |
 |---|---|
-| Le Hub : 95 activités Fondamentaux en 3D (électronique, Arduino sur plaque d’essai, ESP32, robotique, projet robot NOQTA), programmées en blocs ou en code, 71 fiches de composants avec leur cours, atelier libre et SignoBot. Quatre espaces en mode essai : élève, prof, école, administration | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
-| Atelier SignoBot : la SignoBoard en 3D, 15 activités, et 3 niveaux sur breadboard | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
+| Le Hub : 95 activités Fondamentaux en 3D (électronique, Arduino, ESP32 et robotique sur plaque d’essai, projet robot NOQTA), programmées en blocs ou en code, 71 fiches de composants avec leur cours, atelier libre et SignoBot. Quatre espaces en mode essai : élève (numéro de la classe et ID), prof, école, administration | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| Atelier SignoBot : la SignoBoard en 3D, 15 activités, et 3 activités sur plaque d’essai | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
 | Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
 

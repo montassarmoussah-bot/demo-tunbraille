@@ -27,7 +27,7 @@ class Stage {
   clear() {
     const G = []; this.world.traverse(o => { if (o.userData.garde) G.push(o); }); G.forEach(o => o.parent.remove(o));
     this.world.traverse(o => { if (o.geometry) o.geometry.dispose(); const m = o.material; (Array.isArray(m) ? m : [m]).forEach(x => { if (x && x.map && x.map.cv && !x.map.keep && x.map !== root.HubParts.glowTex()) { x.map.dispose(); x.dispose(); } }); });
-    this.world.clear(); this.rep = null; this.obj = {}; this.wires = []; this.hits = []; this.lab = null; this.rv = null; this.follow = true;
+    this.world.clear(); this.rep = null; this.col = {}; this.obj = {}; this.wires = []; this.hits = []; this.lab = null; this.rv = null; this.follow = true;
   }
   /* monte la scène d'une leçon */
   load(lab, lang, keep) {
@@ -38,6 +38,8 @@ class Stage {
       const p = S.parts[id], pos = lab.partsDef[id][1] || [0, 0]; let c = HM && HM.piece(p, S, lang, lab); if (!c) { c = build(p, S, lang, pos[2]); c.g.position.set(pos[0], 0, pos[1]); c.g.rotation.y = -(pos[2] || 0) * Math.PI / 180; } this.world.add(c.g); c.g.updateMatrixWorld(true); this.obj[id] = c; this.hits.push(...c.hit);
       if (!c.nofit) { const b = new T.Box3(), q = new T.Box3(); c.g.traverse(o => { if (o.isMesh && !(o.material.depthWrite === false && !o.material.map)) { q.setFromObject(o); if (!q.isEmpty()) b.union(q); } }); (c.more || []).forEach(v => b.expandByPoint(v)); if (p.type === 'sonar' && !c.o.jsn && !c.o.ghost && !c.o.nu) b.expandByPoint(new V3(pos[0] + 5, 1, pos[1])); if (c.o.k === 'radar') { b.expandByPoint(new V3(pos[0] + 3, 1, pos[1] - 4)); b.expandByPoint(new V3(pos[0] - 3, 1, pos[1] - 4)); } box.union(b); for (let i = 0; i < 8; i++) pts.push(new V3(i & 1 ? b.max.x : b.min.x, i & 2 ? Math.min(b.max.y, 5.4) : 0, i & 4 ? b.max.z : b.min.z)); }
     }
+    /* carte enfichée : chaque colonne connaît la broche qui la touche */
+    const HQ = root.HubPlaque; if (HM && HQ && lab.trous) for (const id in lab.trous) if (S.parts[id].m.mcu) for (const t in lab.trous[id]) this.col[HQ.noeudDe(lab.trous[id][t])] = id + '.' + t;
     const geo = new T.SphereGeometry(0.115, 10, 8); this.beads = new T.InstancedMesh(geo, new T.MeshBasicMaterial({ color: '#FFFFFF' }), Math.max(1, S.wires.length * 14)); this.beads.frustumCulled = false; this.beads.setColorAt(0, new T.Color('#fff')); this.world.add(this.beads);
     const used = {}; S.wires.forEach((w, k) => { if (w.c === '-') { this.wires.push(null); return; } const h = lab.bouts ? lab.bouts[k] : {}, a = this.pt(w.a, used, h.a), b = this.pt(w.b, used, h.b); this.wires.push({ w, k, a, b, ...this.bout(w.a, 'a'), ...this.bout(w.b, 'b'), u: Math.random(), col: COLORS[w.c] || '#888' }); this.draw(this.wires[k]); });
     this.box = box; if (!keep) { this.touched = false; this.fit(); }
@@ -75,8 +77,8 @@ class Stage {
     const z = this.lab && this.lab.L.z ? 1 / this.lab.L.z * 0.82 : 1, to = c.clone().addScaledVector(dir, hi * z); this.sun.target.position.copy(c); if (now || still()) { this.cam.position.copy(to); this.ctl.target.copy(c); this.fly = null; } else { this.fly = { a: this.cam.position.lengthSq() < 1 ? to.clone().multiplyScalar(1.35) : c.clone().addScaledVector(new V3(0.75, 0.9, 0.8).normalize(), hi * 1.35), b: to, ta: this.ctl.target.clone(), tb: c, t: 0 }; }
   }
   /* rapproche la vue de quelques points, sans changer l'angle ; null : tout revoir */
-  viser(P, marge = 1.5) {
-    if (!P) { this.touched = false; this.fit(); return; } const b = new T.Box3().setFromPoints(P), c = b.getCenter(new V3()), r = Math.max(1.1, b.getSize(new V3()).length() / 2) * marge, t = Math.tan(this.cam.fov * Math.PI / 360), d = Math.max(6, r / t / Math.min(1, this.cam.aspect)), dir = this.cam.position.clone().sub(this.ctl.target).normalize(); if (dir.y < 0.72) { dir.y = 0.95; dir.normalize(); }
+  viser(P, marge = 1.5, haut) {
+    if (!P) { this.touched = false; this.fit(); return; } const b = new T.Box3().setFromPoints(P), c = b.getCenter(new V3()), r = Math.max(1.1, b.getSize(new V3()).length() / 2) * marge, t = Math.tan(this.cam.fov * Math.PI / 360), d = Math.max(6, r / t / Math.min(1, this.cam.aspect)), dir = this.cam.position.clone().sub(this.ctl.target).normalize(); if (dir.y < 0.72) { dir.y = 0.95; dir.normalize(); } if (haut) dir.set(dir.x * 0.3, 1, Math.max(0.12, dir.z * 0.28)).normalize();
     const to = c.clone().addScaledVector(dir, d); this.touched = true; if (still()) { this.cam.position.copy(to); this.ctl.target.copy(c); this.fly = null; } else this.fly = { a: this.cam.position.clone(), b: to, ta: this.ctl.target.clone(), tb: c, t: 0 };
   }
   /* repères qui clignotent sur des trous ou des broches : [{ p, col, large }] */
@@ -94,7 +96,7 @@ class Stage {
   }
   events() {
     const el = this.r.domElement; let down = null, held = null;
-    el.addEventListener('pointerdown', e => { if (!this.lab) return; const p = this.pick(e); down = { x: e.clientX, y: e.clientY, p }; if (p && (p.press || p.boot)) { this.ctl.enabled = false; held = p; this.on.press && this.on.press(p, true); } }, true);
+    el.addEventListener('pointerdown', e => { if (!this.lab) return; const p = this.pick(e); down = { x: e.clientX, y: e.clientY, p }; /* pendant un montage, toucher un bouton ne l'enfonce pas : on vise peut-être le trou qu'il cache */ if (p && (p.press || p.boot) && !(this.on.monte && this.on.monte())) { this.ctl.enabled = false; held = p; this.on.press && this.on.press(p, true); } }, true);
     const up = e => { if (held) { this.on.press && this.on.press(held, false); held = null; this.ctl.enabled = true; } else if (down && e.type === 'pointerup' && Math.hypot(e.clientX - down.x, e.clientY - down.y) < 6) { if (down.p) this.on.click && this.on.click(down.p); else this.on.vide && this.on.vide(); } down = null; };
     addEventListener('pointerup', up); addEventListener('pointercancel', up);
     this.ctl.addEventListener('start', () => { this.touched = true; this.fly = null; });
@@ -124,7 +126,7 @@ class Stage {
   /* point 3D → place dans la scène, en pixels */
   ecran(p) { const v = p.clone().project(this.cam); return [(v.x + 1) / 2 * this.el.clientWidth, (1 - v.y) / 2 * this.el.clientHeight, v.z < 1]; }
   /* fil de données : impulsions visibles quand la broche vient d'agir */
-  sig(w, S) { for (const [e, d] of [[w.a, 1], [w.b, -1]]) { const [id, t] = S.split(e), p = S.parts[id]; if (!p.m.mcu) continue; const n = root.HubSim.pinNum(p.type, t); if (n === null) continue; if (S.t - (p.act[n] === undefined ? -9 : p.act[n]) < 0.25) return d; } return 0; }
+  sig(w, S) { for (const [e0, d] of [[w.a, 1], [w.b, -1]]) { const e = this.col[e0] || e0, [id, t] = S.split(e), p = S.parts[id]; if (!p.m.mcu) continue; const n = root.HubSim.pinNum(p.type, t); if (n === null) continue; if (S.t - (p.act[n] === undefined ? -9 : p.act[n]) < 0.25) return d; } return 0; }
 }
 root.HubStage = Stage;
 })(window);

@@ -1,11 +1,11 @@
-/* Hub STEM4ALL · atelier libre : projets du jeune, composants câblés tout seuls sur l'Arduino Uno · by TunBraille · Project STEM4ALL
+/* Hub STEM4ALL · atelier libre : projets du jeune, composants posés et câblés tout seuls sur une plaque d'essai, à côté de l'Arduino Uno · by TunBraille · Project STEM4ALL
    Un projet : { i, n nom, p [{ c composant, b broches, o réglages }], m activité dont on reprend le montage, t date } */
 (function (root) {
 'use strict';
 const D = ['2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13'], P = ['9', '10', '11', '6', '5', '3'], AN = ['A0', 'A1', 'A2', 'A3', 'A4', 'A5'];
 const env = (e, min, max, u, l, st) => ({ k: 'env', e, min, max, st: st || 1, u, l });
 const COL = [['red', ['Rouge', 'أحمر']], ['green', ['Verte', 'أخضر']], ['yellow', ['Jaune', 'أصفر']], ['blue', ['Bleue', 'أزرق']], ['white', ['Blanche', 'أبيض']]];
-/* t pièce 3D · w largeur · a placée devant (broches analogiques) · s signaux [borne, famille de broches, couleur du fil, nom] · v borne +, g borne − */
+/* t pièce tout-en-un, utilisée seulement quand il n'y a plus de place sur les plaques · w largeur · a placée devant (broches analogiques) · s signaux [borne, famille de broches, couleur du fil, nom] · v borne +, g borne − */
 const C = {
   led: { t: 'ledmod', w: 2.4, s: [['sig', 'P', 'o']], g: 'gnd', o: { c: 'red' }, n: ['LED', 'مصباح LED'], d: ['S’allume et se règle.', 'يشتعل ويُضبط ضوؤه.'] },
   rgb: { t: 'rgbmod', w: 3.2, s: [['r', 'P', 'r', ['rouge', 'أحمر']], ['g', 'P', 'g', ['vert', 'أخضر']], ['b', 'P', 'b', ['bleu', 'أزرق']]], g: 'gnd', n: ['LED RVB', 'مصباح RGB'], d: ['Toutes les couleurs.', 'كل الألوان.'] },
@@ -22,26 +22,79 @@ const C = {
 };
 const fam = f => f === 'P' || f === 'D' ? D : f === 'A' ? AN : f === 'SDA' ? ['A4'] : ['A5'], first = f => f === 'P' ? P.concat(D) : f === 'D' ? ['2', '4', '7', '8', '12', '13', '3', '5', '6', '9', '10', '11'] : fam(f);
 const used = p => new Set(p.flatMap(q => q.b));
+
+/* ------------------------------------------------------------ place des pièces, comme on le ferait à la main (trous : voir plaque.js)
+   Une zone est une moitié de plaque : 0 devant, 1 derrière le sillon ; 2 et 3 pareil sur la deuxième plaque.
+   Chaque pièce prend quelques colonnes ; ses fils vont au rail + ou − le plus proche. */
+const RAILS = ['b', 'h', 'B', 'H'], xr = n => n - 1 + Math.floor((n - 1) / 5) - 14, ORDRE = ['son', 'btn', 'pot', 'ecr', 'rgb', 'dht', 'ldr', 'buz', 'led'], CHEZ = { btn: [5, [0, 1], [2, 3]], pot: [6, [0], [2]], ecr: [11, [1], [3], [2], [0]], rgb: [12, [0], [1], [2], [3]], dht: [6, [1], [3], [0], [2]], ldr: [5, [0], [1], [2], [3]], buz: [5, [1], [0], [3], [2]], led: [3, [0], [1], [2], [3]] };
+const RES = (r, tag) => ['res', null, { r, tag }];
+function pose(liste, c0, zmax, jeu) {
+  const pris = RAILS.map(() => new Set()), rail = {}, p = {}, b = {}, w = [], reste = [], niv = { '+': -1, '-': -1 };
+  const T = (z, r, c) => { const s = (z & 1 ? 'jihgf' : 'abcde')['abcde'.indexOf(r)] + c; return z > 1 ? s.toUpperCase() : s; };
+  /* trou libre d'un rail, le plus près possible d'une colonne ; les trous 1 et 2 servent à amener le courant */
+  const R = (s, z, c) => { const k = s + RAILS[z], u = rail[k] = rail[k] || new Set(); let m = 0; for (let n = 3; n <= 25; n++) if (!u.has(n) && (!m || Math.abs(xr(n) - c + 15.5) < Math.abs(xr(m) - c + 15.5))) m = n; u.add(m); niv[s] = Math.max(niv[s], z); return 'bb.' + k + m; };
+  const loge = ([l, ...Z]) => { for (const zs of Z) if (zs[0] <= zmax) for (let c = c0; c + l - 1 <= 30; c++) { let ok = true; for (let i = c; i < c + l + jeu && ok; i++) if (zs.some(z => pris[z].has(i))) ok = false; if (!ok) continue; for (let i = c; i < c + l + jeu; i++) zs.forEach(z => pris[z].add(i)); return [zs[0], c]; } return null; };
+  const devant = liste.some(k => k[0].c === 'son'), L = liste.filter(k => ORDRE.includes(k[0].c)).sort((a, k) => ORDRE.indexOf(a[0].c) - ORDRE.indexOf(k[0].c));
+  for (const [q, d, id] of L) {
+    const [n0, n1, n2] = q.b.map(pinT), B = (z, r, c) => 'bb.' + T(z, r, c), met = (k, o, h) => { p[k] = o; b[k] = h; }, f = (x, y, c) => w.push(`${x} ${y} ${c}`);
+    /* le capteur de distance regarde l'élève : bord avant de la première plaque, à droite */
+    if (q.c === 'son') { for (let i = 13; i <= 30; i++) pris[0].add(i); met(id, ['sonar', null, {}], 'a20 a21 a22 a23'); f(R('+', 0, 11), 'bb.c20', 'r'); f('bb.c23', R('-', 0, 11), 'k'); f('uno.' + n0, 'bb.c21', 'y'); f('bb.c22', 'uno.' + n1, 'g'); continue; }
+    const o = loge(CHEZ[q.c]); if (!o) { reste.push(id); continue; } const [z, c] = o, tag = n0;
+    if (q.c === 'led') { met(id, ['led', null, Object.assign({}, q.o, { tag })], `${T(z, 'd', c)} ${T(z, 'd', c + 1)}`); met(id + 'r', RES(220, tag), `${T(z, 'a', c + 1)} ${R('-', z, c + 1).slice(3)}`); f('uno.' + n0, B(z, 'b', c), 'o'); }
+    if (q.c === 'buz') { met(id, ['buzzer', null, { tag }], `${T(z, 'e', c + 1)} ${T(z, 'e', c + 4)}`); f('uno.' + n0, B(z, 'a', c + 1), 'p'); f(B(z, 'a', c + 4), R('-', z, c + 4), 'k'); }
+    if (q.c === 'btn') { met(id, ['button', null, { tag, c: '#2F7DF0' }], `${T(z, 'd', c + 1)} ${T(z, 'd', c + 3)}`); met(id + 'r', RES(10000, tag), `${T(z, 'a', c + 3)} ${R('-', z, c + 3).slice(3)}`); f(R('+', z, c + 1), B(z, 'a', c + 1), 'r'); f(B(z, 'b', c + 3), 'uno.' + n0, 'b'); }
+    if (q.c === 'pot') { met(id, ['pot', null, Object.assign({}, q.o, { tag })], [1, 3, 5].map(i => T(z, 'b', c + i)).join(' ')); f(R('+', z, c + 1), B(z, 'a', c + 1), 'r'); f(B(z, 'a', c + 5), R('-', z, c + 5), 'k'); f(B(z, 'a', c + 3), 'uno.' + n0, 'y'); }
+    if (q.c === 'ldr') { met(id, ['ldr', null, { tag }], `${T(z, 'd', c + 1)} ${T(z, 'd', c + 3)}`); met(id + 'r', RES(10000, tag), `${T(z, 'a', c + 3)} ${R('-', z, c + 3).slice(3)}`); f(R('+', z, c + 1), B(z, 'a', c + 1), 'r'); f(B(z, 'b', c + 3), 'uno.' + n0, 'y'); }
+    if (q.c === 'dht') { met(id, ['dht', null, { tag }], [2, 3, 4].map(i => T(z, z & 1 ? 'd' : 'b', c + i)).join(' ')); f(R('+', z, c + 2), B(z, 'a', c + 2), 'r'); f(B(z, 'a', c + 4), R('-', z, c + 4), 'k'); f(B(z, z & 1 ? 'b' : 'd', c + 3), 'uno.' + n0, 'y'); }
+    if (q.c === 'ecr') { const r1 = z & 1 ? 'a' : 'c', r2 = z & 1 ? 'b' : 'd'; met(id, ['oled', null, {}], [4, 5, 6, 7].map(i => T(z, z & 1 ? 'd' : 'a', c + i)).join(' ')); f(B(z, r1, c + 4), R('-', z, c + 4), 'k'); f(R('+', z, c + 5), B(z, r1, c + 5), 'r'); f(B(z, r2, c + 7), 'uno.' + n0, 'g'); f(B(z, r2, c + 6), 'uno.' + n1, 'b'); }
+    /* rouge à droite, vert et bleu à gauche : les trois résistances ne se touchent pas */
+    if (q.c === 'rgb') { met(id, ['rgb', null, { tag }], [7, 5, 4, 6].map(i => T(z, 'd', c + i)).join(' ')); met(id + 'r', RES(220, n0), `${T(z, 'b', c + 11)} ${T(z, 'b', c + 7)}`); met(id + 'g', RES(220, n1), `${T(z, 'a', c + 1)} ${T(z, 'a', c + 5)}`); met(id + 'b', RES(220, n2), `${T(z, 'b', c)} ${T(z, 'b', c + 4)}`); f('uno.' + n0, B(z, 'e', c + 11), 'r'); f('uno.' + n1, B(z, 'e', c + 1), 'g'); f('uno.' + n2, B(z, 'e', c), 'b'); f(B(z, 'a', c + 6), R('-', z, c + 6), 'k'); }
+  }
+  /* moteurs, servos et plante restent sur la table, à droite des plaques */
+  const X0 = 13.8, dz = devant ? 1 : 0; let k = 0, libre = null;
+  liste.filter(q => !ORDRE.includes(q[0].c)).forEach(([q, d, id]) => {
+    const tag = pinT(q.b[0]); let X, Z; if (d.plus) { X = X0 + 5.6 * k++; Z = 1.2; } else if (libre) { [X, Z] = libre; libre = null; } else { X = X0 + 5.6 * k++; Z = 0.4; libre = [X, -6.6]; }
+    p[id] = [d.t, [X, Z], { tag }]; if (d.plus) p[id + 'm'] = [d.plus, [X, -4.6], { fan: 1 }]; w.push(`${id}.${d.v} ${R('+', dz, 30)} r`, `${id}.${d.g} ${R('-', dz, 30)} ${q.c === 'srv' ? 'n' : 'k'}`); d.s.forEach((s, i) => w.push(`uno.${pinT(q.b[i])} ${id}.${s[0]} ${s[2]}`)); if (d.plus) w.push(`${id}.ma ${id}m.+ o`, `${id}.mb ${id}m.- p`);
+  });
+  /* le courant : de l'Uno au premier rail, puis d'un rail au suivant */
+  const amene = []; if (niv['+'] >= 0) amene.push('uno.5V bb.+b2 r'); if (niv['-'] >= 0) amene.push('uno.GND bb.-b1 k');
+  [['b', 'h', 1, 2], ['h', 'B', 2, 1], ['B', 'H', 1, 2]].forEach(([u, v, n1, n2], i) => { if (niv['+'] > i) amene.push(`bb.+${u}${n1} bb.+${v}${n1} r`); if (niv['-'] > i) amene.push(`bb.-${u}${n2} bb.-${v}${n2} k`); });
+  return { p, b, w: amene.concat(w), reste, deux: Math.max(niv['+'], niv['-']) > 1 || Object.values(b).some(h => /[A-J]\d/.test(h)) };
+}
+/* on aère quand il y a de la place, puis on serre, puis on ajoute une deuxième plaque */
+function plaque(liste) { let r; for (const [c0, z, j] of [[6, 1, 1], [3, 1, 1], [1, 1, 0], [3, 3, 1], [1, 3, 0]]) { r = pose(liste, c0, z, j); if (!r.reste.length) break; } return r; }
+const enListe = p => p.map((q, i) => [q, C[q.c], 'c' + i]).filter(k => k[1]);
 /* ajoute un composant sur les premières broches libres ; null s'il n'y a plus de place */
-function add(p, c) { const d = C[c], u = used(p), b = []; if (d.one && p.some(q => q.c === c)) return null; for (const s of d.s) { const n = first(s[1]).find(x => !u.has(x)); if (!n) return null; u.add(n); b.push(n); } const q = { c, b }; if (d.o) q.o = Object.assign({}, d.o); p.push(q); return q; }
+function add(p, c) { const d = C[c], u = used(p), b = []; if (d.one && p.some(q => q.c === c)) return null; for (const s of d.s) { const n = first(s[1]).find(x => !u.has(x)); if (!n) return null; u.add(n); b.push(n); } const q = { c, b }; if (d.o) q.o = Object.assign({}, d.o); p.push(q); if (plaque(enListe(p)).reste.length) { p.pop(); return null; } return q; }
 const pinT = b => /^A/.test(b) ? b : 'D' + b;
 
+/* schéma électrique du projet, au format de schemas.js */
+function schema(liste) {
+  const S = [], n = b => (P.includes(b) ? '~' : '') + b, br = [], mod = (q, d, f) => S.push({ mod: d.n, s: /srv|mot/.test(q.c) ? 'M' : '', f: f.concat([['5V', d.v === 'vcc' && q.c === 'srv' ? '+' : 'VCC', 'p'], ['GND', q.c === 'srv' ? '−' : 'GND', 'n']]) });
+  liste.forEach(([q, d]) => {
+    if (q.c === 'led') br.push([n(q.b[0]), ['r:220 Ω', 'led']]); else if (q.c === 'rgb') [['rouge|أحمر'], ['verte|أخضر'], ['bleue|أزرق']].forEach(([c], i) => br.push([n(q.b[i]), ['r:220 Ω', 'led:' + c]]));
+    else if (q.c === 'btn') S.push({ div: ['5V', 'b', q.b[0], 'r:10 kΩ', 'GND'] }); else if (q.c === 'pot') S.push({ div: ['5V', 'pot:10 kΩ', q.b[0], '', 'GND'] }); else if (q.c === 'ldr') S.push({ div: ['5V', 'ldr', q.b[0], 'r:10 kΩ', 'GND'] });
+    else if (q.c === 'buz') S.push({ de: q.b[0], el: ['bz'], a: 'GND' });
+    else mod(q, d, d.s.map((s, i) => [q.c === 'ecr' ? q.b[i] : n(q.b[i]), q.c === 'mot' ? ['A-IA', 'A-IB'][i] : q.c === 'srv' ? ['signal', 'إشارة'] : /sol|dht/.test(q.c) ? 'OUT' : { trig: 'Trig', echo: 'Echo', sda: 'SDA', scl: 'SCL' }[s[0]], ['a', 'b'][i] || 'a']));
+  });
+  if (br.length) S.push({ br, a: 'GND' }); return S.length ? S : undefined;
+}
 /* projet → montage au format des leçons (voir m1.js) */
 function build(pr, HUB) {
   const base = { a: { t: pr.n, i: '', l: [] }, y: [], q: null, own: 1 };
   if (pr.m && HUB.L[pr.m]) { const L = HUB.L[pr.m], v = L.va ? L.va.v[L.va.d] : L; const o = Object.assign({}, L, v, base, { va: null, m: null, ide: 0, carte: 0, trous: 0, px: null, df: null }); if (L.rv) Object.assign(o, { goal: null, flow: [], edit: 1, ms: ['Arène libre : invente ta mission. Touche le plan pour poser une boîte.', 'ساحة حرّة: ابتكر مهمّتك. المس المخطّط لتضع صندوقاً.'] }); return o; }
-  const p = { uno: ['uno', [0, 0], {}] }, w = [], c = [], r = [], e = new Set(), back = [], front = []; let snd = 0;
-  pr.p.forEach((q, i) => { const d = C[q.c]; if (d) (d.a ? front : back).push([q, d, 'c' + i]); });
-  const place = (row, z, dz) => { for (let i = 0; i < row.length;) { let W = 0, n = 0; while (i + n < row.length && (n === 0 || W + row[i + n][1].w + 0.7 <= 19)) { W += row[i + n][1].w + 0.7; n++; } let x = -(W - 0.7) / 2; for (const [q, d, id] of row.slice(i, i + n)) { const X = +(x + d.w / 2).toFixed(2), o = Object.assign({}, q.o, d.a ? { back: 1 } : {}); if (q.b.length === 1) o.tag = pinT(q.b[0]); p[id] = [d.t, [X, z], o]; if (d.plus) p[id + 'm'] = [d.plus, [X, z - 4.6], { fan: 1 }]; x += d.w + 0.7; } if (row.slice(i, i + n).some(k => k[1].plus)) z += dz * 0.8; i += n; z += dz; } };
-  place(back, -6.2, -5.2); place(front, 5.8, 5);
-  [...back, ...front].forEach(([q, d, id]) => {
-    d.s.forEach((s, k) => w.push(`uno.${pinT(q.b[k])} ${id}.${s[0]} ${s[2]}`)); if (d.v) w.push(`uno.5V ${id}.${d.v} r`); w.push(`uno.${d.a ? 'GND' : 'GND2'} ${id}.${d.g} k`); if (d.plus) w.push(`${id}.ma ${id}m.+ r`, `${id}.mb ${id}m.- k`);
+  const liste = enListe(pr.p), M = plaque(liste), p = { uno: ['uno', [-6.2, 0.2], {}], bb: ['bb', [4.8, -0.4], {}] }, w = M.w, c = [], r = [], e = new Set(), et = []; let snd = 0;
+  if (M.deux) p.b2 = ['bb', [4.8, -0.4 - 21 * 2.54 * 0.126], {}]; Object.assign(p, M.p);
+  /* projet reçu avec trop de pièces : celles qui n'ont plus de place gardent leur module tout prêt */
+  M.reste.forEach((id, n) => { const [q, d] = liste.find(k => k[2] === id); p[id] = [d.t, [-9 + (n % 6) * 4, 8.6 + Math.floor(n / 6) * 5], Object.assign({}, q.o, { back: 1, tag: pinT(q.b[0]) })]; d.s.forEach((s, k) => w.push(`uno.${pinT(q.b[k])} ${id}.${s[0]} ${s[2]}`)); if (d.v) w.push(`uno.5V ${id}.${d.v} r`); w.push(`uno.GND ${id}.${d.g} k`); });
+  liste.forEach(([q, d, id]) => {
+    et.push([id, q.b.length === 1 ? d.n.map(n => `${n} · ${pinT(q.b[0])}`) : d.n, d.d]);
     const T = (f, a) => [`${f} (${pinT(q.b[0])})`, `${a} (${pinT(q.b[0])})`];
     if (q.c === 'btn') c.push({ k: 'btn', id, l: T('Appuyer', 'اضغط') }); if (q.c === 'pot') c.push({ k: 'rng', id, o: 'x', min: 0, max: 1, st: 0.01, u: '%', l: T('Potentiomètre', 'المقاومة المتغيّرة') }); if (q.c === 'led') c.push({ k: 'opt', id, o: 'c', v: COL, l: T('Couleur', 'اللون'), keep: q });
     if (q.c === 'ldr') e.add('light'); if (q.c === 'son') e.add('dist'); if (q.c === 'dht') { e.add('temp'); e.add('hum'); } if (q.c === 'sol') e.add('water'); if (q.c === 'buz') snd = 1; if (d.a && q.b.length === 1) r.push(`V uno.${q.b[0]} uno.GND`);
   });
   const E = { light: env('light', 0, 1, '%', ['Lumière de la pièce', 'ضوء الغرفة'], 0.01), dist: env('dist', 3, 100, 'cm', ['Distance de l’obstacle', 'بُعد العائق']), temp: env('temp', 0, 45, '°C', ['Température', 'الحرارة']), hum: env('hum', 10, 95, '%', ['Humidité', 'الرطوبة']), water: env('water', 0, 100, '%', ['Eau dans la terre', 'الماء في التربة']) };
-  e.forEach(k => c.push(E[k])); return Object.assign(base, { p, w: w.join(' | '), cd: { uno: 0 }, c, r, snd, z: pr.p.length ? undefined : 0.8 });
+  e.forEach(k => c.push(E[k])); return Object.assign(base, { bb: 1, p, b: M.b, w: w.join(' | '), cd: { uno: 0 }, c, r, snd, et, sch: schema(liste), fin: ['Tout est branché. Tu peux écrire ton programme.', 'كل شيء موصول. يمكنك الآن كتابة برنامجك.'], z: pr.p.length ? undefined : 0.9 });
 }
 /* blocs tout prêts pour les composants du projet, avec leurs broches */
 function useful(pr, fly) {

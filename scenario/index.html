@@ -230,7 +230,7 @@ ul.list li::marker{color:var(--accent)}
     <div class="filters">
       <div class="seg" role="group" aria-label="Priorité" id="prio"><button type="button" data-v="" aria-pressed="true">Toutes</button><button type="button" data-v="i" aria-pressed="false">Indispensable</button><button type="button" data-v="m" aria-pressed="false">Important</button><button type="button" data-v="s" aria-pressed="false">Souhaité</button></div>
       <label class="sr" for="q" style="position:absolute;left:-9999px">Chercher une exigence</label>
-      <input id="q" type="search" placeholder="Chercher : braille, USB, hors-ligne…" autocomplete="off">
+      <input id="q" type="search" placeholder="Chercher : voix, USB, hors-ligne…" autocomplete="off">
       <span class="count" id="cnt"></span>
     </div>
     <div class="tw"><table class="stack"><thead><tr><th>N°</th><th>Exigence</th><th>Priorité</th><th>Écrans</th></tr></thead><tbody id="req"></tbody></table></div>
@@ -264,7 +264,7 @@ ul.list li::marker{color:var(--accent)}
         </g>
         <g fill="currentColor" font-size="12.5" style="color:var(--muted)">
           <text x="36" y="86">navigateur, 3D, blocs, simulation</text><text x="36" y="191">Tauri : même interface, hors-ligne</text><text x="36" y="301">option : leçons, blocs, simulation</text>
-          <text x="426" y="86">écoles, comptes, classes, cartes</text><text x="426" y="106">progression, activités, médias</text><text x="426" y="126">statistiques, sauvegardes</text>
+          <text x="426" y="86">écoles, comptes, classes, ID</text><text x="426" y="106">progression, activités, médias</text><text x="426" y="126">statistiques, sauvegardes</text>
           <text x="716" y="86">arduino-cli dans un conteneur</text><text x="716" y="106">pour le Hub web</text>
           <text x="716" y="321">Arduino Uno, Nano, Mega ou ESP32</text>
         </g>
@@ -306,7 +306,7 @@ ul.list li::marker{color:var(--accent)}
 
   <footer class="foot">
     <p>Scénario du Hub STEM4ALL · by TunBraille · Project STEM4ALL · document de travail · décembre 2026. Les personnages, prénoms et chiffres des maquettes sont des exemples.</p>
-    <p>Les activités et le câblage suivent la carte SignoBoard (révision D) : 15 modules, barrette de 44 broches, lettres-codes en braille.</p>
+    <p>Les activités et le câblage suivent la carte SignoBoard (révision D) : 15 modules, barrette de 44 broches, une lettre par module.</p>
   </footer>
 </div>
 
@@ -356,9 +356,6 @@ function board(wire) {
   if (wire) s += '<path d="M1183 640C1200 380 1500 300 2190 250" fill="none" stroke="#F2C230" stroke-width="16" stroke-linecap="round"/><circle cx="1183" cy="640" r="18" fill="#F2C230"/>';
   return s + '</svg>';
 }
-const shapes = ['<circle cx="12" cy="12" r="6"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>', '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.3 6L12 16.5 6.6 19.4l1.3-6L3.4 9.3l6-.7z"/>', '<path d="M20 14a8 8 0 11-10-10 6 6 0 0010 10z"/>', '<path d="M12 21c-5-4-8-7-8-11a4 4 0 018-1 4 4 0 018 1c0 4-3 7-8 11z"/>', '<path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z"/>', '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', '<path d="M5 20c0-8 5-14 14-16-1 9-6 15-14 16zM5 20l7-8"/>', '<path d="M3 12h4l3-8 4 16 3-8h4"/>', '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/>'];
-const pic = (i, on) => `<span style="width:58px;height:58px;border-radius:12px;display:grid;place-items:center;background:${on ? '#0E1A2B' : '#FFFFFF'};border:1px solid #D5DDE6"><svg viewBox="0 0 24 24" style="width:30px;height:30px;fill:none;stroke:${on ? '#fff' : '#0E1A2B'};stroke-width:2;stroke-linejoin:round;stroke-linecap:round">${shapes[i]}</svg></span>`;
-
 /* ---------- the eleven screens ---------- */
 const S = [
  { id: 'e1', fr: 'Bienvenue', html: () => `
@@ -377,20 +374,18 @@ const S = [
 
  { id: 'e2', fr: 'Entrée de l’élève', html: () => `
   <div class="ab"><span class="lg">${DOTS}STEM4ALL Hub</span><span class="sp"></span><div class="lang"><span class="${L === 'ar' ? 'on' : ''}">عربي</span><span class="${L === 'fr' ? 'on' : ''}">FR</span></div><span class="ic">${IC.a11y}</span><span class="bt gh" style="height:34px" data-p>${P(5)}${t('أستاذ، مدرسة، إدارة', 'Prof, école, administration')}</span></div>
-  <div class="bd" style="grid-template-columns:1fr 1.3fr 1.15fr;align-content:start">
-    <div class="cd" data-p style="display:grid;gap:12px;align-content:start">${P(1)}<h5>${t('1. رمز القسم', '1. Code de la salle')}</h5>
-      <div class="in ltr" style="font:700 30px 'JetBrains Mono';letter-spacing:.2em;justify-content:center;height:64px">K7M4</div>
-      <p class="mu sm">${t('الرمز نفسه لكل القسم. يكتبه الأستاذ على السبورة.', 'Le même code pour toute la classe. Le prof l’écrit au tableau.')}</p><span class="ch ok" style="justify-self:start">✓ ${t('السابعة ب', '7e B')}</span></div>
-    <div class="cd" data-p style="display:grid;gap:12px;align-content:start">${P(2)}<h5>${t('2. بطاقتي', '2. Ma carte')}</h5>
-      <div class="in ltr" style="font:700 26px 'JetBrains Mono';letter-spacing:.08em;justify-content:center;height:64px">N4 K8 P3</div>
-      <div style="border:1px dashed #8796AA;border-radius:10px;padding:10px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:center;background:#fff"><div><b style="font-size:17px">${t('ياسمين', 'Yasmine')}</b><p class="mu sm">${t('السابعة ب', '7e B')}</p><b class="ltr" style="font:700 17px 'JetBrains Mono'">N4 K8 P3</b><p style="font-size:19px;letter-spacing:.08em;line-height:1.2" class="ltr">⠝⠼⠙⠅⠼⠓⠏⠼⠉</p></div>${QRD}</div>
-      <p class="mu sm">${t('بهاتف أو لوحة رقمية، يكفي مسح رمز QR.', 'Avec un téléphone ou une tablette, il suffit de scanner le QR.')}</p></div>
-    <div class="cd" data-p style="display:grid;gap:10px;align-content:start">${P(3)}<h5>${t('3. صوري السرّية الثلاث', '3. Mes 3 images secrètes')}</h5>
-      <div style="display:grid;grid-template-columns:repeat(3,58px);gap:10px;justify-content:center">${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => pic(i, [1, 4, 6].includes(i))).join('')}</div>
-      <p class="mu sm">${t('3 صور من 3. لكل صورة اسم يُقرأ بصوت عالٍ.', '3 images sur 3. Chaque image a un nom lu à voix haute.')}</p><span class="bt ac">${t('ادخل', 'Entrer')}</span></div>
-    <div class="cd row" data-p style="grid-column:1/-1;padding:10px 14px">${P(4)}<b>${t('زيارة دون بطاقة', 'Visiter sans carte')}</b><span class="mu sm" style="flex:1">${t('كل شيء مفتوح، لكن العمل لا يُحفظ. لأيام الاكتشاف.', 'Tout est ouvert, mais rien n’est gardé. Pour les journées de découverte.')}</span><span class="bt gh" style="height:36px">${t('زيارة', 'Visiter')}</span></div>
+  <div class="bd" style="grid-template-columns:1fr 1fr 250px;align-content:start">
+    <div style="grid-column:1/-1"><h4>${t('الدخول إلى المنصّة', 'Entrer dans le Hub')}</h4><p class="mu sm">${t('انقل رقمين فيعود عملك أمامك.', 'Recopie deux numéros, et ton travail revient.')}</p></div>
+    <div class="cd" data-p style="display:grid;gap:4px;align-content:start">${P(1)}<h5>${t('1. رقم القسم', '1. Numéro de la classe')}</h5><p class="mu sm">${t('مكتوب على السبورة.', 'Il est écrit au tableau.')}</p>
+      <div style="height:168px;margin-top:8px;background:#1F4A40;border:10px solid #B98B58;border-radius:8px;display:grid;place-content:center;justify-items:center;gap:12px;color:#F6F3EA"><b class="ltr" style="font:700 50px/1 'JetBrains Mono';letter-spacing:.3em;margin-inline-end:-.3em">4821</b><span style="font-weight:600">${t('السابعة ب', '7e B')}</span></div></div>
+    <div class="cd" data-p style="display:grid;gap:4px;align-content:start">${P(2)}<h5>${t('2. رقمي (ID)', '2. Mon ID')}</h5><p class="mu sm">${t('أعطاك إيّاه أستاذك. وهو لا يتغيّر.', 'Ton prof te l’a donné. Il ne change pas.')}</p>
+      <div style="height:168px;margin-top:8px;background:#fff;border:2px solid #8796AA;border-radius:16px;overflow:hidden;display:grid;grid-template-rows:38px 1fr"><b class="ltr" style="background:#1456A6;color:#fff;display:flex;align-items:center;padding:0 14px;font:700 14px Alexandria,sans-serif">Hub STEM4ALL</b><div style="display:grid;place-content:center"><b class="ltr" style="font:700 40px/1 'JetBrains Mono';letter-spacing:.1em">204 817</b></div></div></div>
+    <div style="display:grid;gap:12px;align-content:start;grid-row:span 2">
+      <div class="cd" data-p style="display:grid;gap:8px;justify-items:center;text-align:center">${P(3)}${QRD}<p class="sm">${t('لديك بطاقة وهاتف؟ امسح رمز QR فتدخل دون كتابة.', 'Une carte et un téléphone ? Scanne le QR : tu entres sans rien écrire.')}</p></div>
+      <div class="cd" data-p style="display:grid;gap:4px">${P(4)}<b>${t('زيارة دون دخول', 'Visiter sans entrer')}</b><span class="mu sm">${t('كل شيء مفتوح، لكن العمل لا يُحفظ.', 'Tout est ouvert, mais rien n’est gardé.')}</span></div></div>
+    <span class="bt ac" style="grid-column:1/3;height:54px;font-size:19px;justify-content:center">${t('ادخل', 'Entrer')}</span>
   </div>`,
-  notes: [['Un code commun à toute la classe : une lettre, un chiffre, une lettre, un chiffre. Il marche aussi avec un clavier arabe.', 'A2 · G1'], ['Une carte personnelle : sans elle, le prof ne saurait pas qui est arrivé où. Code en gros caractères, QR et braille. Dès que la carte est reconnue, la page prend l’affichage de l’élève.', 'A2 · G1 · A4'], ['Trois images secrètes parmi neuf, choisies à la première entrée. Après 5 erreurs, la carte se repose 10 minutes.', 'A2 · I2'], ['Le visiteur essaie tout sans carte ; rien n’est gardé.', 'A6'], ['Les adultes entrent par e-mail et mot de passe, après une invitation.', 'A3']] },
+  notes: [['Quatre chiffres pour toute la classe, écrits au tableau ou projetés. Le champ a la forme du tableau : on voit où regarder. Le numéro reste écrit pour la prochaine fois.', 'A2 · G1'], ['Un ID de six chiffres, donné par le prof et fixe : le même toute l’année, même si l’élève change de classe. Chiffres arabes et clavier français sans majuscule acceptés. Avec l’ID reviennent le travail et l’affichage.', 'A2 · G1 · A4'], ['La carte imprimée porte un QR et de gros caractères. Le QR ouvre sans rien écrire.', 'G1 · I2'], ['Le visiteur essaie tout sans ID ; rien n’est gardé.', 'A6'], ['Les adultes entrent par e-mail et mot de passe, après une invitation.', 'A3']] },
 
  { id: 'e3', fr: 'Mon parcours', html: () => `
   ${appbar('ي', YNAV(), 0)}
@@ -435,12 +430,12 @@ const S = [
         <div class="row"><h5 style="flex:1">${t('5 أسلاك', '5 fils à brancher')}</h5><span class="ch" data-p>${P(1)}${t('اللوحة: Arduino Uno', 'Carte : Arduino Uno')} ▾</span></div>
         <table data-p>${P(4)}<tbody>${[[1, 'R', 'D2', 2], [2, 'J', 'D3', 1], [3, 'V', 'D4', 0]].map(([n, p, d, st]) => `<tr style="${st === 1 ? 'background:#FFF3D6' : ''}"><td>${t('السلك', 'Fil')} ${n}</td><td><span class="k">${L === 'ar' ? 'ت' : 'C'}</span> <b class="ltr">${p}</b></td><td>→ <b class="ltr">${d}</b></td><td><span class="ch ${st === 2 ? 'ok' : st === 1 ? 'wa' : ''}">${st === 2 ? '✓ ' + t('موصول', 'Branché') : st === 1 ? t('الآن', 'Maintenant') : t('بعد', 'Ensuite')}</span></td></tr>`).join('')}
           <tr><td>${t('السلك', 'Fil')} 4</td><td><b>ALIM 5V</b></td><td>→ <b>5V</b></td><td><span class="ch">${t('بعد', 'Ensuite')}</span></td></tr><tr><td>${t('السلك', 'Fil')} 5</td><td><b>ALIM GND</b></td><td>→ <b>GND</b></td><td><span class="ch">${t('بعد', 'Ensuite')}</span></td></tr></tbody></table>
-        <div class="cd" data-p style="background:#EAF0F6;display:grid;gap:4px">${P(3)}<b>${t('ابحث عن الحرف ت على لوحة التوصيل', 'Cherche la lettre C sur la barrette')}</b><span style="font-size:26px;letter-spacing:.15em">${L === 'ar' ? '⠞' : '⠉'}</span><span class="mu sm">${t('ثم البرغي الثاني في الإطار: J', 'puis la 2e broche du cadre : J')}</span></div>
+        <div class="cd" data-p style="background:#EAF0F6;display:grid;gap:4px">${P(3)}<b>${t('ابحث عن الحرف ت على لوحة التوصيل', 'Cherche la lettre C sur la barrette')}</b><span class="k" style="font-size:22px;justify-self:start;padding:4px 14px">${L === 'ar' ? 'ت' : 'C'}</span><span class="mu sm">${t('ثم البرغي الثاني في الإطار: J', 'puis la 2e broche du cadre : J')}</span></div>
         <div class="row"><span class="bt gh">${IC.speak}${t('اقرأ الأسلاك', 'Lire les fils')}</span><span class="bt">${IC.check}${t('وصّلت السلك 2', 'J’ai branché le fil 2')}</span></div>
       </div>
     </div>
   </div>`,
-  notes: [['Le câblage change selon la carte choisie : Arduino Uno ou ESP32.', 'C3'], ['Un fil à la fois, montré en 3D de la barrette jusqu’à la carte.', 'C2'], ['La lettre du module et son braille, exactement comme sur la plaque tactile.', 'C1'], ['« Branché » se coche au clavier ou au lecteur d’écran ; la liste se lit à voix haute.', 'C1 · C4']] },
+  notes: [['Le câblage change selon la carte choisie : Arduino Uno ou ESP32.', 'C3'], ['Un fil à la fois, montré en 3D de la barrette jusqu’à la carte.', 'C2'], ['La lettre du module, exactement comme sur la plaque tactile.', 'C1'], ['« Branché » se coche au clavier ou au lecteur d’écran ; la liste se lit à voix haute.', 'C1 · C4']] },
 
  { id: 'e6', fr: 'Activité · Programmer', html: () => `
   ${appbar('ي', YNAV(), 0)}
@@ -494,7 +489,7 @@ digitalWrite(4, LOW);</div>
   ${appbar('س', [t('أقسامي', 'Mes classes'), t('الأنشطة', 'Activités'), t('بطاقات', 'Fiches'), t('العدد', 'Kits')], 0)}
   <div class="bd" style="grid-template-rows:auto auto 1fr">
     <div class="row"><div style="flex:1"><h4>${t('السابعة ب', '7e B')}</h4><p class="mu sm">${t('12 تلميذاً · 10 في القسم الآن', '12 élèves · 10 dans la salle')}</p></div>
-      <div data-p style="text-align:center;padding-inline-end:20px">${P(3)}<p class="mu sm">${t('رمز القسم', 'Code de la salle')}</p><b class="ltr" style="font:700 24px/1 'JetBrains Mono';letter-spacing:.08em;color:#1456A6">K7M4</b></div>
+      <div data-p style="text-align:center;padding-inline-end:20px">${P(3)}<p class="mu sm">${t('رقم القسم', 'Numéro de la classe')}</p><b class="ltr" style="font:700 24px/1 'JetBrains Mono';letter-spacing:.08em;color:#1456A6">4821</b></div>
       <span class="bt gh">${IC.print}${t('اطبع البطاقات', 'Imprimer les cartes')}</span><span class="bt gh">${IC.plus}${t('أضف', 'Ajouter')}</span><span class="bt" data-p>${P(5)}${IC.screen}${t('عرض على الشاشة', 'Projeter')}</span></div>
     <div class="row" data-p style="gap:8px">${P(2)}${[['wa', '⚠', 1, 'عالق', 'bloqué'], ['', '<span style="color:#1456A6">▶</span>', 5, 'يتقدّمون', 'avancent'], ['ok', '✓', 4, 'أنهوا', 'ont fini'], ['', '<span class="dot" style="background:#8796AA"></span>', 2, 'غائبان', 'absents']].map(([c, i, n, a, f]) => `<span class="cd row" style="flex:1;padding:8px 12px;gap:8px;${c === 'wa' ? 'background:#FFF3D6;border-color:#E9C46A' : c === 'ok' ? 'background:#E3F3EA;border-color:#9ED2B2' : ''}"><span>${i}</span><b style="font-size:18px">${n}</b><span class="sm">${t(a, f)}</span></span>`).join('')}</div>
     <div class="cd" style="padding:6px 8px" data-p>${P(1)}<table><thead><tr><th>${t('التلميذ', 'Élève')}</th><th>${t('الحالة', 'État')}</th><th data-p>${P(4)}${t('الآن', 'En ce moment')}</th>${[1, 2, 3, 4, 5, 6].map(n => `<th style="text-align:center">${n}</th>`).join('')}</tr></thead><tbody>
@@ -502,7 +497,7 @@ digitalWrite(4, LOW);</div>
         .map(([n, s, a, o]) => `<tr${s === 2 ? ' style="background:#FFF9EA"' : ''}><td style="padding-block:1.5px"><b>${n}</b></td><td style="padding-block:1.5px"><span class="ch ${['', '', 'wa', 'ok'][s]}" style="padding-block:1px">${['<span class="dot" style="background:#8796AA"></span>', '<span style="color:#1456A6">▶</span>', '⚠', '✓'][s]} ${[t('غائب', 'Absent'), t('يتقدّم', 'Avance'), t('عالق', 'Bloqué'), t('أنهى', 'A fini')][s]}</span></td><td class="sm" style="padding-block:1.5px">${o}</td>${a.map(v => `<td style="padding-block:1.5px;text-align:center;font-weight:700;color:${v === 2 ? '#1F6B42' : v === 1 ? '#7A5300' : '#5E6B7E'}">${v === 2 ? '✓' : v === 1 ? '◐' : '·'}</td>`).join('')}</tr>`).join('')}
     </tbody></table></div>
   </div>`,
-  notes: [['Qui a fini, qui avance, qui est bloqué : par élève et par activité, en direct quand le réseau le permet. ✓ fait, ◐ en cours. Le prof ne voit que ses classes ; dans « Activités », il ouvre ou ferme chacune.', 'G2 · A1 · B4'], ['Les bloqués passent en tête, après 10 minutes sur la même étape.', 'G3'], ['Le code de la salle est commun à la classe. Chaque élève a sa carte à imprimer : code, QR, gros caractères et braille.', 'G1 · G5'], ['Aucune donnée de santé à côté d’un prénom : ni « vision », ni « audition ». Les réglages d’affichage restent avec la carte de l’élève.', 'A4 · A5'], ['Mode projection : le code de la salle, ou une étape en grand pour toute la classe.', 'G4']] },
+  notes: [['Qui a fini, qui avance, qui est bloqué : par élève et par activité, en direct quand le réseau le permet. ✓ fait, ◐ en cours. Le prof ne voit que ses classes ; dans « Activités », il ouvre ou ferme chacune.', 'G2 · A1 · B4'], ['Les bloqués passent en tête, après 10 minutes sur la même étape.', 'G3'], ['Le numéro est commun à la classe. Chaque élève a son ID fixe, sur la liste du prof ou sur une carte à imprimer : QR et gros caractères.', 'G1 · G5'], ['Aucune donnée de santé à côté d’un prénom : ni « vision », ni « audition ». Les réglages d’affichage restent avec l’ID de l’élève.', 'A4 · A5'], ['Mode projection : le numéro de la classe, ou une étape en grand pour toute la classe.', 'G4']] },
 
  { id: 'e10', fr: 'Administration · Contenus et kits', html: () => `
   ${appbar('م', [t('المحتوى', 'Contenus'), t('المدارس', 'Écoles'), t('العدد', 'Kits'), t('إحصائيات', 'Statistiques')], 0)}
@@ -525,11 +520,11 @@ digitalWrite(4, LOW);</div>
       <span class="bt gh" data-p>${P(1)}${IC.plus}${t('ادعُ أستاذاً', 'Inviter un prof')}</span><span class="bt">${IC.plus}${t('أنشئ قسماً', 'Créer une classe')}</span></div>
     <div class="row" style="gap:10px">${[[14, 'قسماً', 'classes'], [6, 'أساتذة', 'profs'], [342, 'تلميذاً', 'élèves'], ['1 586', 'نشاطاً منجزاً', 'activités faites']].map(([n, a, f]) => `<span class="cd" style="flex:1;padding:8px 14px"><b class="ltr" style="font:700 20px Alexandria,sans-serif">${n}</b> <span class="mu sm">${t(a, f)}</span></span>`).join('')}</div>
     <div style="display:grid;grid-template-columns:1fr 270px;gap:12px;min-height:0">
-      <div class="cd" style="padding:6px 8px" data-p>${P(2)}<table><thead><tr><th>${t('القسم', 'Classe')}</th><th>${t('الرمز', 'Code')}</th><th>${t('الأستاذ', 'Prof')}</th><th>${t('التلاميذ', 'Élèves')}</th><th style="width:150px">${t('التقدّم', 'Avancement')}</th></tr></thead><tbody>${[[t('السابعة أ', '7e A'), 'L3P8', t('سلمى', 'Salma'), 26, 64], [t('السابعة ب', '7e B'), 'K7M4', t('سلمى', 'Salma'), 12, 41], [t('الثامنة أ', '8e A'), 'R5T2', t('كريم', 'Karim'), 28, 52], [t('الثامنة ج', '8e C'), 'V4N6', '', 25, 18], [t('التاسعة ب', '9e B'), 'X2S9', t('هالة', 'Hela'), 24, 73], [t('السابعة ج', '7e C'), 'P6K3', t('هالة', 'Hela'), 27, 35], [t('الثامنة ب', '8e B'), 'N8T5', t('كريم', 'Karim'), 26, 47], [t('التاسعة أ', '9e A'), 'S3Y7', t('سامي', 'Sami'), 25, 66]].map(([c, k, p, n, v]) => `<tr${p ? '' : ' style="background:#FFF9EA"'}><td><b>${c}</b></td><td><b class="ltr" style="font-family:'JetBrains Mono'">${k}</b></td><td>${p || `<span class="ch wa" data-p style="padding-inline-end:18px">${P(4)}⚠ ${t('دون أستاذ', 'Sans prof')}</span>`}</td><td>${n}</td><td><div class="row" style="gap:6px"><div class="bar3" style="flex:1"><i style="width:${v}%"></i></div><b class="sm ltr">${v} %</b></div></td></tr>`).join('')}</tbody></table></div>
-      <div class="cd" data-p style="display:grid;gap:8px;align-content:start">${P(3)}<h5>${t('نقل تلميذ', 'Déplacer un élève')}</h5><p class="mu sm">${t('عمله وبطاقته يتبعانه.', 'Son travail et sa carte le suivent.')}</p><div><p class="sm mu">${t('التلميذ', 'Élève')}</p><div class="in">${t('نور · السابعة ب', 'Nour · 7e B')}</div></div><div><p class="sm mu">${t('إلى القسم', 'Vers la classe')}</p><div class="in">${t('الثامنة ج', '8e C')} <span class="sp"></span>▾</div></div><span class="bt ac">${t('انقل', 'Déplacer')}</span></div>
+      <div class="cd" style="padding:6px 8px" data-p>${P(2)}<table><thead><tr><th>${t('القسم', 'Classe')}</th><th>${t('الرقم', 'Numéro')}</th><th>${t('الأستاذ', 'Prof')}</th><th>${t('التلاميذ', 'Élèves')}</th><th style="width:150px">${t('التقدّم', 'Avancement')}</th></tr></thead><tbody>${[[t('السابعة أ', '7e A'), '3650', t('سلمى', 'Salma'), 26, 64], [t('السابعة ب', '7e B'), '4821', t('سلمى', 'Salma'), 12, 41], [t('الثامنة أ', '8e A'), '7294', t('كريم', 'Karim'), 28, 52], [t('الثامنة ج', '8e C'), '5183', '', 25, 18], [t('التاسعة ب', '9e B'), '6027', t('هالة', 'Hela'), 24, 73], [t('السابعة ج', '7e C'), '8915', t('هالة', 'Hela'), 27, 35], [t('الثامنة ب', '8e B'), '2476', t('كريم', 'Karim'), 26, 47], [t('التاسعة أ', '9e A'), '9308', t('سامي', 'Sami'), 25, 66]].map(([c, k, p, n, v]) => `<tr${p ? '' : ' style="background:#FFF9EA"'}><td><b>${c}</b></td><td><b class="ltr" style="font-family:'JetBrains Mono'">${k}</b></td><td>${p || `<span class="ch wa" data-p style="padding-inline-end:18px">${P(4)}⚠ ${t('دون أستاذ', 'Sans prof')}</span>`}</td><td>${n}</td><td><div class="row" style="gap:6px"><div class="bar3" style="flex:1"><i style="width:${v}%"></i></div><b class="sm ltr">${v} %</b></div></td></tr>`).join('')}</tbody></table></div>
+      <div class="cd" data-p style="display:grid;gap:8px;align-content:start">${P(3)}<h5>${t('نقل تلميذ', 'Déplacer un élève')}</h5><p class="mu sm">${t('يحتفظ برقمه وعمله.', 'Il garde son ID et son travail.')}</p><div><p class="sm mu">${t('التلميذ', 'Élève')}</p><div class="in">${t('نور · السابعة ب', 'Nour · 7e B')}</div></div><div><p class="sm mu">${t('إلى القسم', 'Vers la classe')}</p><div class="in">${t('الثامنة ج', '8e C')} <span class="sp"></span>▾</div></div><span class="bt ac">${t('انقل', 'Déplacer')}</span></div>
     </div>
   </div>`,
-  notes: [['Le responsable invite ses profs par un lien ; chacun choisit son mot de passe.', 'M1 · A3'], ['Toutes les classes de l’école et leur avancement, jamais celles d’une autre école. Une ligne ouvre la classe, comme pour le prof.', 'M2 · A1'], ['Un élève change de classe avec sa carte et son travail.', 'M3'], ['Quand un prof part, la classe reste à l’école et attend son remplaçant.', 'M4']] }
+  notes: [['Le responsable invite ses profs par un lien ; chacun choisit son mot de passe.', 'M1 · A3'], ['Toutes les classes de l’école et leur avancement, jamais celles d’une autre école. Une ligne ouvre la classe, comme pour le prof.', 'M2 · A1'], ['Un élève change de classe avec son ID et son travail.', 'M3'], ['Quand un prof part, la classe reste à l’école et attend son remplaçant.', 'M4']] }
 ];
 
 /* ---------- prototype viewer ---------- */
@@ -550,14 +545,14 @@ function show(n, scroll) {
 $('#slist').innerHTML = S.map((s, i) => `<button type="button" data-n="${i + 1}"><b>E${i + 1}</b>${s.fr}</button>`).join('');
 $('#slist').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.n); history.replaceState(null, '', '#e' + b.dataset.n); } });
 $$('#mlang button').forEach(b => b.addEventListener('click', () => { L = b.dataset.l; $$('#mlang button').forEach(x => x.setAttribute('aria-pressed', x === b)); show(cur); }));
-const J = [['Entrer', 'Salle, carte, images', 2], ['Choisir', 'Mon parcours, reprise', 3], ['Comprendre', 'Leçon, voix, sous-titres', 4], ['Câbler', 'Fil par fil, par lettre', 5], ['Programmer', 'Blocs ou code', 6], ['Tester', 'Simulation', 6], ['Envoyer', 'USB vers la carte', 7], ['Valider', 'Quiz et badge', 8]];
+const J = [['Entrer', 'Numéro de classe et ID', 2], ['Choisir', 'Mon parcours, reprise', 3], ['Comprendre', 'Leçon, voix, sous-titres', 4], ['Câbler', 'Fil par fil, par lettre', 5], ['Programmer', 'Blocs ou code', 6], ['Tester', 'Simulation', 6], ['Envoyer', 'USB vers la carte', 7], ['Valider', 'Quiz et badge', 8]];
 $('#journey').innerHTML = J.map(([a, b, n]) => `<button type="button" data-n="${n}"><small>E${n}</small><b>${a}</b><span>${b}</span></button>`).join('');
 $('#journey').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { show(+b.dataset.n, true); history.replaceState(null, '', '#e' + b.dataset.n); } });
 
 /* ---------- the four spaces ---------- */
 $('#esp').innerHTML = [
-  ['Élève', 'sa carte', 'Entre avec le code de la salle, sa carte et 3 images. Reprend où il s’est arrêté.', 'Seulement son travail.', 2],
-  ['Prof', 'ses classes', 'Crée une classe, imprime les cartes, ouvre les activités.', 'Qui a fini, qui avance, qui est bloqué, en direct.', 9],
+  ['Élève', 'son ID', 'Entre avec le numéro de la classe et son ID. Reprend où il s’est arrêté.', 'Seulement son travail.', 2],
+  ['Prof', 'ses classes', 'Crée une classe, donne les ID, ouvre les activités.', 'Qui a fini, qui avance, qui est bloqué, en direct.', 9],
   ['École', 'un responsable', 'Invite les profs, déplace un élève, remplace un prof.', 'Toutes ses classes et leur avancement.', 11],
   ['Administration', 'TunBraille', 'Crée les écoles, met à jour les activités, suit les kits.', 'Des nombres : écoles, classes, activités faites. Jamais le nom d’un élève.', 10]
 ].map(([n, w, f, v, e]) => `<div class="card"><h3>${n}<small>${w}</small></h3><p>${f}</p><p class="need"><b>Voit :</b> ${v}</p><p class="ref"><a href="#e${e}">écran E${e}</a></p></div>`).join('');
@@ -565,7 +560,7 @@ $('#esp').innerHTML = [
 /* ---------- personas ---------- */
 const PER = [
   ['Amine', '13 ans · club de quartier', 'N’a jamais programmé. Utilise le PC du club : Windows 10, 4 Go de RAM.', 'Commencer vite, voir la LED s’allumer en moins de 20 minutes.', ['Débutant']],
-  ['Yasmine', '15 ans · aveugle', 'Lit le braille arabe, utilise NVDA au collège, très à l’aise au clavier.', 'Tout faire seule au clavier, câbler la carte sans voir, entendre le résultat.', ['Lecteur d’écran', 'Braille']],
+  ['Yasmine', '15 ans · aveugle', 'Utilise NVDA au collège, très à l’aise au clavier.', 'Tout faire seule au clavier, câbler la carte sans voir, entendre le résultat.', ['Lecteur d’écran', 'Clavier']],
   ['Rayen', '12 ans · sourd', 'Lit l’arabe ; suit mieux un texte court et des images qu’une longue explication.', 'Comprendre la leçon avec les sous-titres et le texte simple, des retours visuels et vibrants à la place du son.', ['Sous-titres']],
   ['Nour', '14 ans · mobilité réduite des mains', 'Utilise un contacteur adapté et le clavier ; le glisser-déposer lui est difficile.', 'Programmer sans glisser-déposer, de grandes cibles, du temps sans limite.', ['Contacteur']],
   ['Salma', 'prof · 12 élèves', 'Anime deux séances par semaine ; l’internet du club coupe souvent.', 'Préparer une séance en 10 minutes, voir qui bloque, travailler hors-ligne.', ['Prof']],
@@ -577,23 +572,23 @@ $('#personas').innerHTML = PER.map(([n, w, s, need, tags]) => `<div class="card"
 /* ---------- scenarios ---------- */
 const SCN = [
   ['S1 · Amine découvre le Hub', 'première séance, 30 minutes', [
-    ['Salma montre le code de la salle au tableau : K7M4 (mode projection). Elle donne sa carte à chaque élève.', 'E9', 'G1 · G4'],
-    ['Amine écrit le code de la salle, puis celui de sa carte, et choisit ses 3 images secrètes.', 'E2', 'A2'],
+    ['Salma montre le numéro de la classe au tableau : 4821 (mode projection). Elle donne son ID à chaque élève.', 'E9', 'G1 · G4'],
+    ['Amine écrit le numéro de la classe, puis son ID. Il est entré.', 'E2', 'A2'],
     ['Il garde l’arabe et ne choisit aucun profil.', 'E1', 'J1 · A4'],
     ['« Mon parcours » ouvre l’activité 1, LED qui clignote ; la carte est déjà détectée.', 'E3', 'B1 · E1'],
     ['Il lit la leçon et voit la zone A en 3D.', 'E4', 'B2 · C2'],
     ['Il branche 3 fils en suivant la liste : A·L vers D13, ALIM 5V, ALIM GND.', 'E5', 'C1'],
     ['Il assemble 4 blocs, lance la simulation, puis envoie le programme.', 'E6 · E7', 'D1 · D3 · E1'],
     ['La LED clignote sur la SignoBoard. Il répond au quiz et gagne son premier badge.', 'E8', 'F1 · B5']]],
-  ['S2 · Yasmine fait le feu tricolore avec NVDA', 'lecteur d’écran et braille', [
+  ['S2 · Yasmine fait le feu tricolore avec NVDA', 'lecteur d’écran et clavier', [
     ['NVDA lit chaque écran en arabe ; tout se fait au clavier.', 'E1 à E8', 'I2 · I3'],
-    ['À « Câbler », elle fait lire la liste des fils, cherche la lettre ت en braille sur la plaque, suit la barrette jusqu’au cadre ت et branche les broches dans l’ordre R, J, V.', 'E5', 'C1 · C4'],
+    ['À « Câbler », elle fait lire la liste des fils, cherche au doigt la lettre ت en relief sur la plaque, suit la barrette jusqu’au cadre ت et branche les broches dans l’ordre R, J, V.', 'E5', 'C1 · C4'],
     ['Elle coche chaque fil « branché » avec Entrée ; le Hub annonce le fil suivant.', 'E5', 'C4 · I5'],
     ['Elle ajoute les blocs par le menu au clavier ; NVDA lit chaque bloc et sa place.', 'E6', 'D5 · D6'],
     ['Le programme écrit « rouge », « jaune », « vert » sur le moniteur série ; le Hub le lit à voix haute. Elle ajoute un bip (module ص) à chaque changement.', 'E6 · E7', 'E4 · D4'],
     ['Quiz au clavier, réponses lues : elle valide l’activité seule.', 'E8', 'F1']]],
   ['S3 · Rayen suit la leçon avec les sous-titres', 'retours visuels et vibrants', [
-    ['Ses réglages, gardés avec sa carte, affichent les sous-titres et le texte simple dès l’étape « Comprendre ».', 'E4', 'I6 · A4'],
+    ['Ses réglages, gardés avec son ID, affichent les sous-titres et le texte simple dès l’étape « Comprendre ».', 'E4', 'I6 · A4'],
     ['Les sons du Hub sont doublés par un flash du bord de l’écran.', 'E7', 'I1'],
     ['Dans l’activité 9, la distance s’affiche sur l’écran OLED (module د) et fait vibrer le vibreur (module ص).', 'E6', 'D3'],
     ['Quand il bloque, l’alerte arrive chez Salma, qui vient l’aider.', 'E9', 'G3']]],
@@ -603,7 +598,7 @@ const SCN = [
     ['Aucune étape n’a de limite de temps ; toutes les cibles font 44 px au moins.', 'tous', 'I3'],
     ['Pour tester son programme, elle utilise le contacteur branché sur la prise jack de la SignoBoard (module ر).', 'E5 · E6', 'C1']]],
   ['S5 · Salma anime une séance sans internet', 'application PC hors-ligne', [
-    ['La veille, en ligne : elle ouvre les activités 3 à 5 et imprime les cartes, les fiches en gros caractères et le fichier braille.', 'E9', 'B4 · G1 · G5'],
+    ['La veille, en ligne : elle ouvre les activités 3 à 5 et imprime les cartes et les fiches en gros caractères.', 'E9', 'B4 · G1 · G5'],
     ['Au club, sans internet : chaque PC ouvre l’application, avec contenus et compilateur embarqués.', 'E3 à E8', 'K2 · K5'],
     ['Les programmes partent vers les cartes par USB, sans réseau.', 'E7', 'E1 · K2'],
     ['Le suivi en direct attend le réseau ; la progression est gardée sur chaque PC.', 'E9', 'G2 · K3'],
@@ -616,9 +611,9 @@ const SCN = [
   ['S7 · Une école ouvre son année', 'responsable d’école, une heure', [
     ['TunBraille crée le collège de Leïla et lui envoie un lien. Leïla choisit son mot de passe.', 'E10', 'H2 · A3'],
     ['Elle invite ses profs. Chacun reçoit un lien et choisit son mot de passe.', 'E11', 'M1 · A3'],
-    ['Salma crée la 7e B : elle écrit les prénoms, le Hub donne le code de la salle et une carte par élève à imprimer.', 'E9', 'G1'],
+    ['Salma crée la 7e B : elle écrit les prénoms, le Hub donne le numéro de la classe et un ID à chaque élève, sur une liste ou sur des cartes.', 'E9', 'G1'],
     ['Leïla crée aussi la 8e C, qui attend encore son prof.', 'E11', 'M2 · M4'],
-    ['En octobre, Nour change de classe. Leïla la déplace : sa carte et son travail la suivent.', 'E11', 'M3'],
+    ['En octobre, Nour change de classe. Leïla la déplace : elle garde son ID et son travail.', 'E11', 'M3'],
     ['En janvier, un prof part. Leïla donne ses classes à un autre ; les élèves ne perdent rien.', 'E11', 'M4'],
     ['Chaque mois, Leïla regarde l’avancement de toutes ses classes. TunBraille ne voit que des nombres.', 'E11 · E10', 'M2 · H3']]]
 ];
@@ -628,11 +623,11 @@ $('#scn').innerHTML = SCN.map(([h, sub, steps], k) => `<details class="s"${k ===
 const G = { A: 'Comptes et profils', B: 'Parcours et activités', C: 'Câblage guidé de la SignoBoard', D: 'Programmation et simulation', E: 'Communication avec la carte', F: 'Quiz et progression', G: 'Espace prof', H: 'Administration et contenus', I: 'Accessibilité', J: 'Langues', K: 'Plateformes et hors-ligne', L: 'Performance, sécurité, hébergement', M: 'Espace école' };
 const R = [
   ['A1', 'Quatre espaces : élève, prof, école, administration. Chacun ne voit que ses écrans et ses données ; le serveur le vérifie à chaque demande.', 'i', 'E3 E9 E10 E11'],
-  ['A2', 'Entrée des élèves sans mot de passe : code de la salle, carte personnelle (code ou QR), puis 3 images secrètes. La carte se repose après 5 erreurs.', 'i', 'E2'],
+  ['A2', 'Entrée des élèves sans mot de passe, avec deux numéros : celui de la classe, écrit au tableau, et l’ID fixe donné par le prof. Le QR de la carte remplace les deux. Après trop d’erreurs, le Hub fait attendre. Le prof peut demander en plus 3 images secrètes.', 'i', 'E2'],
   ['A3', 'Profs, écoles et administration : invitation par un lien qui sert une fois, puis e-mail et mot de passe. Un nouveau lien remplace un mot de passe perdu.', 'i', 'E2 E10 E11'],
-  ['A4', 'Réglages d’affichage (texte, couleurs, voix, sous-titres, calme, contacteur) gardés avec la carte de l’élève, ou sur l’appareil. Ils ne sont montrés à personne et le nom du profil n’est jamais enregistré.', 'i', 'E1 E2 E9'],
+  ['A4', 'Réglages d’affichage (texte, couleurs, voix, sous-titres, calme, contacteur) gardés avec l’ID de l’élève, ou sur l’appareil. Ils ne sont montrés à personne et le nom du profil n’est jamais enregistré.', 'i', 'E1 E2 E9'],
   ['A5', 'Données minimales sur les élèves : un prénom ou un surnom, et sa classe. Ni nom de famille, ni photo, ni adresse, ni santé ou handicap. Filles, garçons et tranche d’âge se comptent par classe, jamais élève par élève.', 'i', 'E9'],
-  ['A6', 'Entrée « visiteur » sans carte et sans sauvegarde, pour les journées de découverte.', 'i', 'E2'],
+  ['A6', 'Entrée « visiteur » sans ID et sans sauvegarde, pour les journées de découverte.', 'i', 'E2'],
   ['B1', 'Les 15 activités de la SignoBoard, rangées par niveaux ; textes fournis par le projet.', 'i', 'E3'],
   ['B2', 'Chaque activité suit 5 étapes : comprendre, câbler, programmer, tester, quiz ; retour possible à une étape faite.', 'i', 'E4 E5 E6 E7 E8'],
   ['B3', 'L’élève reprend là où il s’est arrêté, sur n’importe quel appareil.', 'i', 'E3'],
@@ -655,15 +650,15 @@ const R = [
   ['E5', 'Activité 0 : autotest de la SignoBoard, module par module, avec rapport envoyé au Hub.', 'm', 'E10'],
   ['F1', 'Quiz de fin d’activité : grosses réponses lues à voix haute, correction qui explique.', 'i', 'E8'],
   ['F2', 'Score enregistré, deux essais au moins.', 'm', 'E8'],
-  ['G1', 'Créer une classe avec son code de salle, ajouter des élèves, imprimer une carte par élève : code, QR, gros caractères et braille. Refaire une carte perdue.', 'i', 'E2 E9'],
+  ['G1', 'Créer une classe avec son numéro, ajouter des élèves, donner un ID fixe à chacun : liste du prof, ou carte avec QR et gros caractères. Donner un nouvel ID si d’autres le connaissent.', 'i', 'E2 E9'],
   ['G2', 'Suivi par élève et par activité, en direct quand le réseau le permet : a fini, avance, bloqué, absent.', 'i', 'E9'],
   ['G3', 'Alerte quand un élève reste plus de 10 minutes sur la même étape.', 'm', 'E9'],
   ['G4', 'Mode projection pour montrer une étape à toute la classe.', 'm', 'E9'],
-  ['G5', 'Fiches imprimables par activité, en gros caractères, et fichier braille (BRF) prêt à embosser.', 'm', 'E9'],
+  ['G5', 'Fiches imprimables par activité, en gros caractères.', 'm', 'E9'],
   ['H1', 'Éditeur d’activités sans développeur : textes AR/FR, câblage Uno et ESP32, blocs de départ, quiz, vidéo sous-titrée.', 'i', 'E10'],
   ['H2', 'Créer, arrêter ou rouvrir une école et inviter son responsable ; suivre les 20 kits (état, dernier autotest).', 'i', 'E10'],
   ['H3', 'Statistiques anonymes par école, activité, sexe et tranche d’âge, exportables en tableur. Des nombres, jamais le nom d’un élève.', 'm', 'E10'],
-  ['H4', 'Sauvegarde quotidienne et export complet des données.', 'i', '—'],
+  ['H4', 'Sauvegarde quotidienne et copie à la demande. L’administration voit l’état de la base : ce qu’elle garde, sa taille, sa dernière copie. Export complet des données.', 'i', '—'],
   ['I1', 'Conformité WCAG 2.1 niveau AA sur tous les écrans, en arabe et en français ; jamais d’information par la couleur seule.', 'i', 'tous'],
   ['I2', 'Lecteurs d’écran : NVDA sous Windows et TalkBack sous Android, en arabe et en français.', 'i', 'tous'],
   ['I3', 'Tout se fait au clavier, focus toujours visible, cibles de 44 px au moins, pas de limite de temps.', 'i', 'tous'],
@@ -686,7 +681,7 @@ const R = [
   ['L5', 'Code source, contenus et comptes remis au projet en fin de marché, avec la documentation.', 'i', '—'],
   ['M1', 'Le responsable d’école invite ses profs et peut leur redonner un lien.', 'i', 'E11'],
   ['M2', 'Il crée des classes et voit toutes celles de son école, avec leur prof et leur avancement.', 'i', 'E11'],
-  ['M3', 'Il déplace un élève d’une classe à l’autre ; sa carte et son travail le suivent.', 'i', 'E11'],
+  ['M3', 'Il déplace un élève d’une classe à l’autre ; l’élève garde son ID et son travail.', 'i', 'E11'],
   ['M4', 'Il remplace un prof : la classe reste à l’école quand le prof part, avec ses élèves et leur travail.', 'i', 'E11']
 ];
 const PRL = { i: 'Indispensable', m: 'Important', s: 'Souhaité' };
@@ -716,7 +711,7 @@ $('#notes').addEventListener('click', e => {
 /* ---------- architecture stack ---------- */
 const ST = [
   ['Interface', 'TypeScript, un framework web au choix, Three.js pour la 3D, Blockly pour les blocs', 'Une seule interface pour le web et le PC ; le prototype existant utilise déjà Three.js et Blockly.'],
-  ['Serveur et données', 'Un premier serveur existe : Node et SQLite, dossier <code>serveur/</code> du Hub. Le prestataire part de lui, ou passe à PostgreSQL', 'Les quatre espaces, les cartes et le suivi en direct marchent déjà, avec leurs tests ; la base est standard et exportable.'],
+  ['Serveur et données', 'Un premier serveur existe : Node et SQLite, dossier <code>serveur/</code> du Hub. Le prestataire part de lui, ou passe à PostgreSQL', 'Les quatre espaces, les ID, les cartes et le suivi en direct marchent déjà, avec leurs tests ; la base est un seul fichier, standard et exportable.'],
   ['Hébergement', 'Un seul serveur pour les pages et les comptes, en Tunisie de préférence, avec une copie par jour', 'Une seule adresse à donner, rapide depuis les écoles, SSL inclus.'],
   ['Application PC', 'Tauri v2 (Windows), arduino-cli et cœurs Uno et ESP32 embarqués', 'Installeur léger, marche sans internet, envoie à la carte sans navigateur.'],
   ['Compilation web', 'arduino-cli dans un conteneur, derrière une API', 'Un navigateur ne sait pas compiler ; le fichier .hex est renvoyé puis envoyé par Web Serial.'],
@@ -751,32 +746,31 @@ const RACI = [
   ['Hub web, application PC et les quatre espaces', 'Valide à chaque jalon', 'Développe complètement', '—'],
   ['Communication USB et firmware d’autotest', 'Valide', 'Hub et envoi', 'Firmware et tests carte'],
   ['Cartes SignoBoard, plaques tactiles, assemblage', 'Valide le prototype', '—', 'Conçoit et fabrique'],
-  ['Relecture du braille', 'Avec un transcripteur', '—', 'Corrige les plaques'],
   ['Tests avec les jeunes', 'Trouve les jeunes, les clubs et une école', 'Organise et corrige', 'Présente les kits'],
   ['Hébergement, SSL, sauvegardes', 'Garde les comptes', 'Met en place et remet', '—'],
   ['Formation des 20 éducateurs', 'Organise', 'Forme au Hub', 'Forme aux kits']
 ];
 $('#raci').innerHTML = RACI.map(r => `<tr>${r.map((c, i) => i ? `<td>${c}</td>` : `<td><b>${c}</b></td>`).join('')}</tr>`).join('');
 $('#deliv').innerHTML = ['Hub web en ligne, avec son nom de domaine et SSL.', 'Application PC Windows installable, testée hors-ligne sur un PC de club.', 'Les quatre espaces (élève, prof, école, administration), avec les 15 activités saisies.', 'Code source commenté, scripts d’installation, documentation technique.', 'Guide d’utilisation accessible, en arabe et en français, pour les élèves, les profs et les écoles.', 'Rapport d’audit WCAG 2.1 AA et compte rendu des tests avec les jeunes.', 'Formation des éducateurs et période de garantie, durée à fixer au marché.'].map(x => `<li>${x}</li>`).join('');
-$('#miles').innerHTML = [['Semaines 1–2 · Cadrage', 'Maquettes affinées et validées, architecture, plan de tests.'], ['Semaine 4 · Prof et élève', 'Un prof crée sa classe et imprime les cartes. Un élève entre et fait les activités 1 à 3, carte Arduino comprise ; le prof le suit en direct.'], ['Semaine 6 · École, puis administration', '15 activités, espace école, puis administration.'], ['Semaine 7 · Hors-ligne et accessibilité', 'Application PC, synchronisation, tests NVDA, TalkBack et avec les jeunes.'], ['Semaine 8 · Recette et formation', 'Les 10 tests de recette passent, mise en ligne, formation.']].map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
+$('#miles').innerHTML = [['Semaines 1–2 · Cadrage', 'Maquettes affinées et validées, architecture, plan de tests.'], ['Semaine 4 · Prof et élève', 'Un prof crée sa classe et donne les ID. Un élève entre et fait les activités 1 à 3, carte Arduino comprise ; le prof le suit en direct.'], ['Semaine 6 · École, puis administration', '15 activités, espace école, puis administration.'], ['Semaine 7 · Hors-ligne et accessibilité', 'Application PC, synchronisation, tests NVDA, TalkBack et avec les jeunes.'], ['Semaine 8 · Recette et formation', 'Les 10 tests de recette passent, mise en ligne, formation.']].map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('');
 
 /* ---------- acceptance ---------- */
 const T = [
-  ['R1 · Premier pas', 'Un jeune de 10 à 12 ans sans expérience', 'Il entre seul avec sa carte d’élève et termine l’activité 1, carte Arduino comprise, en moins de 20 minutes.', 'A2 · B2 · E1'],
+  ['R1 · Premier pas', 'Un jeune de 10 à 12 ans sans expérience', 'Il entre seul avec ses deux numéros et termine l’activité 1, carte Arduino comprise, en moins de 20 minutes.', 'A2 · B2 · E1'],
   ['R2 · Sans voir', 'Une jeune aveugle avec NVDA', 'Elle fait l’activité 3 seule, câblage compris, sans aide visuelle.', 'C1 · C4 · D5 · I2'],
   ['R3 · Sans entendre', 'Un jeune sourd', 'Il comprend la leçon de l’activité 6 par la vidéo et les sous-titres, et valide le quiz.', 'I6 · F1'],
   ['R4 · Sans glisser', 'Une jeune avec contacteur', 'Elle construit un programme de 5 blocs sans glisser-déposer.', 'D6 · I7'],
   ['R5 · Sans internet', 'Un prof sur un PC de club', 'Le programme part vers la carte hors-ligne ; la progression remonte au retour du réseau.', 'K2 · K3'],
-  ['R6 · Préparer vite', 'Un prof', 'Il crée une classe de 12 élèves et imprime cartes et fiches en moins de 10 minutes.', 'G1 · G5'],
+  ['R6 · Préparer vite', 'Un prof', 'Il crée une classe de 12 élèves, donne les ID et imprime cartes et fiches en moins de 10 minutes.', 'G1 · G5'],
   ['R7 · Sans développeur', 'L’équipe TunBraille', 'Elle ajoute et publie une activité 16 complète, en deux langues.', 'H1 · J2'],
   ['R8 · Audit', 'Un auditeur accessibilité', 'Aucun défaut bloquant WCAG 2.1 AA, en arabe comme en français.', 'I1 · I3'],
-  ['R9 · Une année d’école', 'Un responsable d’école', 'Il invite un prof, déplace un élève, puis remplace le prof. L’élève retrouve son travail avec la même carte.', 'M1 · M3 · M4'],
+  ['R9 · Une année d’école', 'Un responsable d’école', 'Il invite un prof, déplace un élève, puis remplace le prof. L’élève retrouve son travail avec le même ID.', 'M1 · M3 · M4'],
   ['R10 · Chacun chez soi', 'Une personne par espace', 'Chaque compte ne voit que ce qui lui est permis. L’administration ne trouve aucun nom d’élève, et le prof aucune donnée de santé.', 'A1 · A4 · A5']
 ];
 $('#tests').innerHTML = T.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td>${r[2]}</td><td class="ref">${r[3]}</td></tr>`).join('');
 $('#dec').innerHTML = [
   '<b>Le nom du Hub</b> visible par les jeunes, en arabe et en français.',
-  '<b>L’entrée des élèves</b> par code de salle, carte et 3 images secrètes : à essayer avec une vraie classe et ses profs.',
+  '<b>L’entrée des élèves</b> par numéro de classe et ID : à essayer avec une vraie classe et ses profs. Si des élèves entrent avec l’ID d’un autre, le prof ajoute les 3 images secrètes.',
   '<b>Les premières écoles :</b> lesquelles essaient le Hub en premier, et qui est leur responsable.',
   '<b>La fin de l’année :</b> combien de temps garder les classes et le travail des élèves.',
   '<b>Les vidéos des leçons :</b> tournées par le projet ou confiées en option au prestataire, sous-titrées en arabe et en français.',

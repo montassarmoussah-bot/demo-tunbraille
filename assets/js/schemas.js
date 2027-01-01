@@ -6,7 +6,7 @@
 const H = root.HUB_PIECES || {}, IMGS = 'assets/img/pieces/';
 const AR = /[\u0600-\u06FF]/, esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 /* suite de lettres latines, de chiffres et d'unités : « 5 V », « A-IA », « 3 × 1,5 = 4,5 V » se lisent toujours de gauche à droite */
-const RUN = /(?:[+−] ?(?=\d))?[A-Za-z0-9µΩτβλρ°₀½](?:[A-Za-z0-9µΩτβλρ°₀½.,:'’%×÷=+−*/<>~_ \u00A0\u202F-]*[A-Za-z0-9µΩτβλρ°₀½%])?(?:[+−]{1,2}(?![A-Za-z0-9]))?/g;
+const RUN = /(?:[+−] ?(?=\d))?[A-Za-z0-9µΩτβλρ°₀½²](?:[A-Za-z0-9µΩτβλρ°₀½².,:'’%×÷=+−*/<>~_ \u00A0\u202F-]*[A-Za-z0-9µΩτβλρ°₀½²%])?(?:[+−]{1,2}(?![A-Za-z0-9]))?/g;
 /* un nom arabe est isolé : le (+) reste du bon côté */
 const iso = s => AR.test(s) ? '\u2067' + String(s).replace(RUN, '\u2066$&\u2069') + '\u2069' : s;
 /* texte d'une fiche en HTML : {formule} et, en arabe, chaque suite latine gardent leur sens de lecture.
@@ -239,7 +239,42 @@ const EV = {
   fsr: (x, y, v, ar) => [boite(x - 11, y - 25, 22, 50) + fil([x - 30, y + 26], [x - 20, y + 26], [x + 22, y - 24]), v || (ar ? 'حسّاس القوّة' : 'capteur de force')], b: (x, y, v, ar) => [`<rect class="bg" x="${x - 4}" y="${y - 22}" width="8" height="44"/>` + rond(x, y - 22, 4) + rond(x, y + 22, 4) + fil([x - 14, y - 28], [x - 14, y + 28]) + fil([x - 14, y], [x - 28, y]), v || (ar ? 'زر' : 'bouton')]
 };
 const elem = e => { const i = e.indexOf(':'); return i < 0 ? [e, ''] : [e.slice(0, i), e.slice(i + 1)]; };
-function circuit(S, ar) {
+/* schéma libre, pour les montages sans carte : [{ h hauteur, t 'M… H… V…' fils, e 'r 120 80 220 Ω; led 260 120 LED; n 120 130', d [description fr, ar] }]
+   Chaque élément est debout, sauf ceux en h (couché) et g (couché, tourné vers la gauche). Son nom s'écrit à droite ; < à gauche, ^ au-dessus, _ en dessous. */
+const cache0 = (x, y, w, h) => `<rect class="bg" x="${x - w / 2}" y="${y - h / 2}" width="${w}" height="${h}"/>`, plusp = (x, y) => tr(`M${x - 5} ${y}H${x + 5}M${x} ${y - 5}V${y + 5}`, 'o fin');
+/* nom : [dessin(x, y, texte, côté du nom), écart à droite, au-dessus, en dessous] */
+const LX = {
+  r: [(x, y) => boite(x - 11, y - 25, 22, 50), 19, 34, 42], rh: [(x, y) => boite(x - 27, y - 11, 54, 22), 34, 19, 30],
+  led: [(x, y, v, s) => { const k = s === '<' ? 1 : -1; void k; return tr(`M${x - 14} ${y - 12}H${x + 14}L${x} ${y + 12}Z`, 'f') + fil([x - 14, y + 12], [x + 14, y + 12]) + (s === '<' ? fleche(x + 16, y - 4, x + 29, y - 16) + fleche(x + 16, y + 9, x + 29, y - 3) : fleche(x - 16, y - 4, x - 29, y - 16) + fleche(x - 16, y + 9, x - 29, y - 3)); }, 22, 24, 34],
+  ledh: [(x, y) => tr(`M${x - 12} ${y - 14}V${y + 14}L${x + 12} ${y}Z`, 'f') + fil([x + 12, y - 14], [x + 12, y + 14]) + fleche(x + 2, y - 18, x + 15, y - 31) + fleche(x + 15, y - 17, x + 28, y - 30), 22, 38, 34],
+  ledg: [(x, y) => tr(`M${x + 12} ${y - 14}V${y + 14}L${x - 12} ${y}Z`, 'f') + fil([x - 12, y - 14], [x - 12, y + 14]) + fleche(x - 2, y - 18, x - 15, y - 31) + fleche(x - 15, y - 17, x - 28, y - 30), 22, 38, 34],
+  b: [(x, y, v, s) => { const k = s === '<' ? 1 : -1; return cache0(x, y, 8, 44) + rond(x, y - 22, 4) + rond(x, y + 22, 4) + fil([x + k * 14, y - 28], [x + k * 14, y + 28]) + fil([x + k * 14, y], [x + k * 28, y]); }, 14, 36, 44],
+  bh: [(x, y) => cache0(x, y, 48, 8) + rond(x - 24, y, 4) + rond(x + 24, y, 4) + fil([x - 30, y - 14], [x + 30, y - 14]) + fil([x, y - 14], [x, y - 28]), 34, 34, 26],
+  swh: [(x, y) => cache0(x, y, 48, 8) + rond(x - 24, y, 4) + rond(x + 24, y, 4) + fil([x - 21, y - 3], [x + 19, y - 22]), 34, 30, 26],
+  /* entrée 0 ou 1 : le contact mobile touche 3 V ou 0 V */
+  sp: [(x, y, v, s, ar) => fil([x + 24, y], [x + 8, y]) + rond(x + 8, y, 4) + rond(x - 22, y - 22, 4) + rond(x - 22, y + 22, 4) + fil([x + 5, y - 3], [x - 17, y - 20]) + txt(x - 33, y - 17, '3 V', { a: 'end', s: 15 }) + txt(x - 33, y + 28, '0 V', { a: 'end', s: 15 }), 0, 18, 34],
+  c: [(x, y) => cache0(x, y, 40, 10) + `<path class="o gros2" d="M${x - 20} ${y - 5}H${x + 20}M${x - 20} ${y + 6}H${x + 20}"/>` + plusp(x - 13, y - 17), 27, 24, 34],
+  ch: [(x, y) => cache0(x, y, 10, 40) + `<path class="o gros2" d="M${x - 5} ${y - 18}V${y + 18}M${x + 6} ${y - 18}V${y + 18}"/>` + plusp(x - 16, y - 12), 18, 26, 34], cg: [(x, y) => cache0(x, y, 10, 40) + `<path class="o gros2" d="M${x - 6} ${y - 18}V${y + 18}M${x + 5} ${y - 18}V${y + 18}"/>` + plusp(x + 16, y - 12), 18, 26, 34],
+  pot: [(x, y) => boite(x - 12, y - 38, 24, 76) + fleche(x + 26, y, x + 14, y), 20, 48, 54], ldr: [(x, y) => boite(x - 11, y - 25, 22, 50) + fleche(x - 46, y - 24, x - 19, y - 8) + fleche(x - 46, y - 5, x - 19, y + 11), 19, 34, 42], ntc: [(x, y) => boite(x - 11, y - 25, 22, 50) + fil([x - 28, y + 26], [x - 18, y + 26], [x + 20, y - 24]), 26, 34, 42],
+  /* deux contacts et un doigt */
+  t: [(x, y, v, s) => { const k = s === '<' ? 1 : -1; return cache0(x, y, 8, 34) + rond(x, y - 17, 4) + rond(x, y + 17, 4) + tr(`M${x + k * 34} ${y - 11}H${x + k * 18}A11 11 0 0 ${k > 0 ? 0 : 1} ${x + k * 18} ${y + 11}H${x + k * 34}`, 'f'); }, 12, 32, 38],
+  q: [(x, y) => tr(`M${x - 30} ${y}H${x - 10}M${x - 10} ${y - 8}L${x + 10} ${y - 22}V${y - 34}M${x - 10} ${y + 8}L${x + 10} ${y + 22}V${y + 34}`, 'o') + `<path class="o gros" d="M${x - 10} ${y - 19}V${y + 19}"/>` + fleche(x - 2, y + 13.5, x + 9, y + 21), 20, 44, 52], qg: [(x, y) => tr(`M${x + 30} ${y}H${x + 10}M${x + 10} ${y - 8}L${x - 10} ${y - 22}V${y - 34}M${x + 10} ${y + 8}L${x - 10} ${y + 22}V${y + 34}`, 'o') + `<path class="o gros" d="M${x + 10} ${y - 19}V${y + 19}"/>` + fleche(x + 2, y + 13.5, x - 9, y + 21), 20, 44, 52],
+  amp: [(x, y) => tr(`M${x - 35} ${y - 42}V${y + 42}L${x + 35} ${y}Z`, 'f') + txt(x - 23, y - 14, '+', { a: 'middle', s: 18 }) + txt(x - 23, y + 26, '−', { a: 'middle', s: 18 }), 40, 50, 58],
+  m: [(x, y, v) => rond(x, y, 19) + txt(x, y + 6.5, v, { a: 'middle', s: 18 })], pile: [(x, y) => cache0(x, y, 48, 14) + fil([x - 20, y - 7], [x + 20, y - 7]) + `<path class="o gros" d="M${x - 10} ${y + 7}H${x + 10}"/>` + txt(x - 25, y - 8, '+', { a: 'end', s: 16 }), 26, 24, 34], n: [(x, y) => noeud(x, y)], o: [(x, y) => rond(x, y, 4.5), 10, 14, 24], x: [() => '', 0, 0, 0]
+};
+/* porte logique : g 220 130 60x100 & ; un ! met le petit rond de l'inversion · puce : ic 230 146 100x124 TLC555 */
+const porte = (x, y, v) => { const [, w, h, s, n] = /^(\d+)x(\d+) (\S+?)(!?)$/.exec(v); return boite(x - w / 2, y - h / 2, +w, +h) + txt(x, y + 7, s, { a: 'middle', s: 21 }) + (n ? rond(x + w / 2 + 6, y, 6) : ''); };
+function libre(c, ar) {
+  let g = tr(c.t, 'o'), e2 = ''; c.e.split(';').forEach(q => {
+    const m = /^\s*(\w+) (\S+) (\S+) ?(.*?)\s*$/.exec(q), k = m[1], x = +m[2], y = +m[3]; let v = W2(m[4], ar);
+    if (k === 'g') { g += porte(x, y, v); return; } if (k === 'ic') { const z = /^(\d+)x(\d+) ?(.*)$/.exec(v); g += boite(x - z[1] / 2, y - z[2] / 2, +z[1], +z[2]) + txt(x, y + 5, z[3], { a: 'middle', s: 14 }); return; }
+    const [f, dx, dh, db] = LX[k], p = /^[<^_]/.test(m[4]) ? m[4][0] : ''; v = v.replace(/^[<^_]/, ''); g += f(x, y, v, p, ar); if (k === 'n') return; if (k === 'm' || !v) return; const h1 = /^(rh|ledh|ledg|bh|swh|ch|cg|sp)$/.test(k) && !p ? '^' : p;
+    e2 += h1 === '<' ? txt(x - dx, y + 5.5, v, { a: 'end', s: 15 }) : h1 === '^' ? txt(x, y - dh, v, { a: 'middle', s: 15 }) : h1 === '_' ? txt(x, y + db, v, { a: 'middle', s: 15 }) : txt(x + dx, y + 5.5, v, { a: 'start', s: k === 'x' && c.p ? 13 : 15 });
+  });
+  return svg(380, c.h, g + e2, (ar ? 'المخطّط الكهربائي: ' : 'Schéma électrique : ') + L(c.d, ar), 'ci');
+}
+function circuit(S, ar, nom = 'Arduino Uno') {
+  if (S[0].e) return libre(S[0], ar);
   const W = 380, bx = 96; let y = 34, g = '', dit = []; const P = [], NOM = { fil: ['un fil', 'سلك'], led: ['LED', 'مصباح LED'], r: ['résistance', 'مقاومة'], b: ['bouton', 'زر'], bz: ['buzzer', 'طنّان'], ct: ['contact', 'تماسّ'], lampe: ['ampoule', 'مصباح'], ldr: ['photorésistance', 'مقاومة ضوئية'], fsr: ['capteur de force', 'حسّاس القوّة'], pot: ['potentiomètre', 'مقاومة متغيّرة'] }, parle = e => { const [k, v] = elem(e); return `${L(NOM[k], ar)} ${W2(v, ar)}`.trim(); };
   S.forEach((c, n0) => {
     if (c.mod) {
@@ -264,7 +299,7 @@ function circuit(S, ar) {
       const der = !S.slice(n0 + 1).some(q => q.el || q.br); if (der) g += txt((bx + x1) / 2, B + 24, ar ? 'يعود التيار إلى GND' : 'le courant revient à GND', { a: 'middle', s: 14, c: 'mu' }); y = B + (der ? 44 : 26);
     }
   });
-  const ys = P.map(p => p[1]), h0 = Math.min(...ys) - 26, h1 = Math.max(...ys) + 26, u = `<rect class="f" x="10" y="${h0}" width="${bx - 10}" height="${h1 - h0}" rx="8"/>` + P.map(([b, Y]) => txt(bx - 9, Y + 5.5, b, { a: 'end', s: 16 })).join('') + txt(10 + (bx - 10) / 2, h1 + 20, 'Arduino Uno', { a: 'middle', s: 14, c: 'mu' });
+  const ys = P.map(p => p[1]), h0 = Math.min(...ys) - 26, h1 = Math.max(...ys) + 26, u = `<rect class="f" x="10" y="${h0}" width="${bx - 10}" height="${h1 - h0}" rx="8"/>` + P.map(([b, Y]) => txt(bx - 9, Y + 5.5, b, { a: 'end', s: 16 })).join('') + txt(10 + (bx - 10) / 2, h1 + 20, nom, { a: 'middle', s: 14, c: 'mu' });
   return svg(W, Math.max(y, h1 + 32), u + g, (ar ? 'المخطّط الكهربائي: ' : 'Schéma électrique : ') + dit.join(ar ? '؛ ' : ' ; '), 'ci');
 }
 

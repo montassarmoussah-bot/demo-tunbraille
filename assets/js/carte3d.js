@@ -69,7 +69,7 @@ function garde(nom, c, fait) {
   const G = GARDE[nom]; if (G && !G.g.parent) { c.g.add(G.g); Object.keys(G.c).forEach(k => { c[k] = G.c[k]; }); c.terms = Object.assign({}, G.c.terms); if (G.touche) { G.touche.userData.part = c.p && c.p.id; if (c.hit) c.hit.push(G.touche); } return c; }
   const q = { g: new T.Group(), terms: {}, p: c.p }; fait(q); q.g.userData.garde = 1; c.g.add(q.g); const { g, p, ...reste } = q; void g; void p; if (!G) GARDE[nom] = { g: q.g, c: reste, touche: q.rst }; Object.assign(c, reste); c.terms = Object.assign({}, q.terms); if (q.rst) { q.rst.userData.part = c.p && c.p.id; q.rst.userData.key = 'reset'; if (c.hit) c.hit.push(q.rst); } return c;
 }
-const uno = c => garde('uno', c, faitUno), plaque = c => garde('plaque', c, faitPlaque);
+const uno = c => garde('uno', c, faitUno), plaque = c => garde('plaque', c, faitPlaque), plaque2 = c => garde('plaque2', c, faitPlaque);
 let TEX = null;
 function faitUno(c) {
   const g = c.g, y0 = 0.1, e = mm(1.6), Y = y0 + e, zone = c.zone = {}, zg = n => { const q = new T.Group(); q.userData.zone = n; g.add(q); zone[n] = q; return q; }, mob = matchMedia('(max-width: 760px)').matches;
@@ -121,7 +121,7 @@ function faitUno(c) {
 const RANG = { a: 5.5, b: 4.5, c: 3.5, d: 2.5, e: 1.5, f: -1.5, g: -2.5, h: -3.5, i: -4.5, j: -5.5 }, RAIL = { 'p1': 8.4, 'n1': 9.4, 'p2': -9.4, 'n2': -8.4 }, HB = 8.6 * K;
 /* « e10 » → position ; rails : « +b7 » (bas), « -h7 » (haut), trou 1 à 25 */
 function trou(h) {
-  let m = /^([a-j])(\d+)$/.exec(h); if (m && +m[2] >= 1 && +m[2] <= 30) return new V3((+m[2] - 15.5) * PAS, HB, RANG[m[1]] * PAS);
+  h = h.toLowerCase(); let m = /^([a-j])(\d+)$/.exec(h); if (m && +m[2] >= 1 && +m[2] <= 30) return new V3((+m[2] - 15.5) * PAS, HB, RANG[m[1]] * PAS);
   m = /^([+-])([bh])(\d+)$/.exec(h); if (m && +m[3] >= 1 && +m[3] <= 25) { const n = +m[3] - 1; return new V3((n + Math.floor(n / 5) - 14) * PAS, HB, RAIL[(m[1] === '+' ? 'p' : 'n') + (m[2] === 'b' ? 1 : 2)] * PAS); }
   return null;
 }
@@ -146,5 +146,5 @@ function faitPlaque(c) {
   const m = new T.MeshStandardMaterial({ map: TPL, transparent: true, depthWrite: false, roughness: 0.6, polygonOffset: true, polygonOffsetFactor: -2 }), demi = hz - G; [1, -1].forEach(s => { const q = new T.PlaneGeometry(W, demi), uv = q.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setY(i, s > 0 ? uv.getY(i) * demi / D : 1 - (1 - uv.getY(i)) * demi / D); const o = new T.Mesh(q, m); o.rotation.x = -PI / 2; o.position.set(0, HB + 0.003, s * (G + demi / 2)); o.receiveShadow = true; g.add(o); });
   c.Y = HB; return c;
 }
-root.HubCarte = { K, PAS, X, Z, M, ALU, OR, NOIR, decor, uno, plaque, trou, plusProche, PINS, HB, RANG, box, cyl, pave, mk, serie, dessus, ecrit, mm };
+root.HubCarte = { K, PAS, X, Z, M, ALU, OR, NOIR, decor, uno, plaque, plaque2, trou, plusProche, PINS, HB, RANG, box, cyl, pave, mk, serie, dessus, ecrit, mm };
 })(window);

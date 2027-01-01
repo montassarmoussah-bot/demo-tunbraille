@@ -1,4 +1,4 @@
-/* Hub STEM4ALL · cartes d'élève : QR, braille et fiche à imprimer · by TunBraille · Project STEM4ALL */
+/* Hub STEM4ALL · le QR des cartes d'élève · by TunBraille · Project STEM4ALL */
 (function (root) {
 'use strict';
 const mot = s => String(s || '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -43,17 +43,6 @@ function qr(texte) {
 /* dessin net à toutes les tailles, avec sa marge blanche */
 function qrSvg(texte, nom) { const M = qr(texte), N = M.length; let d = ''; M.forEach((l, y) => { for (let x = 0; x < N; x++) if (l[x]) { let n = 1; while (l[x + n]) n++; d += `M${x} ${y}h${n}v1h-${n}z`; x += n; } }); return `<svg class="qr" viewBox="-4 -4 ${N + 8} ${N + 8}" role="img" aria-label="${mot(nom) || 'QR'}" shape-rendering="crispEdges"><path fill="#fff" d="M-4-4h${N + 8}v${N + 8}h-${N + 8}z"/><path fill="#000" d="${d}"/></svg>`; }
 
-/* ================================================================ braille
-   Lettres françaises et arabes, chiffres avec le signe ⠼. Un code n'a pas de lettre de A à J : aucun doute avec un chiffre. */
-const BR = {}; const met = (l, b) => [...l].forEach((c, i) => { BR[c] = [...b][i]; });
-met('abcdefghijklmnopqrstuvwxyz', '⠁⠃⠉⠙⠑⠋⠛⠓⠊⠚⠅⠇⠍⠝⠕⠏⠟⠗⠎⠞⠥⠧⠺⠭⠽⠵'); met('éèàçêùâîôûëïüœ-\'’ ', '⠿⠮⠷⠯⠣⠾⠡⠩⠹⠱⠫⠻⠳⠪⠤⠄⠄⠀');
-met('ابتثجحخدذرزسشصضطظعغفقكلمنهويىةءأإآؤئ', '⠁⠃⠞⠹⠚⠱⠭⠙⠮⠗⠵⠎⠩⠯⠫⠾⠿⠷⠣⠋⠟⠅⠇⠍⠝⠓⠺⠊⠕⠡⠄⠌⠨⠜⠳⠽');
-const CH = '⠚⠁⠃⠉⠙⠑⠋⠛⠓⠊';
-/* rend '' si un signe n'a pas son équivalent */
-function braille(t) { let o = '', c = false; for (const s of String(t).toLowerCase().normalize('NFC').replace(/[\u064B-\u0652\u0640]/g, '')) { if (/\d/.test(s)) { o += (c ? '' : '⠼') + CH[+s]; c = true; continue; } c = false; if (!BR[s]) return ''; o += BR[s]; } return o; }
-/* points à la taille d'une page en braille : 2,5 mm entre deux points, 6 mm entre deux signes. Sur papier thermogonflé, ils se lisent au doigt. */
-function brailleSvg(t, nom) { const b = [...braille(t)]; if (!b.length) return ''; let c = ''; b.forEach((s, i) => { const m = s.codePointAt(0) - 0x2800; for (let p = 0; p < 6; p++) if (m >> p & 1) c += `<circle cx="${(i * 6 + 1.25 + (p > 2 ? 2.5 : 0)).toFixed(2)}" cy="${1.25 + p % 3 * 2.5}" r=".75"/>`; }); const L = b.length * 6 - 1; return `<svg class="brl" viewBox="0 0 ${L} 7.5" style="width:${L}mm;height:7.5mm" role="img" aria-label="${mot(nom)}">${c}</svg>`; }
-
-const api = { qr, qrSvg, braille, brailleSvg };
+const api = { qr, qrSvg };
 if (typeof module !== 'undefined') module.exports = api; else root.HubCartes = api;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -66,10 +66,11 @@ def('rgb', {
 });
 def('cap', { t: ['a', 'b'], init: p => { p.v = 0; }, el: p => [{ k: 'C', a: 'a', b: 'b', c: p.o.c, id: 'i' }] });
 def('button', { t: ['a', 'b'], el: p => [R('a', 'b', p.down ? 0.05 : OFF, 'i')], press: 1 });
-def('switch', { t: ['a', 'b'], el: p => [R('a', 'b', p.o.on ? 0.05 : OFF, 'i')] });
+/* interrupteur à glissière : trois pattes ; la troisième ne sert pas ici */
+def('switch', { t: ['a', 'b', 'n'], el: p => [R('a', 'b', p.o.on ? 0.05 : OFF, 'i')] });
 def('spdt', { t: ['hi', 'out', 'lo'], el: p => [R('hi', 'out', p.o.on ? 0.05 : OFF), R('out', 'lo', p.o.on ? OFF : 0.05)] });
 def('pot', { t: ['a', 'w', 'b'], el: p => { const r = p.o.r || 1e4; return [R('a', 'w', 20 + r * (1 - p.o.x)), R('w', 'b', 20 + r * p.o.x)]; } });
-def('ldr', { t: ['a', 'b'], el: (p, S) => [R('a', 'b', p.R = ldrR(S.env.light), 'i')] });
+def('ldr', { t: ['a', 'b'], el: (p, S) => [R('a', 'b', p.R = ldrR(lightFor(p, S)), 'i')] });
 def('ntc', { t: ['a', 'b'], el: (p, S) => [R('a', 'b', p.R = 1e4 * Math.exp(3950 * (1 / (S.env.temp + 273.15) - 1 / 298.15)), 'i')] });
 def('fsr', { t: ['a', 'b'], el: (p, S) => [R('a', 'b', p.R = S.env.force < 1 ? 1.2e6 : 12200 * Math.pow(50 / S.env.force, 0.85), 'i')] });
 def('touch', { t: ['a', 'b'], el: p => [R('a', 'b', p.down ? 1e6 : OFF, 'i')], press: 1 });
@@ -141,7 +142,7 @@ def('tmp36', {           // le ventilateur refroidit le capteur : la températur
 });
 def('soil', { t: ['gnd', 'vcc', 'out'], el: (p, S) => [load('vcc', 'gnd', 1000), V('out', 'gnd', p.ok ? (520 - 2.6 * S.env.water) / 1023 * 5 : 0, 1000)], tick(p, S) { p.ok = pw(p, S); } });
 def('uln', { t: ['in1', 'in2', 'in3', 'in4', '+', '-'], el: () => [load('+', '-', 200)], tick(p, S, dt) { stepTick(p, S, ['in1', 'in2', 'in3', 'in4'], pw(p, S, '+', '-', 4)); } });
-def('a4988', { t: ['step', 'dir', 'vdd', 'gnd', 'vmot'], el: () => [load('vdd', 'gnd'), load('vmot', 'gnd', 100)], tick(p, S) { stepTick(p, S, ['step', 'dir'], pw(p, S, 'vdd', 'gnd', 2.7) && pw(p, S, 'vmot', 'gnd', 8)); } });
+def('a4988', { t: ['step', 'dir', 'vdd', 'gnd', 'vmot', '1a', '1b', '2a', '2b'], el: () => [load('vdd', 'gnd'), load('vmot', 'gnd', 100)], tick(p, S) { stepTick(p, S, ['step', 'dir'], pw(p, S, 'vdd', 'gnd', 2.7) && pw(p, S, 'vmot', 'gnd', 8)); } });
 function stepTick(p, S, ts, ok) {
   const m = S.pinAt(p.id, ts[0]); if (!m) return;
   const pins = ts.map(t => { const q = S.pinAt(p.id, t); return q && q.mcu === m.mcu ? q.pin : -1; });
@@ -187,16 +188,17 @@ def('l298', {
   tick(p, S) { const g = S.v(p.id, 'gnd'), h = t => clamp((S.v(p.id, t) - g) / 5, 0, 1), vm = S.v(p.id, '5v') - g > 4 ? Math.max(0, S.v(p.id, '12v') - g - 1) : 0; p.o4 = [1, 2, 3, 4].map(i => vm * (h('in' + i) > 0.5 ? 1 : 0) * h(i < 3 ? 'ena' : 'enb')); }
 });
 def('relay', { t: ['vcc', 'gnd', 'in', 'com', 'no', 'nc'], el: p => [load('vcc', 'gnd', 400), R('in', 'gnd', 5000), R('com', 'no', p.on ? 0.05 : OFF), R('com', 'nc', p.on ? OFF : 0.05)], tick(p, S) { p.on = pw(p, S, 'vcc', 'gnd', 4) && S.v(p.id, 'in') - S.v(p.id, 'gnd') > 1.8; } });
-def('tank', { t: [], init: p => { p.lv = 45; }, el: () => [], tick(p, S, dt) { const r = S.parts[p.o.relay]; p.fill = !!(r && r.on); p.lv = clamp(p.lv + (p.fill ? 11 : 0) * dt - S.env.use * 0.09 * dt, 0, 100); S.env.dist = 150 - 1.2 * p.lv; } });
+/* réservoir et sa pompe 12 V : elle ne tourne que si le courant passe vraiment par le relais */
+def('tank', { t: ['+', '-'], init: p => { p.lv = 45; }, el: () => [R('+', '-', 24, 'i')], tick(p, S, dt) { p.fill = Math.abs(p.i.i || 0) > 0.3; p.lv = clamp(p.lv + (p.fill ? 11 : 0) * dt - S.env.use * 0.09 * dt, 0, 100); S.env.dist = 150 - 1.2 * p.lv; } });
 def('dht', { t: ['vcc', 'data', 'gnd'], el: () => [load('vcc', 'gnd', 5000)], tick(p, S) { p.ok = pw(p, S); } });
 def('shifter', { t: ['hv', 'hv1', 'hv2', 'gnd', 'lv', 'lv1', 'lv2'], el: () => [load('hv', 'gnd', 1e4), load('lv', 'gnd', 1e4)], tick(p, S) { p.ok = pw(p, S, 'hv', 'gnd', 4.2) && pw(p, S, 'lv', 'gnd', 2.7); } });
 def('magnet', { t: ['vcc', 'gnd', 'sig'], el: () => [load('vcc', 'gnd', 2000), R('sig', 'gnd', 1e4)], tick(p, S) { p.on = pw(p, S) && S.v(p.id, 'sig') - S.v(p.id, 'gnd') > 1.8; } });
-def('axis', {           // axe linéaire : position issue du pilote pas à pas
-  t: ['end', 'gnd'], init: p => { p.mm = 26; p.balls = [0, 0, 0]; p.carry = false; },
+def('axis', {           // axe linéaire : position issue du pilote pas à pas, si les quatre fils des bobines sont branchés
+  t: ['end', 'gnd', '1a', '1b', '2a', '2b'], init: p => { p.mm = 26; p.balls = [0, 0, 0]; p.carry = false; },
   el: p => [R('end', 'gnd', p.mm <= 0.05 ? 1 : OFF)],
   tick(p, S) {
-    const d = S.parts[p.o.drv], mg = S.parts[p.o.mag], pos = d.pos || 0;
-    if (p.p0 === undefined) p.p0 = pos;
+    const d = S.parts[p.o.drv], mg = S.parts[p.o.mag] || {}, pos = d && d.pos || 0;      // pendant le montage, le pilote peut manquer
+    if (p.p0 === undefined || !d || !['1a', '1b', '2a', '2b'].every(t => S.sameNet(p.id, t, d.id, t))) p.p0 = pos;
     p.mm = clamp(p.mm + (pos - p.p0) / 25, 0, 108); p.p0 = pos;
     if (mg.on && !p.carry && Math.abs(p.mm - 10) < 2) p.carry = true;
     if (!mg.on && p.carry) { p.carry = false; const b = [44, 74, 104].findIndex(x => Math.abs(x - p.mm) < 4); if (b >= 0) p.balls[b] = Math.min(6, p.balls[b] + 1); }
@@ -242,7 +244,7 @@ const BOARDS = {
 const NODE_D = { D0: 16, D1: 5, D2: 4, D3: 0, D4: 2, D5: 14, D6: 12, D7: 13, D8: 15 };
 /* nom imprimé sur la carte → numéro de broche du programme (null = alimentation) */
 function pinNum(type, t) {
-  if (/^(5V|3V3|GND\d?|VIN|VBUS|VSYS|RST|IOREF|AREF|NC)$/.test(t)) return null;
+  if (/^(5V\d?|3V3\d?|GND\d?|VIN|VBUS|VSYS|VB|RST\d?|IOREF|AREF|REF|NC|EN|R|RUN|RSV\d?|CLK|CMD|SD\d)$/.test(t)) return null;
   const B = BOARDS[type]; if (type === 'uno' && (t === 'SDA' || t === 'SCL')) return B.i2c[t === 'SDA' ? 0 : 1];      // les mêmes que A4 et A5
   if (type === 'nodemcu') return NODE_D[t] !== undefined ? NODE_D[t] : t;
   if (type === 'bluepill') { const m = /^P([ABC])(\d+)$/.exec(t); return m ? ' ABC'.indexOf(m[1]) * 100 + +m[2] : t; }      // PA0 → 100, PB9 → 209
@@ -257,7 +259,7 @@ Object.keys(BOARDS).forEach(type => def(type, {
     const B = p.B, e = [], bat = p.o.bat, on = S.power && (!bat || !!p.vin);
     e.push(V('5V', 'GND', on ? 5 : 0, 0.15, 'u5'), V('3V3', 'GND', on ? 3.3 : 0, 0.15, 'u3'));
     for (const t of p.terms) {
-      if (/^GND\d$/.test(t)) { e.push(R(t, 'GND', 0.01)); continue; }
+      if (/^(GND|3V3|5V)\d$/.test(t)) { e.push(R(t, t.slice(0, -1), 0.01)); continue; }
       if (t === 'VIN' && bat) { e.push(R(t, 'GND', 250)); continue; }
       if (t === 'VIN' || t === 'VBUS') { e.push(R(t, '5V', 0.01)); continue; }
       const n = pinNum(type, t); if (n === null) continue;
@@ -315,7 +317,7 @@ class Sim {
   nets() {
     const f = Array.from({ length: this.n }, (_, i) => i), r = i => { while (f[i] !== i) i = f[i] = f[f[i]]; return i; };
     for (const w of this.wires) if (w.on) f[r(this.idx[w.a])] = r(this.idx[w.b]);
-    for (const id in this.parts) { const p = this.parts[id]; if (p.m.mcu) for (const t of p.terms) { if (/^GND\d$/.test(t)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.GND']); const j = p.type === 'uno' && { SDA: 'A4', SCL: 'A5' }[t]; if (j && p.terms.includes(j)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.' + j]); } }
+    for (const id in this.parts) { const p = this.parts[id]; if (p.m.mcu) for (const t of p.terms) { if (/^(GND|3V3|5V)\d$/.test(t)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.' + t.slice(0, -1)]); const j = p.type === 'uno' && { SDA: 'A4', SCL: 'A5' }[t]; if (j && p.terms.includes(j)) f[r(this.idx[id + '.' + t])] = r(this.idx[id + '.' + j]); } }
     this.net = f.map((_, i) => r(i));
   }
   sameNet(a, ta, b, tb) { return this.net[this.idx[a + '.' + ta]] === this.net[this.idx[b + '.' + tb]]; }

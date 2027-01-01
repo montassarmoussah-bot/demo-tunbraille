@@ -167,8 +167,8 @@ res: {
   ],
   e: ['Ne confonds pas rouge, rouge, marron (220 Ω) et rouge, rouge, orange (22 000 Ω). Avec la deuxième, la LED brille à peine.',
     'لا تخلط بين أحمر، أحمر، بنّي (220 Ω) وأحمر، أحمر، برتقالي (22 000 Ω). مع الثانية يكاد LED لا يضيء.'],
-  t: ['Un petit corps un peu renflé aux deux bouts, avec un fil de chaque côté. Les couleurs ne se sentent pas au doigt : range chaque valeur dans un sachet avec une étiquette en braille, ou mesure-la avec un multimètre qui parle.',
-    'جسم صغير منتفخ قليلاً في الطرفين، مع سلك من كل جهة. الألوان لا تُحسّ بالإصبع: ضع كل قيمة في كيس عليه بطاقة برايل، أو قسها بجهاز قياس ناطق.'],
+  t: ['Un petit corps un peu renflé aux deux bouts, avec un fil de chaque côté. Les couleurs ne se sentent pas au doigt : range chaque valeur dans un sachet avec une étiquette en relief, ou mesure-la avec un multimètre qui parle.',
+    'جسم صغير منتفخ قليلاً في الطرفين، مع سلك من كل جهة. الألوان لا تُحسّ بالإصبع: ضع كل قيمة في كيس عليه بطاقة بارزة، أو قسها بجهاز قياس ناطق.'],
   z: [
     [['Rouge, rouge, marron : quelle valeur ?', 'أحمر، أحمر، بنّي: ما القيمة؟'], ['22 Ω', '220 Ω', '2200 Ω'], 1, ['Rouge = 2, rouge = 2, marron = un zéro : 220 Ω.', 'أحمر = 2، أحمر = 2، بنّي = صفر واحد: 220 Ω.']],
     [['On double la résistance. Le courant :', 'نضاعف المقاومة. التيار:'], [['double', 'يتضاعف'], ['ne change pas', 'لا يتغيّر'], ['est divisé par deux', 'يصبح نصفه']], 2, ['{I = U ÷ R}. Si R double, I devient deux fois plus petit.', '{I = U ÷ R}. إذا تضاعفت R صار I أصغر مرّتين.']]
@@ -355,8 +355,8 @@ npn: {
   ],
   e: ['Ne relie jamais la base directement au +. Sans résistance, le transistor grille.',
     'لا تصل القاعدة أبداً بـ + مباشرة. بدون مقاومة يحترق الترانزستور.'],
-  t: ['Une demi-lune en plastique avec trois pattes. Mets la face plate vers toi, les pattes en bas, et compte de gauche à droite : 1, 2, 3. Sur un PN2222A, c’est émetteur, base, collecteur.',
-    'نصف قمر من البلاستيك بثلاث سيقان. ضع الوجه المسطّح نحوك والسيقان إلى الأسفل، وعُدّ من اليسار إلى اليمين: 1، 2، 3. في PN2222A الترتيب هو الباعث ثم القاعدة ثم المجمّع.'],
+  t: ['Une demi-lune en plastique avec trois pattes. Mets la face plate vers toi, les pattes en bas, et compte de gauche à droite : 1, 2, 3. Sur le BC547 des montages du Hub, c’est collecteur, base, émetteur. Sur un PN2222A, c’est l’ordre contraire.',
+    'نصف قمر من البلاستيك بثلاث سيقان. ضع الوجه المسطّح نحوك والسيقان إلى الأسفل، وعُدّ من اليسار إلى اليمين: 1، 2، 3. في BC547 المستعمل في تركيبات Hub الترتيب هو المجمّع ثم القاعدة ثم الباعث. وفي PN2222A الترتيب معكوس.'],
   z: [
     [['Dans l’image du robinet, la base est :', 'في مثال الحنفية، القاعدة هي:'], [['le tuyau', 'الأنبوب'], ['la poignée', 'المقبض'], ['l’eau', 'الماء']], 1, ['On commande avec la base, comme avec une poignée.', 'نتحكّم بالقاعدة كما نتحكّم بالمقبض.']],
     [['Gain 100, courant de base 2 mA. Le courant du collecteur vaut :', 'الكسب 100 وتيار القاعدة 2 mA. تيار المجمّع يساوي:'], ['50 mA', '102 mA', '200 mA'], 2, ['{IC = β × IB = 100 × 2 = 200 mA}', '{IC = β × IB = 100 × 2 = 200 mA}']]
