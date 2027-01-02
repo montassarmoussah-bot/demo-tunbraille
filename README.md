@@ -10,7 +10,8 @@ Le Hub est une plateforme web, accompagnée d’une application PC qui marche sa
 
 | Quoi | Lien |
 |---|---|
-| Le Hub : Fondamentaux, SignoBot, atelier libre | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| **Le Hub des écoles**, avec de vrais comptes | https://hub-stem4all.tunbraille.workers.dev/ |
+| Le Hub à essayer, sans compte : Fondamentaux, SignoBot, atelier libre | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
 | SignoBot dans le Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/#signobot |
 | Scénario : profils, maquettes UX/UI, cahier des charges, recette | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Documentation PDF | [docs/Hub-STEM4ALL-Documentation.pdf](docs/Hub-STEM4ALL-Documentation.pdf) |
@@ -72,7 +73,7 @@ Trois façons, toutes gratuites :
 | Façon | Comment | Comptes |
 |---|---|---|
 | Essayer | ouvrir https://montassarmoussah-bot.github.io/demo-tunbraille/ | une école inventée |
-| En ligne, pour toutes les écoles | un compte gratuit Cloudflare, puis double-cliquer sur `serveur/Mettre-en-ligne.cmd` | de vrais comptes, avec une base SQLite chez Cloudflare |
+| En ligne, pour toutes les écoles | ouvrir https://hub-stem4all.tunbraille.workers.dev/ ; pour en installer un autre, un compte gratuit Cloudflare et `serveur/Mettre-en-ligne.cmd` | de vrais comptes, avec une base SQLite chez Cloudflare |
 | Sur un PC du club, même sans internet | double-cliquer sur `serveur/Demarrer-le-Hub.cmd` | de vrais comptes, avec une base SQLite sur le PC |
 
 Le mode d’emploi complet est dans [serveur/LISEZMOI.md](serveur/LISEZMOI.md).
