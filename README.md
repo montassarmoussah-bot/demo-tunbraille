@@ -15,7 +15,8 @@ La branche `main` rassemble les deux pour la publication en ligne (GitHub Pages)
 
 | Page | Lien |
 |---|---|
-| Le Hub : 95 activités Fondamentaux en 3D (électronique, Arduino, ESP32 et robotique sur plaque d’essai, projet robot NOQTA), programmées en blocs ou en code, 71 fiches de composants avec leur cours, atelier libre et SignoBot. Quatre espaces en mode essai : élève (numéro de la classe et ID), prof, école, administration | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
+| **Le Hub des écoles**, avec de vrais comptes et sa base de données | https://hub-stem4all.tunbraille.workers.dev/ |
+| Le Hub à essayer, sans compte : 95 activités Fondamentaux en 3D (électronique, Arduino, ESP32 et robotique sur plaque d’essai, projet robot NOQTA), programmées en blocs ou en code, 71 fiches de composants avec leur cours, atelier libre et SignoBot. Quatre espaces en mode essai : élève (numéro de la classe et ID), prof, école, administration | https://montassarmoussah-bot.github.io/demo-tunbraille/ |
 | Atelier SignoBot : la SignoBoard en 3D, 15 activités, et 3 activités sur plaque d’essai | https://montassarmoussah-bot.github.io/demo-tunbraille/signobot/ |
 | Scénario du Hub | https://montassarmoussah-bot.github.io/demo-tunbraille/scenario/ |
 | Carte SignoBoard | https://montassarmoussah-bot.github.io/demo-tunbraille/signoboard/ |
@@ -27,7 +28,7 @@ Trois façons, toutes gratuites :
 | Façon | Comment | Comptes |
 |---|---|---|
 | Essayer | ouvrir https://montassarmoussah-bot.github.io/demo-tunbraille/ | une école inventée |
-| En ligne, pour toutes les écoles | un compte gratuit Cloudflare, puis double-cliquer sur `serveur/Mettre-en-ligne.cmd` | de vrais comptes, avec une base SQLite chez Cloudflare |
+| En ligne, pour toutes les écoles | ouvrir https://hub-stem4all.tunbraille.workers.dev/ ; pour en installer un autre, un compte gratuit Cloudflare et `serveur/Mettre-en-ligne.cmd` | de vrais comptes, avec une base SQLite chez Cloudflare |
 | Sur un PC du club, même sans internet | double-cliquer sur `serveur/Demarrer-le-Hub.cmd` | de vrais comptes, avec une base SQLite sur le PC |
 
 Pour tout récupérer : bouton vert « Code », puis « Download ZIP ». Le mode d’emploi complet est dans [serveur/LISEZMOI.md](serveur/LISEZMOI.md).

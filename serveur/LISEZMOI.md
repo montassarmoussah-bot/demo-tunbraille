@@ -14,6 +14,8 @@ Les règles sont les mêmes partout : elles sont dans `assets/js/noyau.js`.
 
 ## En ligne, gratuitement
 
+Le Hub du projet est déjà en ligne : https://hub-stem4all.tunbraille.workers.dev/. Ce qui suit sert à le mettre à jour, ou à en installer un autre.
+
 Il faut un compte gratuit sur [Cloudflare](https://dash.cloudflare.com/sign-up) et [Node.js 24](https://nodejs.org) sur ton PC. Sous Windows, double-clique sur `Mettre-en-ligne.cmd` et suis les questions. Sinon, ouvre un terminal dans le dossier du projet et lance ces commandes une par une :
 
 ```
